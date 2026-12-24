@@ -12,14 +12,16 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-// $ / 1M tokens。cacheWrite = 入力単価×1.25（5分キャッシュ）、cacheRead = 入力単価×0.1
+// $ / 1M tokens。cacheWrite = 入力単価×1.25（5分キャッシュ）、cacheRead = 指定がなければ入力単価×0.1
+// 全モデルの単価を 2026-12-24 に公式ページで確認済み
 const PRICING = {
-  // 5.5 世代（2026-10-03 追加）。出典は第三者サイトの料金表（株式会社ripla）。公式ページでの確認は未了。
-  // opus-5-5 は dashboard_config.json の値とも一致する
-  'claude-opus-5-5':   { input: 4.00, output: 20.00 },
-  'claude-sonnet-5-5': { input: 2.00, output: 10.00 },
+  // 5.6・5.5 世代はキャッシュ読み取りが入力単価の0.05倍なので、cacheRead を個別に指定する
+  'claude-opus-5-6':   { input: 4.00, output: 20.00, cacheRead: 0.20 },
+  'claude-sonnet-5-6': { input: 2.00, output: 10.00, cacheRead: 0.10 },
+  'claude-opus-5-5':   { input: 4.00, output: 20.00, cacheRead: 0.20 },
+  'claude-sonnet-5-5': { input: 2.00, output: 10.00, cacheRead: 0.10 },
   'claude-opus-5':   { input: 5.00, output: 25.00 },
-  'claude-sonnet-5': { input: 2.00, output: 10.00 }, // 要確認: $3/$15 とする情報もある
+  'claude-sonnet-5': { input: 2.00, output: 10.00 },
   'claude-haiku-4-5-20251001': { input: 1.00, output: 5.00 },
 };
 // サブエージェントのログは最終 usage が欠け、ストリーミング開始時の output_tokens（数個〜数十）しか残らない応答が多い。
@@ -208,7 +210,7 @@ function main() {
   let total = 0;
   const rows = Object.entries(byModel).map(([model, b]) => {
     const p = PRICING[model] || { input: 0, output: 0 };
-    const cost = (b.input * p.input + b.output * p.output + b.cw * p.input * 1.25 + b.cr * p.input * 0.1) / 1e6;
+    const cost = (b.input * p.input + b.output * p.output + b.cw * p.input * 1.25 + b.cr * (p.cacheRead ?? p.input * 0.1)) / 1e6;
     total += cost;
     return [runId, now, theme, reportFile, model, b.input, b.output, b.cw, b.cr, cost.toFixed(4), b.est].map(q).join(',');
   });
