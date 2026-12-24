@@ -28,7 +28,7 @@
 :root[data-theme=dark]{color-scheme:dark}
 
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+html{--pad:24px;scroll-padding-top:var(--pad);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 var(--text);overflow-x:clip}
 h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.35;margin:0;word-break:auto-phrase;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
@@ -116,6 +116,12 @@ nav a[aria-current] i{color:#fff}
 .group{background:var(--band);color:#fff;font-size:20px;padding:12px 24px;margin-top:88px}
 .group:first-child{margin-top:0}
 article{padding-top:56px}
+/* 飛んだ時の止まる位置。前の項目の終わりは画面の外へ。分類の先頭は、上の帯（高さ51px）が丸ごと見える所で止める */
+article{scroll-margin-top:-32px}
+.group+article{scroll-margin-top:51px}
+#list{scroll-margin-top:calc(-1px - var(--pad))}
+/* 縦に長い画面でも、12番まで同じ位置に止まれるようにする */
+#n12{min-height:calc(100vh - 420px)}
 article h3{font-size:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}
 article h3 i{font-size:52px;line-height:.76}
 .row{display:grid;grid-template-columns:minmax(0,38em) minmax(0,268px);gap:40px;justify-content:space-between;align-items:start}
@@ -215,7 +221,7 @@ dialog::backdrop{background:#0b1020d9}
 }
 /* 番号の列を、上に付くバーへ */
 @media(max-width:900px){
-  html{scroll-padding-top:72px}
+  html{--pad:72px}
   .hero-in{grid-template-columns:minmax(0,1fr);gap:40px;padding-block:48px}
   .demo{max-width:520px}
   .groups{grid-template-columns:1fr 1fr}
@@ -845,6 +851,16 @@ dialog::backdrop{background:#0b1020d9}
   links.forEach(a => a.addEventListener('click', () => menu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { menu(false); here.focus(); } });
   document.addEventListener('click', e => { if (!rail.contains(e.target)) menu(false); });
+
+  /* #n4 のように直接開いた時、文字の形があとから届いて位置がずれたら合わせ直す */
+  const goal = /^#[a-z0-9]+$/.test(location.hash) && document.querySelector(location.hash);
+  if (goal) {
+    let touched = false;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { once: true, passive: true }));
+    const settle = () => { if (!touched) goal.scrollIntoView({ behavior: 'instant' }); };
+    document.fonts?.ready.then(settle);
+    addEventListener('load', () => { settle(); document.fonts?.ready.then(settle); });
+  }
 
   /* 頼み方の例をコピー */
   const copyText = async text => {
