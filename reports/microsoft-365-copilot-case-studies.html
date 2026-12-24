@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft 365 Copilotの活用実例：IT企業がTeams・Outlookとどう組み合わせているか | 学習ノート</title>
+<!-- notebook-ui:start （全レポート共通の見た目と操作部品。このブロックは編集しない） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@700&display=swap" rel="stylesheet">
+<style id="nb-style">
+  /* =====================================================================
+     学習ノート「書き込みノート」デザイン（全レポート共通）
+     白い紙のノートに、蛍光ペン（重要語）と赤ペン（要点メモ）だけで書き込んだ見た目。
+     数値の根拠: readable-html-layout スキル（WCAG 1.4.8 / デジタル庁 / NN/g）
+     - 本文 17px・行間 1.9・字間 0.02em・1行 40字（max-width: 40em）
+     - 文字サイズは タイトル34px／h2 26px／h3 19px／本文17px
+     - 余白は 8px ベース。見出しは前のセクションから離し、直後の本文に近づける
+     - 強調は <mark>（蛍光ペン）と .memo（赤ペン）の2種類だけ
+     ===================================================================== */
+  :root {
+    --desk: #F3F5F7;
+    --grid-line: rgba(42, 75, 141, .06);
+    --sheet: #FFFFFF;
+    --ink: #22262B;
+    --ink-sub: #46505B;
+    --ink-muted: #4C5560;
+    --rule: #B9C2CC;
+    --marker: #FFE24A;
+    --hl: #FFE24A;                 /* 文字に引く蛍光ペン */
+    --marker-fill: #FFE24A;        /* 図の中で1か所だけ塗る蛍光ペン */
+    --red-pen: #C8332A;
+    --blue-ink: #2A4B8D;
+    --link: #1F5BB5;
+    --code-bg: #F3F5F7;
+    --sheet-shadow: 0 1px 2px rgba(30, 40, 55, .08), 0 8px 24px rgba(30, 40, 55, .06);
+    /* 旧デザインの変数名（既存の図・レポート固有スタイルとの互換用） */
+    --paper: var(--sheet); --paper-2: var(--code-bg); --ink-2: var(--ink-sub);
+    --marker-ink: #22262B;
+    --note: #E3EBF7; --caution: #FBE6E3;   /* 図の中で「種類」を塗り分ける淡い色（強調には使わない） */
+    --surface: var(--sheet); --radius: 10px; --shadow: var(--sheet-shadow); --focus: var(--link);
+
+    --font-body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    --font-title: "Zen Kaku Gothic New", "BIZ UDPGothic", "Hiragino Sans", sans-serif;
+    --font-hand: "Klee One", "BIZ UDPGothic", cursive;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    --font-display: var(--font-title);
+
+    --sp-1: 8px; --sp-2: 16px; --sp-3: 24px; --sp-4: 40px; --sp-5: 64px;
+    --measure: 40em;
+    --topbar-h: 64px;
+    --toc-w: 230px;
+    --sheet-w: 940px;
+    /* 文字サイズ（17px = 1rem） */
+    --fs-title: 2rem;              /* 34px */
+    --fs-h2: calc(26rem / 17);     /* 26px */
+    --fs-h3: calc(19rem / 17);     /* 19px */
+    --fs-small: calc(15rem / 17);  /* 15px キャプション・目次・メモ */
+    --fs-meta: calc(14rem / 17);   /* 14px メタ情報 */
+    color-scheme: light;
+    interpolate-size: allow-keywords;
+  }
+  /* ---- 夜のノート（ダーク）: 端末の設定に合わせる＋手動切替 ---- */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --desk: #1B1F24; --grid-line: rgba(255, 255, 255, .04); --sheet: #23282E;
+      --ink: #E6EAEE; --ink-sub: #AEB7C1; --ink-muted: #AEB7C1; --rule: #4A535C;
+      --marker: #5C5222; --hl: rgba(255, 226, 74, .34); --marker-fill: rgba(255, 226, 74, .28);
+      --red-pen: #FF8A7A; --blue-ink: #8FB0F0; --link: #93B8F5; --code-bg: #1B1F24;
+      --sheet-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .25);
+      --marker-ink: #E6EAEE; --note: #24344A; --caution: #4A2A26;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --desk: #1B1F24; --grid-line: rgba(255, 255, 255, .04); --sheet: #23282E;
+    --ink: #E6EAEE; --ink-sub: #AEB7C1; --ink-muted: #AEB7C1; --rule: #4A535C;
+    --marker: #5C5222; --hl: rgba(255, 226, 74, .34); --marker-fill: rgba(255, 226, 74, .28);
+    --red-pen: #FF8A7A; --blue-ink: #8FB0F0; --link: #93B8F5; --code-bg: #1B1F24;
+    --sheet-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .25);
+    --marker-ink: #E6EAEE; --note: #24344A; --caution: #4A2A26;
+    color-scheme: dark;
+  }
+  /* 文字サイズ切替（rem 基準なので本文・見出しが一緒に拡大する） */
+  html { font-size: 106.25%; }
+  :root[data-fs="l"] { font-size: 118.75%; }
+  :root[data-fs="xl"] { font-size: 131.25%; }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + var(--sp-2)); }
+  body {
+    margin: 0; color: var(--ink);
+    background-color: var(--desk);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    font-family: var(--font-body); font-size: 1rem; line-height: 1.9; letter-spacing: 0.02em;
+    text-align: left; -webkit-font-smoothing: antialiased; text-size-adjust: 100%;
+  }
+  a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :where(a, button, summary, input, [tabindex]):focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+  em, i, cite { font-style: normal; font-weight: 700; }
+  strong, b { font-weight: 700; }
+  img, svg, video { max-width: 100%; height: auto; }
+  ::selection { background: var(--hl); color: inherit; }
+
+  /* ---- 蛍光ペン（その節で一番大事な語句だけ） ---- */
+  mark { background: linear-gradient(transparent 60%, var(--hl) 60%); color: inherit; padding: 0 0.08em; }
+
+  /* ---- ページの骨組み: 左に目次、右に本文の紙 ---- */
+  .page {
+    max-width: calc(var(--toc-w) + var(--sp-4) + var(--sheet-w) + var(--sp-3) * 2);
+    margin: 0 auto; padding: var(--sp-4) var(--sp-3) var(--sp-5);
+    display: grid; grid-template-columns: var(--toc-w) minmax(0, var(--sheet-w));
+    column-gap: var(--sp-4); align-items: start; justify-content: center;
+  }
+  .sheet {
+    grid-column: 2; min-width: 0;
+    background: var(--sheet); padding: 48px 56px 64px;
+    box-shadow: var(--sheet-shadow);
+  }
+
+  /* ---- 表紙 ---- */
+  .cover { margin: 0 0 var(--sp-4); padding: 0 0 var(--sp-3); border-bottom: 1.5px dashed var(--rule); }
+  .cover .back { display: inline-block; margin-bottom: var(--sp-2); font-size: var(--fs-small); color: var(--ink-sub); }
+  .nb-js .cover .back { display: none; }
+  .cover h1 {
+    margin: 0 0 var(--sp-2); font-family: var(--font-title); font-weight: 700;
+    font-size: var(--fs-title); line-height: 1.4; letter-spacing: 0;
+  }
+  .cover h1 span { background: none; }
+  .cover .meta { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); font-size: var(--fs-meta); line-height: 1.7; color: var(--ink-muted); }
+  .cover .meta a { color: inherit; }
+
+  /* ---- 目次（左に固定。読み終えた章に赤ペンのチェック） ---- */
+  .toc {
+    grid-column: 1; grid-row: 1 / span 2;
+    position: sticky; top: calc(var(--topbar-h) + var(--sp-3));
+    max-height: calc(100vh - var(--topbar-h) - var(--sp-5)); overflow-y: auto; overscroll-behavior: contain;
+    padding: var(--sp-1) var(--sp-1) var(--sp-1) 0; font-size: var(--fs-small); line-height: 1.6; letter-spacing: 0;
+    scrollbar-width: thin;
+  }
+  .toc h2 { margin: 0 0 12px; font-family: var(--font-hand); font-weight: 600; font-size: calc(20rem / 17); line-height: 1.4; color: var(--ink); }
+  .toc ol, .toc ul { list-style: none; margin: 0; padding: 0; }
+  .toc li { margin: 0; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .toc ol > li > a { padding-left: 30px; }
+  .toc ol > li > a, .nb-row a { display: block; padding-top: 4px; padding-bottom: 4px; }
+  .toc .sub { padding-left: 30px; margin: 0 0 6px; }
+  .toc .sub a { display: block; padding: 2px 0; color: var(--ink-sub); font-size: var(--fs-meta); }
+  .toc a.is-active { font-weight: 700; }
+  .toc a.is-active .t, .nb-drawer a.is-active .t { background: linear-gradient(transparent 60%, var(--hl) 60%); }
+  .nb-row { display: flex; align-items: flex-start; gap: 8px; }
+  .nb-row a { flex: 1; min-width: 0; }
+  .nb-check {
+    flex: none; width: 22px; height: 22px; margin-top: 5px; padding: 0;
+    background: none; border: 0; color: var(--ink-sub); cursor: pointer;
+  }
+  .nb-check svg { display: block; width: 22px; height: 22px; overflow: visible; }
+  .nb-tick { stroke: var(--red-pen); stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .35s ease-out; }
+  .is-read > .nb-row .nb-tick, .nb-check[aria-pressed="true"] .nb-tick { stroke-dashoffset: 0; }
+  .nb-toc-note { margin: var(--sp-2) 0 0; font-size: var(--fs-meta); color: var(--ink-muted); }
+
+  /* ---- 本文 ---- */
+  .prose { overflow-wrap: break-word; }   /* 長い英単語・URLが狭い画面からはみ出さないように */
+  .prose > :first-child { margin-top: 0; }
+  .prose p, .prose ul, .prose ol { max-width: var(--measure); }
+  .prose p { margin: 0 0 1.5em; }
+  .prose ul, .prose ol { margin: 0 0 1.5em; padding-inline-start: 1.5em; }
+  .prose li + li { margin-top: 0.4em; }
+  .prose li > ul, .prose li > ol { margin: 0.4em 0 0; }
+  .prose h2 {
+    position: relative; width: fit-content; max-width: 100%;
+    margin: 80px 0 var(--sp-3); padding-bottom: 12px;
+    font-size: var(--fs-h2); font-weight: 700; line-height: 1.4; letter-spacing: 0;
+  }
+  /* 蛍光ペンで引いたような、少しゆがんだ下線（h2だけ） */
+  .prose h2::after {
+    content: ""; position: absolute; left: -4px; right: -6px; bottom: 0; height: 10px;
+    background: var(--hl);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C 30 2, 50 9, 80 5 S 140 2, 198 6' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C 30 2, 50 9, 80 5 S 140 2, 198 6' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  }
+  .prose h3 { margin: 56px 0 12px; font-size: var(--fs-h3); font-weight: 700; line-height: 1.5; letter-spacing: 0; }
+  .prose h4 { margin: 40px 0 8px; padding: 0; border: 0; font-size: 1rem; font-weight: 700; line-height: 1.6; letter-spacing: 0; color: var(--ink); }
+  .prose h2 + h3 { margin-top: var(--sp-3); }
+  .prose :is(h2, h3, h4) + :is(p, ul, ol, .with-memo, .callout, .table-wrap, figure, .nb-fig, pre, .nb-code, details, .nb-quiz-tools) { margin-top: 0; }
+
+  /* ---- 赤ペンのメモ（本文の右余白。狭い画面では段落の下へ回り込む） ---- */
+  .with-memo { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 32px; margin: 0 0 1.5em; }
+  .with-memo > :not(.memo) { flex: 1 1 22em; min-width: 0; margin-bottom: 0; }
+  .memo {
+    flex: 0 1 190px; margin: 4px 0 0; padding: 0;
+    font-family: var(--font-hand); font-weight: 600; font-size: var(--fs-small); line-height: 1.6; letter-spacing: 0;
+    color: var(--red-pen); transform: rotate(-1.5deg); transform-origin: 0 0;
+  }
+  .memo p { margin: 0; }
+
+  /* ---- 3行でいうと（青インクの破線枠＋手書きラベル） ---- */
+  .callout {
+    position: relative; max-width: var(--measure); margin: var(--sp-4) 0;
+    padding: 20px var(--sp-3); border: 1.5px dashed var(--rule); border-radius: 10px; background: none;
+  }
+  .callout > :last-child { margin-bottom: 0; }
+  .callout p + p { margin-top: 0; }
+  .callout ul, .callout ol { margin-bottom: 0; }
+  .callout .label { display: block; margin-bottom: 4px; font-size: var(--fs-small); font-weight: 700; color: var(--ink-sub); letter-spacing: 0; }
+  .callout.caution .label { font-family: var(--font-hand); font-weight: 600; font-size: 1rem; color: var(--red-pen); }
+  .callout.note .label { color: var(--blue-ink); }
+  .callout.summary { margin: var(--sp-4) 0 var(--sp-5); padding: 28px var(--sp-3) 20px; border-color: var(--blue-ink); }
+  .callout.summary .label {
+    position: absolute; top: 0; left: 18px; transform: translateY(-55%); margin: 0; padding: 0 10px;
+    background: var(--sheet); font-family: var(--font-hand); font-weight: 600; font-size: calc(18rem / 17); line-height: 1.4; color: var(--blue-ink);
+  }
+  .callout.summary :is(ul, ol) { list-style: decimal; padding-inline-start: 1.6em; }
+  .callout.summary li::marker { font-family: var(--font-hand); font-weight: 600; color: var(--blue-ink); }
+
+  /* ---- 表（ヘッダー下は実線、行の区切りは破線） ---- */
+  .table-wrap { overflow-x: auto; margin: var(--sp-4) 0; }
+  table { border-collapse: collapse; width: 100%; font-size: calc(16rem / 17); line-height: 1.7; letter-spacing: 0.01em; }
+  caption { caption-side: top; text-align: left; padding: 0 0 var(--sp-1); font-size: var(--fs-small); color: var(--ink-sub); }
+  th, td { padding: 10px var(--sp-2) 10px 0; text-align: left; vertical-align: top; border-bottom: 1px dashed var(--rule); }
+  :is(th, td):last-child { padding-right: 0; }
+  thead th { border-bottom: 2px solid var(--ink); font-weight: 700; white-space: nowrap; }
+  tbody th { font-weight: 700; }
+  table.nb-term tbody tr > :first-child { font-weight: 700; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* ---- コード ---- */
+  pre {
+    margin: var(--sp-4) 0; padding: var(--sp-2) 20px; overflow-x: auto;
+    background: var(--code-bg); border-radius: 8px;
+    font-size: var(--fs-small); line-height: 1.7; letter-spacing: 0;
+  }
+  code { font-family: var(--font-mono); }
+  pre code { font-size: inherit; }
+  :not(pre) > code { padding: 0.1em 0.35em; background: var(--code-bg); border-radius: 4px; font-size: 0.88em; letter-spacing: 0; overflow-wrap: anywhere; }
+
+  /* ---- 図（実線の枠に入れたインラインSVG。キャプションは図の直下） ---- */
+  figure { margin: var(--sp-4) 0; }
+  figure > svg {
+    display: block; width: 100%; height: auto; padding: 20px;
+    border: 1.5px solid var(--ink); border-radius: 12px; color: var(--ink); background: var(--sheet);
+  }
+  figure svg text { font-family: var(--font-body); fill: currentColor; letter-spacing: 0; }
+  figcaption { margin-top: var(--sp-1); font-size: var(--fs-small); line-height: 1.7; color: var(--ink-sub); }
+  figcaption b:first-child { color: var(--ink); margin-right: 0.3em; }
+
+  /* ---- やさしく図解（大きな絵と少ない言葉。縦長の図にして、スマホでも図の文字を12px前後に保つ） ---- */
+  .eli5 { max-width: 440px; margin: var(--sp-4) auto; }
+  .eli5 .nb-fig, .eli5 figure { margin: 0; }
+  .prose :is(h2, h3, h4) + .eli5 { margin-top: 0; }
+  .eli5-label {
+    display: inline-block; margin: 0 0 var(--sp-2); padding: 0 12px;
+    font-family: var(--font-hand); font-weight: 600; font-size: calc(18rem / 17); line-height: 1.6; letter-spacing: 0;
+    color: var(--blue-ink); border: 1.5px dashed var(--blue-ink); border-radius: 10px;
+  }
+
+  /* ---- 確認問題 ---- */
+  .quiz { max-width: var(--measure); margin: 0; border: 0; border-bottom: 1px dashed var(--rule); border-radius: 0; background: none; }
+  :not(.quiz) + .quiz { border-top: 1px dashed var(--rule); }
+  .quiz summary, .more summary { position: relative; padding: 14px 40px 14px 0; cursor: pointer; font-weight: 700; list-style: none; }
+  .quiz summary::-webkit-details-marker, .more summary::-webkit-details-marker { display: none; }
+  .quiz summary::after, .more summary::after {
+    content: ""; position: absolute; right: 8px; top: calc(14px + 0.45em); width: 18px; height: 18px;
+    background: var(--ink-sub); transition: transform .2s;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  details[open] > summary::after { transform: rotate(180deg); }
+  .quiz summary:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+  .quiz .answer { padding: 0 0 var(--sp-2); border: 0; }
+  .quiz .answer::before { content: "答え"; display: block; font-family: var(--font-hand); font-weight: 600; color: var(--red-pen); line-height: 1.6; }
+  .quiz .answer > :last-child { margin-bottom: 0; }
+  .quiz .question { margin: var(--sp-2) 0 4px; font-weight: 700; }
+  .quiz .choices { margin: 0 0 4px; }
+  .quiz details { margin: 0; border: 0; }
+  .quiz details summary { padding-top: 4px; padding-bottom: 8px; font-weight: 400; color: var(--link); }
+  .quiz details summary::after { top: calc(4px + 0.45em); }
+  details::details-content { transition: block-size .25s ease, content-visibility .25s allow-discrete; overflow: clip; block-size: 0; }
+  details[open]::details-content { block-size: auto; }
+  .more { max-width: var(--measure); margin: var(--sp-3) 0; padding: 0 var(--sp-2); border: 1.5px dashed var(--rule); border-radius: 10px; }
+  .more summary { color: var(--link); }
+  .more .inner { padding: 0 0 var(--sp-2); border: 0; }
+
+  /* ---- 参考リンク・フッター ---- */
+  .refs { max-width: var(--measure); }
+  .refs li { overflow-wrap: anywhere; }
+  .sheet > footer, .page > footer { margin-top: var(--sp-5); padding-top: var(--sp-3); border-top: 1.5px dashed var(--rule); font-size: var(--fs-meta); color: var(--ink-muted); }
+  .sheet > footer p { margin: 0; }
+  .sheet > footer p + p { margin-top: var(--sp-1); }
+
+  /* ---- 上部バー ---- */
+  .nb-skip { position: absolute; left: var(--sp-2); top: -100px; z-index: 100; padding: var(--sp-1) var(--sp-2); background: var(--ink); color: var(--sheet); border-radius: 8px; }
+  .nb-skip:focus { top: var(--sp-1); }
+  .nb-topbar {
+    position: sticky; top: 0; z-index: 50; height: var(--topbar-h);
+    background: color-mix(in srgb, var(--desk) 88%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
+    letter-spacing: 0;
+  }
+  .nb-topbar-inner {
+    max-width: calc(var(--toc-w) + var(--sp-4) + var(--sheet-w) + var(--sp-3) * 2); height: 100%;
+    margin: 0 auto; padding: 0 var(--sp-3); display: flex; align-items: center; gap: var(--sp-2);
+  }
+  .nb-home {
+    display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; min-height: 44px; padding: 0 10px 0 4px; margin-left: -4px;
+    color: var(--ink); text-decoration: none; font-weight: 700; border-radius: 8px;
+  }
+  .nb-home:hover { background: color-mix(in srgb, var(--rule) 25%, transparent); text-decoration: none; }
+  .nb-home svg { width: 20px; height: 20px; }
+  .nb-where { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: var(--sp-1); font-size: var(--fs-small); color: var(--ink-sub); opacity: 0; transition: opacity .2s; }
+  .nb-where.is-shown { opacity: 1; }
+  .nb-where .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nb-where .t-page { flex: 0 1 auto; max-width: 50%; }
+  .nb-where .sep { flex-shrink: 0; }
+  .nb-where .t-sec { flex: 0 1 auto; color: var(--ink); font-weight: 700; }
+  .nb-actions { display: flex; gap: var(--sp-1); flex-shrink: 0; margin-left: auto; }
+  .nb-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-width: 44px; min-height: 44px; padding: 0 14px;
+    font: inherit; font-size: var(--fs-small); line-height: 1; color: var(--ink);
+    background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; cursor: pointer;
+  }
+  .nb-btn:hover { border-color: var(--ink-sub); }
+  .nb-btn[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+  .nb-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .nb-toc-btn { display: none; }
+  .nb-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--blue-ink); transform-origin: 0 50%; transform: scaleX(0); }
+
+  /* ---- 引き出し式の目次（900px以下） ---- */
+  .nb-drawer {
+    margin: 0 auto 0 0; height: 100%; max-height: 100dvh; width: min(340px, 88vw); max-width: none;
+    padding: 0; border: 0; background: var(--sheet); color: var(--ink); box-shadow: var(--sheet-shadow);
+    font-size: var(--fs-small); line-height: 1.6; letter-spacing: 0;
+  }
+  .nb-drawer::backdrop { background: rgb(10 14 20 / 0.45); }
+  .nb-drawer[open] { animation: nb-slide .22s ease-out; }
+  @keyframes nb-slide { from { transform: translateX(-24px); opacity: 0; } }
+  .nb-dialog-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-1); padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3); background: var(--sheet); border-bottom: 1px dashed var(--rule); }
+  .nb-dialog-head strong { font-family: var(--font-hand); font-weight: 600; font-size: calc(20rem / 17); }
+  .nb-drawer nav { padding: var(--sp-2) var(--sp-3) var(--sp-4); }
+  .nb-drawer ol, .nb-drawer ul { list-style: none; margin: 0; padding: 0; }
+  .nb-drawer a { color: var(--ink); text-decoration: none; }
+  .nb-drawer ol > li > a { display: block; padding: 6px 0 6px 30px; }
+  .nb-drawer .nb-row a { padding: 6px 0; }
+  .nb-drawer .nb-check { margin-top: 7px; }
+  .nb-drawer .sub { padding-left: 30px; margin: 0 0 6px; }
+  .nb-drawer .sub a { display: block; padding: 6px 0; color: var(--ink-sub); }
+  .nb-drawer a.is-active { font-weight: 700; }
+
+  /* ---- 見出しのリンク ---- */
+  .nb-anchor { margin-left: 6px; padding: 0 6px; border-radius: 6px; font-size: 0.75em; font-weight: 400; color: var(--ink-sub); text-decoration: none; opacity: 0; transition: opacity .15s; }
+  :is(h2, h3, h4):hover > .nb-anchor, .nb-anchor:focus-visible { opacity: 1; }
+  @media (hover: none) { .nb-anchor { display: none; } }
+
+  /* ---- 表・図の横スクロールの案内 ---- */
+  .nb-more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+  .nb-more-left { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
+  .nb-more-left.nb-more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+  .nb-scroll-hint { display: none; margin: calc(var(--sp-3) * -1) 0 var(--sp-3); font-size: var(--fs-meta); color: var(--ink-muted); }
+  .nb-scroll-hint.is-shown { display: block; }
+
+  /* ---- 図の拡大 ---- */
+  .nb-fig { position: relative; margin: var(--sp-4) 0; }
+  .nb-fig > figure { margin: 0; }
+  .nb-expand {
+    position: absolute; top: -14px; right: var(--sp-2); z-index: 1;
+    min-height: 28px; min-width: 28px; padding: 0 10px; font-size: var(--fs-meta);
+    color: var(--ink-sub); background: var(--sheet);
+  }
+  .nb-expand svg { width: 14px; height: 14px; }
+  .nb-lightbox {
+    width: min(1200px, 96vw); max-width: none; max-height: 92dvh; padding: 0;
+    border: 1.5px solid var(--ink); border-radius: 12px; background: var(--sheet); color: var(--ink);
+  }
+  .nb-lightbox::backdrop { background: rgb(10 14 20 / 0.6); }
+  .nb-lightbox .nb-dialog-head strong { font-family: var(--font-body); font-weight: 400; font-size: var(--fs-small); color: var(--ink-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nb-lightbox figure { margin: 0; padding: var(--sp-3); overflow: auto; }
+  .nb-lightbox figure > svg { min-width: 760px; border: 0; padding: 0; }
+
+  /* ---- コードのコピー ---- */
+  .nb-code { position: relative; margin: var(--sp-4) 0; }
+  .nb-code > pre { margin: 0; padding-right: 96px; }
+  .nb-copy { position: absolute; top: var(--sp-1); right: var(--sp-1); min-height: 32px; padding: 0 10px; font-size: var(--fs-meta); color: var(--ink-sub); }
+  .nb-copy svg { width: 16px; height: 16px; }
+
+  /* ---- 確認問題の一括表示 ---- */
+  .nb-quiz-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-1) var(--sp-2); max-width: var(--measure); margin: 0 0 var(--sp-2); font-size: var(--fs-small); color: var(--ink-sub); }
+
+  /* ---- シリーズ・関連ノート（トップページの一覧から自動で作る） ---- */
+  .nb-related { margin-top: var(--sp-5); }
+  .nb-related h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-h3); font-weight: 700; line-height: 1.5; letter-spacing: 0; }
+  .nb-related > section + section { margin-top: var(--sp-4); }
+  .nb-series { padding: 20px var(--sp-3); border: 1.5px dashed var(--rule); border-radius: 10px; }
+  .nb-series ol { margin: 0; padding-left: 1.6em; }
+  .nb-series li + li { margin-top: 4px; }
+  .nb-series .is-current { font-weight: 700; background: linear-gradient(transparent 60%, var(--hl) 60%); }
+  .nb-pn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-1) var(--sp-3); margin-top: var(--sp-2); padding-top: var(--sp-2); border-top: 1px dashed var(--rule); }
+  .nb-pn .is-next { margin-left: auto; text-align: right; }
+  .nb-list { list-style: none; margin: 0; padding: 0; }
+  .nb-list li { padding: 12px 0; border-bottom: 1px dashed var(--rule); }
+  .nb-list li:first-child { border-top: 1px dashed var(--rule); }
+  .nb-list a { font-weight: 700; }
+  .nb-list .s { display: block; margin-top: 2px; font-size: var(--fs-small); line-height: 1.7; color: var(--ink-sub); }
+  .nb-list .m { display: block; font-size: var(--fs-meta); color: var(--ink-muted); }
+
+  /* ---- 先頭へ・通知 ---- */
+  .nb-fab {
+    position: fixed; right: var(--sp-3); bottom: var(--sp-3); z-index: 40; width: 48px; height: 48px; padding: 0;
+    box-shadow: var(--sheet-shadow); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s;
+  }
+  .nb-fab.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+  .nb-toast {
+    position: fixed; left: 50%; bottom: var(--sp-4); z-index: 60; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+    padding: var(--sp-1) var(--sp-2); border-radius: 8px; background: var(--ink); color: var(--sheet); font-size: var(--fs-small); letter-spacing: 0;
+    transition: opacity .2s, transform .2s;
+  }
+  .nb-toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---- 900px以下: 目次はヘッダーから開く ---- */
+  @media (max-width: 900px) {
+    .page { display: block; max-width: calc(var(--sheet-w) + var(--sp-3) * 2); padding: var(--sp-3) var(--sp-2) var(--sp-5); }
+    .toc { position: static; max-height: none; overflow: visible; margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); background: var(--sheet); }
+    .nb-js .page > .toc { display: none; }
+    .nb-toc-btn { display: inline-flex; }
+    .sheet { padding: 40px 32px 56px; }
+  }
+  @media (max-width: 600px) {
+    :root { --topbar-h: 56px; }
+    .page { padding: var(--sp-2) 10px var(--sp-4); }
+    .sheet { padding: 32px 20px 48px; }
+    .nb-topbar-inner { padding: 0 var(--sp-1) 0 var(--sp-2); gap: var(--sp-1); }
+    .nb-where, .nb-btn .label-wide { display: none; }
+    .nb-actions { gap: 6px; }
+    .nb-btn { padding: 0 10px; }
+    .prose h2 { margin-top: 64px; }
+    .memo { flex-basis: 100%; padding-left: 1em; }
+    table.nb-term tbody tr > :first-child { white-space: normal; min-width: 7em; }
+    .table-wrap :is(th, td) { min-width: 5em; }
+    .eli5 figure > svg { padding: 12px; }
+    .nb-fab { right: var(--sp-2); bottom: var(--sp-2); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after, ::details-content { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { background: #fff; }
+    .nb-topbar, .nb-fab, .nb-toast, .nb-anchor, .nb-copy, .nb-expand, .nb-quiz-tools, .nb-scroll-hint, .nb-skip, .page > .toc, .nb-toc-note { display: none !important; }
+    .page { display: block; max-width: none; padding: 0; }
+    .sheet { box-shadow: none; padding: 0; }
+    .nb-more-left, .nb-more-right { -webkit-mask-image: none; mask-image: none; }
+    figure, .quiz, .table-wrap, .callout { break-inside: avoid; }
+  }
+</style>
+<script>try{var t=localStorage.getItem('ln-theme'),f=localStorage.getItem('ln-fs'),r=document.documentElement;if(t==='light'||t==='dark')r.setAttribute('data-theme',t);if(f==='l'||f==='xl')r.setAttribute('data-fs',f);}catch(e){}</script>
+<!-- notebook-ui:end -->
+<style>
+  /* このレポートだけで使うスタイル（必要なときだけ書く。色は上の CSS 変数を使う） */
+  /* 横長の図は、狭い画面で縮めすぎると文字が 12px を下回るため、図の中だけ横スクロールさせる
+     （viewBox 幅 720、最小の文字 14 → 内側 620px 以上を保つ） */
+  figure.wide { overflow-x: auto; }
+  figure.wide > svg { min-width: 660px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="toc" aria-label="目次">
+    <h2>もくじ</h2>
+    <ol>
+      <li><a href="#s1">概要</a></li>
+      <li><a href="#s2">基本用語</a></li>
+      <li><a href="#s3">全体像：アプリ別の使い方</a></li>
+      <li><a href="#s4">実例の一覧：8社の数字</a></li>
+      <li><a href="#s5">実例の詳細：5社の使い方</a></li>
+      <li><a href="#s6">現場で試す：4つのフロー</a></li>
+      <li><a href="#s7">効果の実態：得意と苦手</a></li>
+      <li><a href="#s8">注意点とよくある誤解</a></li>
+      <li><a href="#s9">確認問題</a></li>
+      <li><a href="#s10">参考リンク</a></li>
+    </ol>
+  </nav>
+
+  <article class="sheet">
+    <header class="cover">
+      <a class="back" href="../index.html">学習ノートに戻る</a>
+      <h1>Microsoft 365 Copilotの活用実例：IT企業がTeams・Outlookとどう組み合わせているか</h1>
+      <ul class="meta">
+        <li>作成日 2026-12-24</li>
+        <li>分野 AI</li>
+      </ul>
+    </header>
+
+    <main class="prose">
+
+      <h2 id="s1">概要</h2>
+      <div class="callout summary">
+        <span class="label">3行でいうと</span>
+        <ol>
+          <li>IT企業で実例が多いのは、<mark>会議の議事録</mark>（Teams）、メールの要約（Outlook）、資料の下書きとレビュー（Word・PowerPoint）の3つである。</li>
+          <li>うまく定着させた会社は、「議事録はCopilotに任せる」「上司に出す前にCopilotで一次レビューする」のように、使う場面を<mark>業務の決まり</mark>にしている。</li>
+          <li>文章の要約と下書きは効果が出やすい。一方、Excelの分析やPowerPointの作成は、英国政府の実験で品質が下がった例があり、<mark>人の確認</mark>が欠かせない。</li>
+        </ol>
+      </div>
+      <p>このノートは、すでにMicrosoft 365 Copilot（Premium）を使っている人に向けて、他社の使い方と自分の現場での試し方をまとめたものである。仕組み、権限の整理、エージェントを作る道具の選び方は<a href="microsoft-365-copilot-it-business.html">Microsoft 365 Copilotの活用法：IT企業の職種別の使いどころとエージェント</a>で扱っている。</p>
+      <div class="callout note">
+        <span class="label">事例の読み方</span>
+        <p>企業の事例は、Microsoftが公開した顧客事例と発表記事をもとにした。成功例に偏りやすく、数字の多くは企業の自己申告である。そのため、英国とオーストラリアの政府機関による評価も並べて載せた。確認日はすべて2026-12-24。</p>
+      </div>
+
+      <h2 id="s2">基本用語</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>用語</th><th>意味</th></tr></thead>
+          <tbody>
+            <tr><td>Premium</td><td>有償のアドオンライセンス。メール、会議、ファイルなどの社内データを自動で参照できる。</td></tr>
+            <tr><td>月間利用率（MAU）</td><td>ライセンスを持つ人のうち、その月に使った人の割合。1回でも使えば数に入ることがあり、成果の大きさは分からない。</td></tr>
+            <tr><td>自己申告</td><td>利用者のアンケートや企業の社内集計による数字。第三者が時間を計ったものではない。</td></tr>
+            <tr><td>比較群</td><td>Copilotを使わない人たちのグループ。使った人との差を見るために置く。</td></tr>
+            <tr><td>ファシリテーター</td><td>Teams会議に参加し、共有のメモ、議題、時間を管理するエージェント。追加にはCopilotライセンスが要る。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="s3">全体像：どのアプリで何に使われているか</h2>
+      <figure class="wide">
+        <svg viewBox="0 0 720 276" role="img" aria-label="Teams、Outlook、SharePointのデータを、中央のCopilot Chatが横断してまとめ、Word、PowerPoint、Plannerの成果物にする。成果物は最後に人が確認する。">
+          <title>アプリの組み合わせの全体像</title>
+          <defs><marker id="f1-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+          <text x="86" y="26" text-anchor="middle" font-size="14" font-weight="700">データの源</text>
+          <text x="498" y="26" text-anchor="middle" font-size="14" font-weight="700">成果物</text>
+          <!-- データの源 -->
+          <rect x="16" y="40" width="140" height="64" rx="10" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+          <text x="86" y="67" text-anchor="middle" font-size="16" font-weight="700">Teams</text>
+          <text x="86" y="91" text-anchor="middle" font-size="14">会議・チャット</text>
+          <rect x="16" y="118" width="140" height="64" rx="10" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+          <text x="86" y="145" text-anchor="middle" font-size="16" font-weight="700">Outlook</text>
+          <text x="86" y="169" text-anchor="middle" font-size="14">メール</text>
+          <rect x="16" y="196" width="140" height="64" rx="10" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+          <text x="86" y="223" text-anchor="middle" font-size="16" font-weight="700">SharePoint</text>
+          <text x="86" y="247" text-anchor="middle" font-size="14">ファイル</text>
+          <!-- 中央 -->
+          <line x1="156" y1="72" x2="206" y2="128" stroke="currentColor" stroke-width="2" marker-end="url(#f1-ah)"/>
+          <line x1="156" y1="150" x2="206" y2="150" stroke="currentColor" stroke-width="2" marker-end="url(#f1-ah)"/>
+          <line x1="156" y1="228" x2="206" y2="172" stroke="currentColor" stroke-width="2" marker-end="url(#f1-ah)"/>
+          <rect x="212" y="110" width="160" height="80" rx="10" fill="var(--marker-fill)" stroke="currentColor" stroke-width="2"/>
+          <text x="292" y="145" text-anchor="middle" font-size="17" font-weight="700">Copilot Chat</text>
+          <text x="292" y="171" text-anchor="middle" font-size="14">社内データを横断</text>
+          <line x1="372" y1="128" x2="422" y2="74" stroke="currentColor" stroke-width="2" marker-end="url(#f1-ah)"/>
+          <line x1="372" y1="150" x2="422" y2="150" stroke="currentColor" stroke-width="2" marker-end="url(#f1-ah)"/>
+          <line x1="372" y1="172" x2="422" y2="226" stroke="currentColor" stroke-width="2" marker-end="url(#f1-ah)"/>
+          <!-- 成果物 -->
+          <rect x="428" y="40" width="140" height="64" rx="10" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+          <text x="498" y="67" text-anchor="middle" font-size="16" font-weight="700">Word</text>
+          <text x="498" y="91" text-anchor="middle" font-size="14">議事録・回答書</text>
+          <rect x="428" y="118" width="140" height="64" rx="10" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+          <text x="498" y="145" text-anchor="middle" font-size="16" font-weight="700">PowerPoint</text>
+          <text x="498" y="169" text-anchor="middle" font-size="14">提案・報告</text>
+          <rect x="428" y="196" width="140" height="64" rx="10" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+          <text x="498" y="223" text-anchor="middle" font-size="16" font-weight="700">Planner</text>
+          <text x="498" y="247" text-anchor="middle" font-size="14">タスク</text>
+          <!-- 人が確認 -->
+          <line x1="568" y1="72" x2="606" y2="128" stroke="currentColor" stroke-width="2" marker-end="url(#f1-ah)"/>
+          <line x1="568" y1="150" x2="606" y2="150" stroke="currentColor" stroke-width="2" marker-end="url(#f1-ah)"/>
+          <line x1="568" y1="228" x2="606" y2="172" stroke="currentColor" stroke-width="2" marker-end="url(#f1-ah)"/>
+          <rect x="612" y="110" width="92" height="80" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+          <g transform="translate(658 140)" fill="var(--code-bg)" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="0" cy="-9" r="6"/><path d="M-11 11 C-11 -1 11 -1 11 11 Z"/></g>
+          <text x="658" y="176" text-anchor="middle" font-size="16" font-weight="700">人が確認</text>
+        </svg>
+        <figcaption><b>図1</b>各社の事例に出てくる使い方の全体像。Teams、Outlook、SharePointのデータをCopilot Chatがまとめ、WordやPowerPointなどの成果物にする。最後は人が確認する。</figcaption>
+      </figure>
+      <p>各社の事例に出てくる使い方を、アプリごとに整理すると次のようになる。</p>
+      <div class="table-wrap">
+        <table>
+          <caption>アプリ別の使い方と、実際に使っている会社</caption>
+          <thead><tr><th>アプリ</th><th>実例に出てくる使い方</th><th>会社</th></tr></thead>
+          <tbody>
+            <tr><td>Teams</td><td>議事録、要点整理、欠席した会議の把握</td><td>富士通、NTTドコモ、Presidio、Microsoft</td></tr>
+            <tr><td>Outlook</td><td>長いメールの要約、休暇明けの確認、受信箱の整理</td><td>Presidio、Microsoft</td></tr>
+            <tr><td>Word・PowerPoint</td><td>資料の下書き、技術文書から顧客向け資料への作り替え、提案依頼書（RFP）への回答</td><td>NTTドコモ、Presidio、Accenture</td></tr>
+            <tr><td>Copilot Chat</td><td>社内情報の検索、提出前のレビュー、過去資料との表現の照合</td><td>NTTドコモ、Microsoft、Accenture</td></tr>
+            <tr><td>エージェント</td><td>問い合わせの一次対応、ライセンス管理、営業の下調べ</td><td>富士通、NTTデータ、アバナード</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="s4">実例の一覧：IT企業8社の規模と公表された数字</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>IT企業・通信企業の公表内容（数字はすべて企業またはMicrosoftの公表値）</caption>
+          <thead><tr><th>会社</th><th>規模</th><th>公表された結果</th></tr></thead>
+          <tbody>
+            <tr><td>富士通</td><td>約10万ライセンス（2026年4月）</td><td>利用率90%以上（2026年6月）。年間約30万件の問い合わせ対応のうち、約75%をエージェントで自動化</td></tr>
+            <tr><td>NTTデータグループ</td><td>国内2万ユーザー（2026年）</td><td>4週間で3件のエージェントを開発。社内コミュニティは3,400名超</td></tr>
+            <tr><td>NTTドコモ</td><td>約26,700ライセンス（2026年1月）</td><td>配備1か月後の月間利用率90%。目標とした「1人あたり月10時間の創出」を超過（Microsoftの指標で算出）</td></tr>
+            <tr><td>Presidio（米国）</td><td>300人（2023年12月に開始）</td><td>利用率が約60%から90%超に上昇。全体で月約1,200時間を削減（自社の計算）</td></tr>
+            <tr><td>Accenture</td><td>約743,000人へ展開中</td><td>約20万ライセンスの集団で月間利用率89%。84%が「なくなったら、とても恋しく思う」と回答</td></tr>
+            <tr><td>アバナード</td><td>営業担当者の25%に専用ツールを展開</td><td>よく使う人は、使わない同僚より商談の創出が43%多い</td></tr>
+            <tr><td>Infosys・Wipro（インド）</td><td>各10万人超（2026年6月）</td><td>月間利用率はInfosysが91%超、Wiproが95%超。Wiproは利用者が作ったエージェントが29,000件超</td></tr>
+            <tr><td>Microsoft</td><td>全社員（2024年2月に展開完了）</td><td>展開期の3か月で合計90万時間を削減（算出方法の記載なし）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>利用率と削減時間は、測り方が会社ごとに違う。横に並べて優劣を比べることはできない。</p>
+
+      <h2 id="s5">実例の詳細：現場で参考になる5社の使い方</h2>
+      <h3>NTTドコモ：使う場面を「業務の前提」に決めた</h3>
+      <p>NTTドコモは、全社員に共通する会議、資料作成とレビュー、情報検索から始めた。特徴は、AIの利用を推奨にとどめず、業務の決まりにした点にある。</p>
+      <ul>
+        <li><strong>会議</strong>：議論と意思決定は人が集中し、議事録と要点整理はすべてCopilotに任せる。</li>
+        <li><strong>資料レビュー</strong>：上司に提出する前に、まずCopilotが一次レビューをする。</li>
+        <li><strong>上長エージェント</strong>：情報システム部門の部長14名が、自分の観点や人柄を反映したエージェントを作った。部下は資料のレビューや壁打ちに使う。</li>
+      </ul>
+      <p>つまずきもあった。AIの指摘が率直すぎて、使い始めに戸惑う社員がいた。そこで「AIは思考を整理する補助で、最終判断は人がする」という前提を改めて共有している。</p>
+
+      <h3>Presidio：会議とメールの負担を減らし、提案に時間を回した</h3>
+      <p>Presidioは、営業、エンジニア、プロジェクトマネージャーなど300人で始めた。</p>
+      <ul>
+        <li><strong>プロジェクトマネージャー</strong>：会議の要約で、平均して週6時間を節約した。</li>
+        <li><strong>営業</strong>：文字起こしをCopilotに任せ、メモを取らずに顧客との会話に集中する。</li>
+        <li><strong>営業とエンジニア</strong>：Wordの技術文書から、顧客向けの説明資料を数分で作る。RFP対応の時間は90%減った。</li>
+        <li><strong>全員</strong>：メールの要約で、長い休暇のあとでも早く状況をつかむ。</li>
+      </ul>
+      <p>最初の利用率は約60%だった。プロンプトの書き方などの動画を60本以上作り、成功例やコツを共有するサイトも設けて、90%超まで上げた。数字はいずれもPresidioの公表値で、計算方法は書かれていない。</p>
+
+      <h3>富士通：TeamsとOutlookを業務の入口にした</h3>
+      <p>富士通は、2025年7月に7,500ライセンスで試し、2026年1月に3万、4月に約10万へ広げた。議事録や資料の作成に使うほか、Copilotを入口にして業務システムやエージェントにつなぐ構成を目指している。</p>
+      <p>社内サービスデスクでは、エージェントが一次対応と判定を担う。担当者は、ナレッジの改善やAIの精度向上に時間を使えるようになった。この「約75%を自動化」はエージェントの成果であり、会議の要約やメールの下書きによる効果ではない。</p>
+      <p>定着には、優れた使い方を表彰するコンテストと、よく使う人どうしの情報交換会が役立っている。顧客先の環境やセキュリティの制約でCopilotを使えない社員がいることは、課題として残る。客先常駐の多い会社では同じ問題が起きやすい。</p>
+
+      <h3>NTTデータグループ：エージェントの回答精度をデータの置き方で改善した</h3>
+      <p>NTTデータグループは、簡単な用途にAgent Builder、複雑な処理にCopilot Studioを使い分けている。社内の質問に答えるエージェントは、当初、回答の精度が上がらなかった。参照先をSharePointから、表の形でデータを持てるDataverseに変えたところ、精度が上がった。どれだけ上がったかの数値は公表されていない。</p>
+      <p>開発では、要件を固めて形にするまでに約1週間、残りは改善の繰り返しに使った。最初から完璧な仕様を作らず、小さく作って現場に見せる進め方が有効だったと振り返っている。</p>
+
+      <h3>Accentureとアバナード：過去の資料と照らし、営業の下調べを速くした</h3>
+      <p>Accentureのマーケティング部門では、原稿の下書きと修正に加えて、過去の資料と表現が合っているかの確認にCopilotを使う。別の部署で似た取り組みが進んでいないかも調べ、重複を減らしている。</p>
+      <p>アバナードは、社内データ、業界情報、公開資料をまとめて顧客像を示す営業用のエージェントを作った。営業担当者は、提案資料や通話の記録を入れた共有のCopilotノートブックと組み合わせて使う。商談の創出が43%多いという結果は、もともと熱心な人ほどよく使っている可能性があり、ツールだけの効果とは言い切れない。</p>
+
+      <h2 id="s6">現場で試す：アプリを組み合わせた4つの業務フロー</h2>
+      <p>ここからは、上の実例と公式資料をもとにした<strong>筆者の提案</strong>である。依頼文は筆者が作った例文で、企業が使った文ではない。</p>
+
+      <h3>会議：Teamsの要約から議事録、タスク登録まで</h3>
+      <figure class="wide">
+        <svg viewBox="0 0 720 252" role="img" aria-label="会議のフロー。Teamsの文字起こし、Copilotで決定事項とTODOを整理、人が確認、Wordで議事録、Outlookで確認依頼、Plannerでタスク、の順に進む。">
+          <title>会議のフロー</title>
+          <defs><marker id="f2-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+          <rect x="20" y="24" width="180" height="72" rx="10" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+          <text x="110" y="54" text-anchor="middle" font-size="16" font-weight="700">Teams</text>
+          <text x="110" y="80" text-anchor="middle" font-size="14">文字起こし</text>
+          <line x1="200" y1="60" x2="264" y2="60" stroke="currentColor" stroke-width="2.5" marker-end="url(#f2-ah)"/>
+          <rect x="270" y="24" width="180" height="72" rx="10" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+          <text x="360" y="54" text-anchor="middle" font-size="16" font-weight="700">Copilot</text>
+          <text x="360" y="80" text-anchor="middle" font-size="14">決定事項とTODO</text>
+          <line x1="450" y1="60" x2="514" y2="60" stroke="currentColor" stroke-width="2.5" marker-end="url(#f2-ah)"/>
+          <rect x="520" y="24" width="180" height="72" rx="10" fill="var(--marker-fill)" stroke="currentColor" stroke-width="2"/>
+          <text x="610" y="54" text-anchor="middle" font-size="16" font-weight="700">人が確認</text>
+          <text x="610" y="80" text-anchor="middle" font-size="14">話者・数字・固有名詞</text>
+          <path d="M610 96 V128 H110 V154" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f2-ah)"/>
+          <rect x="20" y="160" width="180" height="72" rx="10" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+          <text x="110" y="190" text-anchor="middle" font-size="16" font-weight="700">Word</text>
+          <text x="110" y="216" text-anchor="middle" font-size="14">議事録</text>
+          <line x1="200" y1="196" x2="264" y2="196" stroke="currentColor" stroke-width="2.5" marker-end="url(#f2-ah)"/>
+          <rect x="270" y="160" width="180" height="72" rx="10" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+          <text x="360" y="190" text-anchor="middle" font-size="16" font-weight="700">Outlook</text>
+          <text x="360" y="216" text-anchor="middle" font-size="14">確認依頼</text>
+          <line x1="450" y1="196" x2="514" y2="196" stroke="currentColor" stroke-width="2.5" marker-end="url(#f2-ah)"/>
+          <rect x="520" y="160" width="180" height="72" rx="10" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+          <text x="610" y="190" text-anchor="middle" font-size="16" font-weight="700">Planner</text>
+          <text x="610" y="216" text-anchor="middle" font-size="14">タスク</text>
+        </svg>
+        <figcaption><b>図2</b>会議のフロー。要約のあとに人が確認する段を入れてから、議事録、確認依頼、タスク登録へ進む。</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>手順</th><th>やること</th><th>人が確認すること</th></tr></thead>
+          <tbody>
+            <tr><td>1. Teams</td><td>会議オプションでCopilotを「会議中と会議後」にし、文字起こしを始める</td><td>参加者への周知</td></tr>
+            <tr><td>2. Teams</td><td>「決定事項、未決事項、TODOに分けて表にして。発言にない担当者や期限は『未定』と書いて」</td><td>話者、数字、固有名詞</td></tr>
+            <tr><td>3. Word</td><td>「この内容を、目的、決定事項、TODOの見出しで議事録に整えて」</td><td>社外に出せない発言</td></tr>
+            <tr><td>4. Outlook</td><td>「参加者に議事録の確認をお願いするメールを3行で下書きして」</td><td>宛先、期限、添付</td></tr>
+            <tr><td>5. Planner</td><td>TODOをタスクにする。Copilotライセンスがあれば、AIによるタスク作成も使える</td><td>担当者と期限</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>会議の条件：会議後に使うには文字起こしが要る</h3>
+      <div class="eli5">
+        <span class="eli5-label">やさしく図解</span>
+        <figure>
+          <svg viewBox="0 0 360 404" role="img" aria-label="左は「会議中のみ」の設定。記録が残らず、会議後は聞けない。右は「会議中と会議後」にして文字起こしを始めた場合。記録が残り、会議後も聞ける。">
+            <title>会議のあとも聞けるかは文字起こしで決まる</title>
+            <defs><marker id="f3-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+            <!-- 設定 -->
+            <rect x="12" y="16" width="162" height="68" rx="10" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+            <text x="93" y="56" text-anchor="middle" font-size="16" font-weight="700">「会議中のみ」</text>
+            <rect x="186" y="16" width="162" height="68" rx="10" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+            <text x="267" y="44" text-anchor="middle" font-size="16" font-weight="700">「会議中と会議後」</text>
+            <text x="267" y="70" text-anchor="middle" font-size="16">＋文字起こし開始</text>
+            <line x1="93" y1="88" x2="93" y2="120" stroke="currentColor" stroke-width="2.5" marker-end="url(#f3-ah)"/>
+            <line x1="267" y1="88" x2="267" y2="120" stroke="currentColor" stroke-width="2.5" marker-end="url(#f3-ah)"/>
+            <!-- 記録 -->
+            <rect x="12" y="126" width="162" height="110" rx="10" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
+            <g transform="translate(93 168)" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"><rect x="-18" y="-24" width="36" height="48" rx="4"/></g>
+            <text x="93" y="222" text-anchor="middle" font-size="16">記録が残らない</text>
+            <rect x="186" y="126" width="162" height="110" rx="10" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+            <g transform="translate(267 168)" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="-18" y="-24" width="36" height="48" rx="4"/><line x1="-9" y1="-10" x2="9" y2="-10"/><line x1="-9" y1="0" x2="9" y2="0"/><line x1="-9" y1="10" x2="4" y2="10"/></g>
+            <text x="267" y="222" text-anchor="middle" font-size="16">記録が残る</text>
+            <line x1="93" y1="240" x2="93" y2="272" stroke="currentColor" stroke-width="2.5" marker-end="url(#f3-ah)"/>
+            <line x1="267" y1="240" x2="267" y2="272" stroke="currentColor" stroke-width="2.5" marker-end="url(#f3-ah)"/>
+            <!-- 会議後 -->
+            <rect x="12" y="278" width="162" height="110" rx="10" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
+            <g transform="translate(93 322)" fill="var(--code-bg)" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="-24" y="-18" width="48" height="36" rx="9"/><line x1="0" y1="-18" x2="0" y2="-26"/><circle cx="0" cy="-30" r="3"/><circle cx="-9" cy="-3" r="3.5" fill="currentColor" stroke="none"/><circle cx="9" cy="-3" r="3.5" fill="currentColor" stroke="none"/><line x1="-8" y1="9" x2="8" y2="9"/></g>
+            <text x="93" y="372" text-anchor="middle" font-size="16" font-weight="700">会議後は聞けない</text>
+            <rect x="186" y="278" width="162" height="110" rx="10" fill="var(--marker-fill)" stroke="currentColor" stroke-width="2"/>
+            <g transform="translate(267 322)" fill="var(--code-bg)" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="-24" y="-18" width="48" height="36" rx="9"/><line x1="0" y1="-18" x2="0" y2="-26"/><circle cx="0" cy="-30" r="3"/><circle cx="-9" cy="-3" r="3.5" fill="currentColor" stroke="none"/><circle cx="9" cy="-3" r="3.5" fill="currentColor" stroke="none"/><line x1="-8" y1="9" x2="8" y2="9"/></g>
+            <text x="267" y="372" text-anchor="middle" font-size="16" font-weight="700">会議後も聞ける</text>
+          </svg>
+          <figcaption><b>図3</b>会議が終わったあとにCopilotへ質問できるかは、会議オプションの設定と文字起こしで決まる（イメージ）。</figcaption>
+        </figure>
+      </div>
+      <div class="with-memo">
+        <p>「会議中のみ」に設定した会議では、音声データが保存されず、<mark>終了後にCopilotへ質問できない</mark>。主催者がCopilotをオフにすると、録画と文字起こしも止まる。エンドツーエンドで暗号化した会議では使えない。</p>
+        <aside class="memo">後で聞くなら<br>「会議後」＋文字起こし</aside>
+      </div>
+      <p>共有のメモを残したいときは、ファシリテーターを追加する方法もある。使えるのは予定された会議だけで、チャネル会議や「今すぐ会議」には追加できない。タスクの作成と更新を頼む機能は、まだパブリックプレビューである。</p>
+
+      <h3>メール：Outlookの要約から顧客への回答まで</h3>
+      <ol>
+        <li>Outlookで長いスレッドを開き、「Copilotによる要約」を選ぶ。要約の番号を選ぶと、元のメールに移動して確かめられる。</li>
+        <li>Copilot Chatで過去の資料と照らす。例文：「このスレッドで未回答の質問を一覧にして。関連する提案書と議事録を探し、根拠のファイル名も示して」</li>
+        <li>返信を下書きする。例文：「確認できた内容だけで返信案を作って。納期と金額は空欄にして」</li>
+      </ol>
+      <p>送信前に、<mark>約束してよい納期と金額か</mark>、ほかの顧客の情報が混ざっていないかを人が確認する。</p>
+
+      <h3>報告：Teams、メール、会議から週次報告を作る</h3>
+      <ol>
+        <li>Copilot Chatに頼む。例文：「今週の〇〇プロジェクトについて、チャット、メール、会議から、進捗、遅延のリスク、決定事項を3点ずつまとめて。それぞれ根拠を示して」</li>
+        <li>根拠のリンクを開き、日付と数字を確かめる。</li>
+        <li>確認した内容をWordかPowerPointに移し、報告の形に整える。</li>
+      </ol>
+
+      <h3>レビュー：上司に出す前に一次チェックを受ける</h3>
+      <p>NTTドコモの決まりを、個人で試す方法である。提出前の資料を開き、次のように頼む。</p>
+      <p>例文：「あなたは予算を承認する部長です。この提案書を読み、判断に足りない情報、根拠の弱い主張、想定される質問を3つずつ挙げて」</p>
+      <div class="with-memo">
+        <p>指摘をすべて受け入れる必要はない。<mark>直すものを自分で選び</mark>、数字と事実は元の資料で確かめる。</p>
+        <aside class="memo">指摘は材料。<br>決めるのは自分</aside>
+      </div>
+
+      <h3>料金：Premiumに含まれないものに注意する</h3>
+      <p>上の4つのフローは、Premiumのライセンスで使える機能で組み立てた。作業を代行するCopilot Coworkなどは、Premiumに加えて使った分の料金がかかり、管理者の設定も要る。会社で使えるかを先に確認する。</p>
+
+      <h2 id="s7">効果の実態：得意な作業と苦手な作業</h2>
+      <h3>作業別の差：要約は速く、Excel分析は遅くなった</h3>
+      <p>英国のビジネス・通商省（DBT）は、同じ作業をCopilotありとなしで行い、時間と品質を比べた。</p>
+      <div class="table-wrap">
+        <table>
+          <caption>DBTの観察実験（2024年10〜12月の試行。点数は5点満点）</caption>
+          <thead><tr><th>作業</th><th>時間（あり／なし）</th><th>品質（あり／なし）</th></tr></thead>
+          <tbody>
+            <tr><td>報告書の要約</td><td>12分37秒／41分34秒</td><td>4.0／3.0</td></tr>
+            <tr><td>メールの作成</td><td>7分30秒／7分43秒</td><td>4.7／3.5</td></tr>
+            <tr><td>PowerPointの作成</td><td>10分47秒／18分30秒</td><td>1.0／2.0</td></tr>
+            <tr><td>Excelのデータ分析</td><td>25分01秒／20分33秒</td><td>1.5／2.7</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="with-memo">
+        <p>人数が少ない実験なので、DBT自身も補足的な結果として扱うよう求めている。2024年の製品での結果でもあり、今の機能とは差がある可能性がある。それでも、<mark>作業によって向き不向きがある</mark>ことは読み取れる。</p>
+        <aside class="memo">文章は得意。<br>表とスライドは苦手</aside>
+      </div>
+
+      <h3>削減時間：1日19分と26分では測り方が違う</h3>
+      <div class="eli5">
+        <span class="eli5-label">やさしく図解</span>
+        <figure>
+          <svg viewBox="0 0 360 400" role="img" aria-label="左は自己申告。使った人だけに何分減ったかを聞くので、感覚の数字になる。右は比較群あり。使った人と使わない人の両方に聞くので、差が見える。">
+            <title>自己申告と比較群の違い</title>
+            <defs><marker id="f4-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+            <!-- 見出し -->
+            <rect x="12" y="16" width="162" height="34" rx="8" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+            <text x="93" y="39" text-anchor="middle" font-size="16" font-weight="700">自己申告</text>
+            <rect x="186" y="16" width="162" height="34" rx="8" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+            <text x="267" y="39" text-anchor="middle" font-size="16" font-weight="700">比較群あり</text>
+            <!-- 質問 -->
+            <rect x="12" y="66" width="162" height="48" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text x="93" y="96" text-anchor="middle" font-size="16">「何分減った？」</text>
+            <rect x="186" y="66" width="162" height="48" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text x="267" y="96" text-anchor="middle" font-size="16">両方に聞く</text>
+            <line x1="93" y1="118" x2="93" y2="144" stroke="currentColor" stroke-width="2.5" marker-end="url(#f4-ah)"/>
+            <line x1="267" y1="118" x2="267" y2="144" stroke="currentColor" stroke-width="2.5" marker-end="url(#f4-ah)"/>
+            <!-- 聞く相手 -->
+            <g transform="translate(66 178)" fill="var(--code-bg)" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="0" cy="-16" r="10"/><path d="M-18 18 C-18 -2 18 -2 18 18 Z"/></g>
+            <g transform="translate(120 178)" fill="var(--code-bg)" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="0" cy="-16" r="10"/><path d="M-18 18 C-18 -2 18 -2 18 18 Z"/></g>
+            <text x="93" y="222" text-anchor="middle" font-size="16">使った人だけ</text>
+            <g transform="translate(226 178)" fill="var(--code-bg)" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="0" cy="-16" r="10"/><path d="M-18 18 C-18 -2 18 -2 18 18 Z"/></g>
+            <g transform="translate(308 178)" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="0" cy="-16" r="10"/><path d="M-18 18 C-18 -2 18 -2 18 18 Z"/></g>
+            <text x="226" y="222" text-anchor="middle" font-size="16">使う人</text>
+            <text x="308" y="222" text-anchor="middle" font-size="16">使わない人</text>
+            <line x1="93" y1="234" x2="93" y2="264" stroke="currentColor" stroke-width="2.5" marker-end="url(#f4-ah)"/>
+            <line x1="267" y1="234" x2="267" y2="264" stroke="currentColor" stroke-width="2.5" marker-end="url(#f4-ah)"/>
+            <!-- 結果 -->
+            <rect x="12" y="270" width="162" height="112" rx="10" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
+            <rect x="82" y="296" width="22" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
+            <line x1="62" y1="336" x2="124" y2="336" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <text x="93" y="366" text-anchor="middle" font-size="16" font-weight="700">感覚の数字</text>
+            <rect x="186" y="270" width="162" height="112" rx="10" fill="var(--marker-fill)" stroke="currentColor" stroke-width="2"/>
+            <rect x="241" y="296" width="22" height="40" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+            <rect x="271" y="314" width="22" height="22" fill="var(--code-bg)" stroke="currentColor" stroke-width="2"/>
+            <line x1="231" y1="336" x2="303" y2="336" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <text x="267" y="366" text-anchor="middle" font-size="16" font-weight="700">差が見える</text>
+          </svg>
+          <figcaption><b>図4</b>自己申告は使った人の感覚による数字で、比較群を置くと使わない人との差が見える（イメージ）。</figcaption>
+        </figure>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>政府機関による評価</caption>
+          <thead><tr><th>調査</th><th>結果</th><th>読むときの注意</th></tr></thead>
+          <tbody>
+            <tr><td>英国政府全体（約2万人、2024年9〜12月）</td><td>1日平均26分の削減</td><td>利用者の自己申告。比較群はない</td></tr>
+            <tr><td>英国 雇用年金省（3,549人、2024年10月〜2025年3月）</td><td>1日平均19分の削減</td><td>使わない人と比較した推計（時間は自己申告）。分析の条件によって10分前後まで下がる</td></tr>
+            <tr><td>英国 内務省（約9,800人、2025年5〜12月）</td><td>週1時間42分の削減。別の実験では作業時間が平均28%短縮</td><td>削減時間は自己申告。最終アンケートの回答は23%で、熱心な人に偏る可能性がある</td></tr>
+            <tr><td>英国DBT（1,000ライセンス、2024年10〜12月）</td><td>文章作業を中心に少しずつ時間を節約</td><td>生産性の向上を示す証拠は見つからなかった。ただし、評価の主な目的ではなかった</td></tr>
+            <tr><td>豪州 財務省（218人、2024年5〜8月）</td><td>基本的な事務作業には有用</td><td>利用は想定より少なく、高すぎた期待に届かず使うのをやめた人もいた</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="with-memo">
+        <p>内務省の実験では、19件のうち18件で時間が短くなった。ただし、頼み直し、書式の調整、正確さの確認に時間を取られ、<mark>効果が目減りする</mark>場合もあった。</p>
+        <aside class="memo">26分は自己申告<br>19分は比較あり</aside>
+      </div>
+
+      <h3>定着の条件：研修と、使い続ける時間</h3>
+      <p>内務省では、<mark>研修を受けた人</mark>の操作回数は週25回で、受けていない人の18回より多かった。豪州の財務省でも、業務に合わせた研修を求める声が多かった。研修を受ける人はもともと意欲が高い可能性もあるが、企業の事例と同じ傾向である。</p>
+
+      <h2 id="s8">注意点とよくある誤解</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>誤解</th><th>実際</th></tr></thead>
+          <tbody>
+            <tr><td>事例の数字は自社でも出る</td><td>仕事の内容、測り方、使える機能が違う。目安にとどめ、自分の現場で測る。</td></tr>
+            <tr><td>利用率90%なら成果も出ている</td><td>利用率は使った人の割合である。仕事の成果は別に測る必要がある。</td></tr>
+            <tr><td>時間が減れば生産性も上がる</td><td>空いた時間を何に使うかで決まる。NTTドコモは、外部に委託していた業務を社内に戻すことまで計画に入れた。</td></tr>
+            <tr><td>どの作業でも速くなる</td><td>DBTの実験では、Excelの分析は遅くなり、品質も下がった。</td></tr>
+            <tr><td>どの会議でも後から質問できる</td><td>文字起こしのない会議では、終了後に使えない。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>最初の2週間：1つの定例会議で試す</h3>
+      <div class="with-memo">
+        <ol>
+          <li><strong>始める前に測る</strong>：議事録の作成と送付にかかる時間を、2〜3回記録する。</li>
+          <li><strong>1つに絞る</strong>：会議のフローの手順1〜4を、同じ定例会議で2週間続ける。</li>
+          <li><strong>差を見る</strong>：作成時間に加えて、確認と修正の時間、見つかった誤りの数も記録する。</li>
+          <li><strong>共有する</strong>：うまくいった依頼文を、チームのTeamsに残す。</li>
+        </ol>
+        <aside class="memo">測らずに始めると<br>差が分からない</aside>
+      </div>
+
+      <h2 id="s9">確認問題</h2>
+      <details class="quiz">
+        <summary>Q1. 会議が終わったあともCopilotに質問したい。会議の前と最中に何をしておくか。</summary>
+        <div class="answer"><p>会議オプションでCopilotを「会議中と会議後」にし、会議中に文字起こしを始める。「会議中のみ」では、終了後に質問できない。</p></div>
+      </details>
+      <details class="quiz">
+        <summary>Q2. NTTドコモが、社員が迷わず使えるように決めたことを2つ挙げよ。</summary>
+        <div class="answer"><p>議事録と要点整理はCopilotに任せること。上司に提出する前に、Copilotの一次レビューを受けること。</p></div>
+      </details>
+      <details class="quiz">
+        <summary>Q3. 富士通の「問い合わせの約75%を自動化」を、会議要約の効果として上司に説明してよいか。</summary>
+        <div class="answer"><p>よくない。サービスデスクの一次対応を担うエージェントの成果であり、会議要約やメールの下書きの効果ではない。</p></div>
+      </details>
+      <details class="quiz">
+        <summary>Q4. DBTの実験で、Copilotを使うと遅くなり、品質も下がった作業は何か。</summary>
+        <div class="answer"><p>Excelのデータ分析。PowerPointの作成は速くなったが、品質は下がった。人数の少ない実験なので、傾向の参考にとどめる。</p></div>
+      </details>
+      <details class="quiz">
+        <summary>Q5. 「1日26分の削減」という数字を引用するとき、何を添えるべきか。</summary>
+        <div class="answer"><p>利用者の自己申告で、使わない人との比較がないこと。比較群を置いた雇用年金省の推計は1日19分で、分析の条件によって10分前後まで下がる。</p></div>
+      </details>
+
+      <h2 id="s10">参考リンク</h2>
+      <p>いずれも2026-12-24に本文を確認した。</p>
+      <h3>企業の実例</h3>
+      <ul class="refs">
+        <li><a href="https://www.microsoft.com/ja-jp/customers/story/26409-ntt-docomo-microsoft-365-e5">NTTドコモのCopilot全社展開（Microsoft顧客事例）</a></li>
+        <li><a href="https://www.microsoft.com/ja-jp/customers/story/27125-fujitsu-limited-microsoft-365-copilot">富士通の業務プロセス変革（Microsoft顧客事例）</a></li>
+        <li><a href="https://www.microsoft.com/ja-jp/customers/story/27283-ntt-data-group-corporation-microsoft-365-copilot">NTTデータグループのCopilot Studio活用（Microsoft顧客事例）</a></li>
+        <li><a href="https://www.microsoft.com/en/customers/story/19401-presidio-network-solutions-microsoft-365-copilot">PresidioのCopilot導入（Microsoft顧客事例、英語）</a></li>
+        <li><a href="https://news.microsoft.com/source/features/digital-transformation/accenture-is-rolling-out-copilot-to-a-workforce-the-size-of-denver/">Accentureとアバナードの展開（Microsoft、英語）</a></li>
+        <li><a href="https://news.microsoft.com/source/asia/2026/06/03/infosys-tcs-and-wipro-scale-microsoft-365-copilot-to-over-300000-employees">Infosys、TCS、Wiproの展開（Microsoft、英語）</a></li>
+        <li><a href="https://www.microsoft.com/insidetrack/blog/taking-back-time-evolving-how-we-use-microsoft-365-copilot-chat-at-microsoft/">Microsoft社内でのCopilot Chat活用（Inside Track、英語）</a></li>
+      </ul>
+      <h3>政府機関の評価</h3>
+      <ul class="refs">
+        <li><a href="https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report/microsoft-365-copilot-experiment-cross-government-findings-report-html">英国政府全体の試行（英語）</a></li>
+        <li><a href="https://www.gov.uk/government/publications/an-evaluation-of-dwps-microsoft-copilot-365-trial/an-evaluation-of-dwps-microsoft-365-copilot-trial">英国 雇用年金省の評価（英語）</a></li>
+        <li><a href="https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report">英国 内務省の評価（2026年12月公表、英語）</a></li>
+        <li><a href="https://assets.publishing.service.gov.uk/media/68adbe409e1cebdd2c96a19d/dbt-microsoft-365-copilot-evaluation.pdf">英国 ビジネス・通商省の評価（PDF、英語）</a></li>
+        <li><a href="https://evaluation.treasury.gov.au/publications/evaluation-generative-artificial-intelligence">豪州 財務省の評価（英語）</a></li>
+      </ul>
+      <h3>機能の条件</h3>
+      <ul class="refs">
+        <li><a href="https://learn.microsoft.com/en-us/microsoftteams/copilot-teams-transcription">Teams会議でのCopilotの管理（Microsoft Learn、英語）</a></li>
+        <li><a href="https://support.microsoft.com/en-us/teams/copilot/facilitator-in-microsoft-teams-meetings">Teams会議のファシリテーター（Microsoftサポート、英語）</a></li>
+        <li><a href="https://support.microsoft.com/en-us/outlook/copilot-pages/summarize-an-email-thread-with-copilot-in-outlook">Outlookでのメール要約（Microsoftサポート、英語）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-planner-service-description">Plannerの機能一覧（Microsoft Learn、英語）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/copilot/plan/copilot-overview">Copilotのライセンス別の違い（Microsoft Learn、英語）</a></li>
+      </ul>
+
+    </main>
+
+    <footer>
+      <p>このページはClaude CodeがWeb上の一次情報を調べてまとめ、レイアウトを整えたものです。内容の正確さは参考リンクで確認してください。</p>
+    </footer>
+  </article>
+</div>
+<!-- notebook-ui-js:start -->
+<script>
+/* 書き込みノートUI（全レポート共通）。本文の HTML には手を加えず、読み込み後に操作部品だけを足す */
+(() => {
+  'use strict';
+  const d = document, root = d.documentElement;
+  const page = d.querySelector('.page'), main = d.querySelector('main');
+  if (!page || !main) return;
+  root.classList.add('nb-js');
+  const sheet = d.querySelector('.sheet') || page;
+
+  const store = {
+    get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} },
+  };
+  const svg = (body) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  const ICON = {
+    back: svg('<path d="m15 18-6-6 6-6"/>'),
+    toc: svg('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),
+    text: svg('<path d="M4 7V4h16v3M9 20h6M12 4v16"/>'),
+    dark: svg('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'),
+    up: svg('<path d="M12 19V5M5 12l7-7 7 7"/>'),
+    copy: svg('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
+    check: svg('<path d="M20 6 9 17l-5-5"/>'),
+    expand: svg('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'),
+    close: svg('<path d="M18 6 6 18M6 6l12 12"/>'),
+  };
+  /* 手描き風のチェックボックスと赤ペンのチェック */
+  const CHECKBOX = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M4.6 5.3C9 4.7 14.8 5 19.5 4.5c.3 5 0 10 .3 15.1-5.3.3-10.1-.3-15.4.1.3-5.1-.2-9.8.2-14.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>' +
+    '<path class="nb-tick" pathLength="1" d="M6.8 12.6c1.5 1.3 2.6 2.9 3.6 4.6 2.4-5.3 6-9.9 11.4-14.6" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const el = (tag, attrs = {}, html = '') => {
+    const n = d.createElement(tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (html) n.innerHTML = html;
+    return n;
+  };
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const darkMq = matchMedia('(prefers-color-scheme: dark)');
+  const cover = d.querySelector('.cover');
+  const toc = d.querySelector('.toc');
+  const h1 = cover && cover.querySelector('h1');
+  const pageTitle = h1 ? h1.textContent.trim() : d.title;
+  const back = cover && cover.querySelector('.back');
+  const indexHref = back ? back.getAttribute('href') : '../index.html';
+  const here = decodeURIComponent(location.pathname.split('/').pop() || '');
+
+  /* ---- 通知 ---- */
+  const toast = el('div', { class: 'nb-toast', role: 'status', 'aria-live': 'polite' });
+  let toastTimer;
+  const say = (msg) => {
+    toast.textContent = msg;
+    toast.classList.add('is-shown');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 1800);
+  };
+  const copyText = (text) => {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise((ok, ng) => {
+      const ta = el('textarea', { readonly: '', style: 'position:fixed;opacity:0' });
+      ta.value = text;
+      d.body.appendChild(ta);
+      ta.select();
+      try { d.execCommand('copy') ? ok() : ng(); } catch (e) { ng(e); }
+      ta.remove();
+    });
+  };
+
+  /* ---- 本文へスキップ・上部バー（パンくず: 学習ノート › ページ › 章） ---- */
+  if (!main.id) main.id = 'main';
+  const skip = el('a', { class: 'nb-skip', href: '#' + main.id }, '本文へスキップ');
+  const bar = el('div', { class: 'nb-topbar' },
+    '<div class="nb-topbar-inner">' +
+      '<a class="nb-home" aria-label="学習ノートの一覧に戻る" href="' + indexHref + '">' + ICON.back + '<span>学習ノート</span></a>' +
+      '<div class="nb-where" aria-hidden="true"><span class="sep">›</span><span class="t t-page"></span><span class="sep">›</span><span class="t t-sec"></span></div>' +
+      '<div class="nb-actions">' +
+        (toc ? '<button type="button" class="nb-btn nb-toc-btn" aria-haspopup="dialog" aria-label="もくじを開く">' + ICON.toc + '<span class="label-wide">もくじ</span></button>' : '') +
+        '<button type="button" class="nb-btn nb-fs-btn"><span class="label"></span></button>' +
+        '<button type="button" class="nb-btn nb-theme-btn" aria-label="ダークモード">' + ICON.dark + '<span class="label-wide">ダーク</span></button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="nb-progress" aria-hidden="true"></div>');
+  d.body.prepend(skip, bar);
+  bar.querySelector('.t-page').textContent = pageTitle;
+  const whereBox = bar.querySelector('.nb-where'), whereSec = bar.querySelector('.t-sec');
+  const progress = bar.querySelector('.nb-progress');
+
+  /* 文字サイズ: 標準 → 大 → 特大 */
+  const FS = [['', '標準'], ['l', '大'], ['xl', '特大']];
+  const fsBtn = bar.querySelector('.nb-fs-btn');
+  const renderFs = () => {
+    const cur = root.getAttribute('data-fs') || '';
+    const label = (FS.find((f) => f[0] === cur) || FS[0])[1];
+    fsBtn.querySelector('.label').textContent = '文字 ' + label;
+    fsBtn.setAttribute('aria-label', '文字サイズ: ' + label + '（押すと切り替え）');
+  };
+  fsBtn.addEventListener('click', () => {
+    const cur = root.getAttribute('data-fs') || '';
+    const next = FS[(FS.findIndex((f) => f[0] === cur) + 1) % FS.length];
+    next[0] ? root.setAttribute('data-fs', next[0]) : root.removeAttribute('data-fs');
+    store.set('ln-fs', next[0] || null);
+    renderFs();
+    say('文字サイズ: ' + next[1]);
+    onScroll();
+  });
+  renderFs();
+
+  /* ダーク（夜のノート）の切替。最初は端末の設定に合わせる */
+  const themeBtn = bar.querySelector('.nb-theme-btn');
+  const isDark = () => root.getAttribute('data-theme') === 'dark' || (!root.hasAttribute('data-theme') && darkMq.matches);
+  const renderTheme = () => themeBtn.setAttribute('aria-pressed', String(isDark()));
+  themeBtn.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    store.set('ln-theme', next);
+    renderTheme();
+    say(next === 'dark' ? 'ダーク: オン' : 'ダーク: オフ');
+  });
+  darkMq.addEventListener && darkMq.addEventListener('change', renderTheme);
+  renderTheme();
+
+  /* ---- 読了目安 ---- */
+  const meta = cover && cover.querySelector('.meta');
+  if (meta) {
+    const chars = main.textContent.replace(/\s+/g, '').length;
+    meta.appendChild(el('li', {}, '読了目安 約' + Math.max(1, Math.round(chars / 500)) + '分'));
+  }
+
+  /* ---- 見出しのリンク ---- */
+  const headText = new Map();
+  main.querySelectorAll('h2, h3').forEach((h, i) => {
+    headText.set(h, h.textContent.trim());
+    if (!h.id) h.id = 'sec-' + (i + 1);
+    const a = el('a', { class: 'nb-anchor', href: '#' + h.id, 'aria-label': '「' + headText.get(h) + '」へのリンクをコピー' }, '#');
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      history.replaceState(null, '', '#' + h.id);
+      h.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      copyText(location.href).then(() => say('見出しへのリンクをコピーしました'), () => say('リンクをアドレス欄に表示しました'));
+    });
+    h.appendChild(a);
+  });
+
+  /* ---- 目次: 章ごとのチェックボックス・引き出し・現在地 ---- */
+  const READ_KEY = 'ln-read:' + here, DONE_KEY = 'ln-done:' + here;
+  let readSet = new Set();
+  try { readSet = new Set(JSON.parse(store.get(READ_KEY) || '[]')); } catch (e) {}
+  const chapters = [];
+  let drawer = null;
+  if (toc) {
+    const list = toc.querySelector('ol, ul');
+    if (list) {
+      [...list.children].forEach((li) => {
+        const a = li.querySelector(':scope > a');
+        if (!a || !a.getAttribute('href') || a.getAttribute('href')[0] !== '#') return;
+        const id = decodeURIComponent(a.getAttribute('href').slice(1));
+        const h = d.getElementById(id);
+        if (!h) return;
+        const row = el('span', { class: 'nb-row' });
+        const btn = el('button', { type: 'button', class: 'nb-check', 'data-id': id }, CHECKBOX);
+        a.before(row);
+        row.append(btn, a);
+        chapters.push({ id, h, title: a.textContent.trim() });
+      });
+    }
+    toc.querySelectorAll('a').forEach((a) => { a.innerHTML = '<span class="t">' + a.innerHTML + '</span>'; });
+    if (chapters.length) toc.appendChild(el('p', { class: 'nb-toc-note' }, '読んだ章にチェックが付きます'));
+    drawer = el('dialog', { class: 'nb-drawer', 'aria-label': 'もくじ' },
+      '<div class="nb-dialog-head"><strong>もくじ</strong><button type="button" class="nb-btn nb-close" aria-label="もくじを閉じる">' + ICON.close + '</button></div>');
+    const nav = el('nav', { 'aria-label': 'もくじ' });
+    if (list) nav.appendChild(list.cloneNode(true));
+    if (chapters.length) nav.appendChild(el('p', { class: 'nb-toc-note' }, '読んだ章にチェックが付きます'));
+    drawer.appendChild(nav);
+    d.body.appendChild(drawer);
+    bar.querySelector('.nb-toc-btn').addEventListener('click', () => {
+      drawer.showModal();
+      const act = drawer.querySelector('a.is-active');
+      if (act) act.scrollIntoView({ block: 'center' });
+    });
+    drawer.querySelector('.nb-close').addEventListener('click', () => drawer.close());
+    drawer.addEventListener('click', (e) => {
+      if (e.target === drawer || e.target.closest('a')) drawer.close();
+    });
+    [toc, drawer].forEach((box) => box.addEventListener('click', (e) => {
+      const b = e.target.closest('.nb-check');
+      if (b) setRead(b.dataset.id, !readSet.has(b.dataset.id), true);
+    }));
+  }
+  const checkBtns = (id) => d.querySelectorAll('.nb-check[data-id="' + CSS.escape(id) + '"]');
+  const titleOf = (id) => (chapters.find((c) => c.id === id) || {}).title || '';
+  const renderRead = (id) => {
+    const on = readSet.has(id);
+    checkBtns(id).forEach((b) => {
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', '「' + titleOf(id) + '」' + (on ? 'を読んだ（押すとチェックを外す）' : 'はまだ読んでいない（押すとチェックを付ける）'));
+      b.closest('li').classList.toggle('is-read', on);
+    });
+  };
+  function setRead(id, on, byHand) {
+    if (on === readSet.has(id)) return;
+    on ? readSet.add(id) : readSet.delete(id);
+    store.set(READ_KEY, readSet.size ? JSON.stringify([...readSet]) : null);
+    store.set(DONE_KEY, chapters.length && chapters.every((c) => readSet.has(c.id)) ? '1' : null);
+    renderRead(id);
+    if (byHand) say(on ? 'チェックを付けました' : 'チェックを外しました');
+  }
+  chapters.forEach((c) => renderRead(c.id));
+
+  const tocLinks = toc ? [...toc.querySelectorAll('a[href^="#"]'), ...drawer.querySelectorAll('a[href^="#"]')] : [];
+  const targets = [];
+  const seen = new Set();
+  tocLinks.forEach((a) => {
+    const id = decodeURIComponent(a.getAttribute('href').slice(1));
+    const h = d.getElementById(id);
+    if (h && !seen.has(id)) { seen.add(id); targets.push({ id, h }); }
+  });
+  targets.sort((x, y) => (x.h.compareDocumentPosition(y.h) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+  const h2s = [...main.querySelectorAll('h2')];
+  let activeId = null, activeH2 = null;
+  const setActive = (id) => {
+    if (id === activeId) return;
+    activeId = id;
+    tocLinks.forEach((a) => {
+      const on = id && a.getAttribute('href') === '#' + id;
+      a.classList.toggle('is-active', !!on);
+      on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+    });
+    const a = toc && toc.querySelector('a.is-active');
+    if (a && toc.scrollHeight > toc.clientHeight + 4) {
+      const r = a.getBoundingClientRect(), tr = toc.getBoundingClientRect();
+      if (r.top < tr.top + 24 || r.bottom > tr.bottom - 24) toc.scrollTop += r.top - tr.top - tr.height / 3;
+    }
+  };
+
+  /* ---- 先頭へ戻る ---- */
+  const fab = el('button', { type: 'button', class: 'nb-btn nb-fab', 'aria-label': 'ページの先頭へ戻る', title: 'ページの先頭へ' }, ICON.up);
+  fab.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    bar.querySelector('.nb-home').focus({ preventScroll: true });
+  });
+  d.body.append(fab, toast);
+
+  /* ---- スクロールに連動する部品（読了バー・現在地・読んだ章のチェック） ---- */
+  let userMoved = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((t) => addEventListener(t, () => { userMoved = true; }, { once: true, passive: true }));
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = window.scrollY, vh = window.innerHeight, max = root.scrollHeight - vh;
+    progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+    const barH = bar.offsetHeight, line = barH + 48;
+    whereBox.classList.toggle('is-shown', !!cover && cover.getBoundingClientRect().bottom < barH);
+    fab.classList.toggle('is-shown', y > 800);
+
+    let cur = null;
+    if (max > 0 && y >= max - 2 && targets.length) cur = targets[targets.length - 1];
+    else for (const t of targets) { if (t.h.getBoundingClientRect().top <= line) cur = t; else break; }
+    setActive(cur ? cur.id : null);
+
+    let sec = null;
+    for (const h of h2s) { if (h.getBoundingClientRect().top <= line) sec = h; else break; }
+    if (cur && h2s.includes(cur.h)) sec = cur.h;
+    if (sec !== activeH2) { activeH2 = sec; whereSec.textContent = sec ? headText.get(sec) : ''; }
+
+    // 章の末尾（次の章の見出し、最後の章は本文の終わり）が画面に入ったら、その章を読んだことにする
+    if (userMoved) {
+      chapters.forEach((c, i) => {
+        if (readSet.has(c.id)) return;
+        const end = chapters[i + 1] ? chapters[i + 1].h.getBoundingClientRect().top : main.getBoundingClientRect().bottom;
+        const start = c.h.getBoundingClientRect().top;
+        if (start < vh && end >= -vh * 1.5 && end <= vh) setRead(c.id, true);
+      });
+    }
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+
+  /* ---- 表: 用語列の判定と、横にはみ出すときの案内 ---- */
+  const scrollers = [];
+  main.querySelectorAll('.table-wrap').forEach((w) => {
+    const t = w.querySelector('table');
+    const firsts = t ? [...t.querySelectorAll('tbody tr > :first-child')] : [];
+    if (firsts.length && firsts.every((c) => c.textContent.trim().length <= 16)) t.classList.add('nb-term');
+    const hint = el('p', { class: 'nb-scroll-hint', 'aria-hidden': 'true' }, '← 表は横にスクロールできます →');
+    w.after(hint);
+    scrollers.push({ w, hint, mask: true });
+  });
+
+  /* ---- 図: 拡大表示 ---- */
+  const lightbox = el('dialog', { class: 'nb-lightbox', 'aria-label': '図の拡大表示' },
+    '<div class="nb-dialog-head"><strong></strong><button type="button" class="nb-btn nb-close" aria-label="拡大表示を閉じる">' + ICON.close + '</button></div>');
+  lightbox.querySelector('.nb-close').addEventListener('click', () => lightbox.close());
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+  lightbox.addEventListener('close', () => { const f = lightbox.querySelector('figure'); if (f) f.remove(); });
+  d.body.appendChild(lightbox);
+  main.querySelectorAll('figure').forEach((fig) => {
+    const pic = fig.querySelector(':scope > svg');
+    if (!pic) return;
+    const wrap = el('div', { class: 'nb-fig' });
+    fig.before(wrap);
+    wrap.appendChild(fig);
+    const cap = fig.querySelector('figcaption');
+    const label = (cap ? cap.textContent : (pic.querySelector('title') || {}).textContent || '図').trim();
+    const btn = el('button', { type: 'button', class: 'nb-btn nb-expand', 'aria-label': '図を拡大表示: ' + label }, ICON.expand + '<span>拡大</span>');
+    btn.addEventListener('click', () => {
+      const f = el('figure', { class: fig.className });
+      f.appendChild(pic.cloneNode(true));
+      lightbox.querySelector('.nb-dialog-head strong').textContent = label;
+      lightbox.appendChild(f);
+      lightbox.showModal();
+    });
+    wrap.appendChild(btn);
+    const hint = el('p', { class: 'nb-scroll-hint', 'aria-hidden': 'true' }, '← 図は横にスクロールできます（「拡大」で全体表示）→');
+    wrap.after(hint);
+    scrollers.push({ w: fig, hint, mask: false });
+  });
+  const updateScroller = (s) => {
+    const max = s.w.scrollWidth - s.w.clientWidth;
+    const can = max > 4;
+    s.hint.classList.toggle('is-shown', can);
+    if (s.mask) {
+      s.w.classList.toggle('nb-more-right', can && s.w.scrollLeft < max - 4);
+      s.w.classList.toggle('nb-more-left', can && s.w.scrollLeft > 4);
+    }
+  };
+  scrollers.forEach((s) => s.w.addEventListener('scroll', () => updateScroller(s), { passive: true }));
+  const updateScrollers = () => scrollers.forEach(updateScroller);
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(updateScrollers);
+    scrollers.forEach((s) => ro.observe(s.w));
+  } else addEventListener('resize', updateScrollers);
+
+  /* ---- コードのコピー ---- */
+  main.querySelectorAll('pre').forEach((pre) => {
+    const wrap = el('div', { class: 'nb-code' });
+    pre.before(wrap);
+    wrap.appendChild(pre);
+    const btn = el('button', { type: 'button', class: 'nb-btn nb-copy', 'aria-label': 'コードをコピー' }, ICON.copy + '<span>コピー</span>');
+    btn.addEventListener('click', () => {
+      copyText(pre.innerText.replace(/\n$/, '')).then(() => {
+        btn.innerHTML = ICON.check + '<span>コピー済み</span>';
+        say('コードをコピーしました');
+        setTimeout(() => { btn.innerHTML = ICON.copy + '<span>コピー</span>'; }, 1600);
+      }, () => say('コピーできませんでした'));
+    });
+    wrap.appendChild(btn);
+  });
+
+  /* ---- 確認問題: 答えの一括表示 ---- */
+  const quizzes = [...main.querySelectorAll('.quiz')];
+  const answers = [...main.querySelectorAll('details.quiz, .quiz details')];
+  if (answers.length >= 2) {
+    const tools = el('div', { class: 'nb-quiz-tools' },
+      '<span>全' + quizzes.length + '問。問題を押すと答えが開きます</span><button type="button" class="nb-btn"></button>');
+    const tbtn = tools.querySelector('button');
+    const render = () => {
+      const allOpen = answers.every((x) => x.open);
+      tbtn.textContent = allOpen ? '答えをすべて隠す' : '答えをすべて表示';
+      tbtn.setAttribute('aria-pressed', String(allOpen));
+    };
+    tbtn.addEventListener('click', () => {
+      const open = !answers.every((x) => x.open);
+      answers.forEach((x) => { x.open = open; });
+      render();
+    });
+    answers.forEach((x) => x.addEventListener('toggle', render));
+    quizzes[0].before(tools);
+    render();
+  }
+
+  /* ---- 印刷時は答えも含めてすべて開く ---- */
+  let closedForPrint = [];
+  addEventListener('beforeprint', () => {
+    closedForPrint = [...d.querySelectorAll('details:not([open])')];
+    closedForPrint.forEach((x) => { x.open = true; });
+  });
+  addEventListener('afterprint', () => { closedForPrint.forEach((x) => { x.open = false; }); closedForPrint = []; });
+
+  /* ---- シリーズの前後移動・関連ノート ----
+     トップページ（index.html）の一覧を台帳として読み込み、
+     同じシリーズ（data-series / data-order）と同じ分野（data-topic）のノートへのリンクを末尾に出す。
+     ファイルを直接開いた場合（file://）は読み込めないので何も出さない */
+  const TOPIC = { ai: 'AI', infra: 'インフラ', security: 'セキュリティ', dev: '開発' };
+  const node = (tag, cls, text) => {
+    const n = d.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const item = (n) => {
+    const li = node('li');
+    const a = node('a', '', n.title);
+    a.href = n.url;
+    li.append(node('span', 'm', [n.date, n.topics.map((t) => TOPIC[t] || t).join('・')].filter(Boolean).join('　')), a);
+    if (n.summary) li.appendChild(node('span', 's', n.summary));
+    return li;
+  };
+  const loadRelated = async () => {
+    if (!/^https?:$/.test(location.protocol) || !here) return;
+    const base = new URL(indexHref, location.href);
+    const res = await fetch(base, { cache: 'no-cache' });
+    if (!res.ok) return;
+    const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    const notes = [...doc.querySelectorAll('article.entry')].map((e) => {
+      const a = e.querySelector('h3 a');
+      if (!a) return null;
+      const url = new URL(a.getAttribute('href'), base);
+      return {
+        url: url.href,
+        file: decodeURIComponent(url.pathname.split('/').pop()),
+        title: a.textContent.trim(),
+        summary: ((e.querySelector('p') || {}).textContent || '').trim(),
+        topics: (e.dataset.topic || '').split(/\s+/).filter(Boolean),
+        date: e.dataset.date || '',
+        series: (e.dataset.series || '').trim(),
+        order: Number(e.dataset.order) || 0,
+      };
+    }).filter(Boolean);
+    const me = notes.find((n) => n.file === here);
+    if (!me) return;
+
+    const aside = node('aside', 'nb-related');
+    aside.setAttribute('aria-label', '次に読む');
+    let members = [];
+    if (me.series) {
+      members = notes.filter((n) => n.series === me.series)
+        .sort((a, b) => (a.order - b.order) || a.date.localeCompare(b.date));
+      const i = members.indexOf(me);
+      const seriesUrl = new URL(base);
+      seriesUrl.searchParams.set('series', me.series);
+      if (meta) {
+        const li = node('li');
+        const a = node('a', '', 'シリーズ「' + me.series + '」 ' + (i + 1) + '/' + members.length);
+        a.href = seriesUrl.href;
+        li.appendChild(a);
+        meta.prepend(li);
+      }
+      const box = node('section', 'nb-series');
+      const ol = node('ol');
+      members.forEach((n) => {
+        const li = node('li');
+        if (n === me) {
+          li.appendChild(node('span', 'is-current', n.title + '（このページ）'));
+          li.firstChild.setAttribute('aria-current', 'page');
+        } else {
+          const a = node('a', '', n.title);
+          a.href = n.url;
+          li.appendChild(a);
+        }
+        ol.appendChild(li);
+      });
+      box.append(node('h2', '', 'シリーズ「' + me.series + '」'), ol);
+      const pn = node('div', 'nb-pn');
+      [[members[i - 1], '← 前の回: ', 'is-prev'], [members[i + 1], '次の回: ', 'is-next']].forEach(([n, label, cls]) => {
+        if (!n) return;
+        const a = node('a', cls, label + n.title + (cls === 'is-next' ? ' →' : ''));
+        a.href = n.url;
+        pn.appendChild(a);
+      });
+      if (pn.children.length) box.appendChild(pn);
+      aside.appendChild(box);
+    }
+
+    // 関連ノート: 分野が重なるものを、重なりの多い順・新しい順に最大4件（シリーズの回は除く）
+    const mine = new Set(me.topics);
+    const related = notes
+      .filter((n) => n !== me && !members.includes(n))
+      .map((n) => ({ n, score: n.topics.filter((t) => mine.has(t)).length }))
+      .filter((x) => x.score > 0)
+      .sort((a, b) => (b.score - a.score) || b.n.date.localeCompare(a.n.date))
+      .slice(0, 4)
+      .map((x) => x.n);
+    if (related.length) {
+      const box = node('section', 'nb-also');
+      const ul = node('ul', 'nb-list');
+      related.forEach((n) => ul.appendChild(item(n)));
+      box.append(node('h2', '', '関連ノート'), ul);
+      aside.appendChild(box);
+    }
+    if (!aside.children.length) return;
+    const footer = sheet.querySelector(':scope > footer');
+    footer ? footer.before(aside) : sheet.appendChild(aside);
+    onScroll();
+  };
+  loadRelated().catch(() => {});
+
+  // #付きURLで開いたとき、上部バーの追加やフォント読み込みで見出しの位置がずれるので合わせ直す
+  const realignHash = () => {
+    if (userMoved || !location.hash) return;
+    let t = null;
+    try { t = d.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    if (t) t.scrollIntoView({ behavior: 'instant' });
+  };
+
+  realignHash();
+  update();
+  updateScrollers();
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => { realignHash(); onScroll(); updateScrollers(); });
+  addEventListener('load', () => { realignHash(); onScroll(); }, { once: true });
+})();
+</script>
+<!-- notebook-ui-js:end -->
+</body>
+</html>
