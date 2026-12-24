@@ -488,6 +488,7 @@
       <h1>Microsoft 365 Copilot の活用：IT企業の業務とCopilot Studioのエージェント</h1>
       <ul class="meta">
         <li>作成日 2026-10-06</li>
+        <li>更新日 2026-12-24</li>
         <li>分野 AI</li>
       </ul>
     </header>
@@ -499,11 +500,18 @@
         <span class="label">3行でいうと</span>
         <ol>
           <li>Microsoft 365 Copilot は、Teams・Outlook・Word・Excel・PowerPoint などの<mark>業務アプリに入ったAI</mark>で、会議・メール・文書・データを横断して下書き、要約、分析を手伝う。</li>
-          <li>自分専用や小規模チーム向けは Agent Builder、部署や会社全体、社外向け、業務システム連携には Copilot Studio と、エージェントは<mark>規模と統制の必要度</mark>で作り分ける。</li>
+          <li>社内の資料に答えるだけなら Agent Builder、社外への公開や業務システム連携が要るなら Copilot Studio と、エージェントは<mark>必要な機能</mark>で作り分ける。人数の多さだけでは決まらない。</li>
           <li>Copilot は「その人が見られるデータ」を使うため、<mark>導入前の権限整理</mark>（過剰共有の是正）と、エージェントの管理ルール作りが成否を分ける。</li>
         </ol>
       </div>
-      <p>確認日：2026-10-06。機能名・提供状況・料金は変わりやすいため、導入前に公式ページで再確認してください。GitHub Copilot 中心の話は <a href="copilot-features-and-use-cases.html">Copilotの機能と活用例：GitHub Copilotを中心に</a> を参照。このノートは Microsoft 365 Copilot（Word・Teams・Outlook などに入るAI）に絞ります。</p>
+      <p>確認日：2026-12-24。機能名・提供状況・料金は変わりやすいため、導入前に公式ページで再確認してください。GitHub Copilot 中心の話は <a href="copilot-features-and-use-cases.html">Copilotの機能と活用例：GitHub Copilotを中心に</a> を参照。このノートは Microsoft 365 Copilot（Word・Teams・Outlook などに入るAI）に絞ります。</p>
+      <p>2026年10月からの主な変化は次のとおり。</p>
+      <ul>
+        <li>公式資料では製品全体を<mark>「Microsoft Copilot」</mark>と呼ぶことが増えた。ライセンス名には「Microsoft 365 Copilot」が残っているため、このノートでは従来の名前を使う。</li>
+        <li>Copilot Studio のハーネスの顔ぶれが変わり、顧客対応向けの <mark>Customer Conversation ハーネス</mark>が入った。</li>
+        <li>Agent Builder と Copilot Studio は、利用者の人数だけでなく必要な機能で選ぶよう案内されている。</li>
+        <li>作業を代行する Copilot Cowork など、使った分だけ課金される機能が増えた。</li>
+      </ul>
 
       <h2 id="s2">基本用語</h2>
       <div class="eli5">
@@ -547,14 +555,15 @@
           <thead><tr><th>用語</th><th>意味</th></tr></thead>
           <tbody>
             <tr><td>Microsoft 365 Copilot</td><td>有償のアドオン。Teams・Outlook・Office アプリや Copilot Chat から、組織のデータを踏まえてAIに頼める。</td></tr>
-            <tr><td>Copilot Chat</td><td>チャット形式の入口。Web情報ベースの利用は追加ライセンスなしで使える範囲があり、有償ライセンスで社内データも扱える。</td></tr>
+            <tr><td>Copilot Chat</td><td>チャット形式の入口。対象の Microsoft 365 ライセンスがあれば、Web情報をもとにした基本機能を追加料金なしで使える。社内データを横断して使うには有償ライセンスが要る。</td></tr>
+            <tr><td>Copilot Cowork</td><td>メール送信、会議の設定、文書作成などを代行する機能。実行前に人が承認する。Copilot ライセンスに加えて、使った分の料金がかかる。</td></tr>
             <tr><td>Microsoft Graph</td><td>メール・会議・ファイル・チャットなど Microsoft 365 内のデータへの共通の窓口。Copilot が文脈を集める元。</td></tr>
             <tr><td>エージェント</td><td>特定の役割や手順、知識、操作（アクション）を持たせたAI。目的に特化して動く。</td></tr>
-            <tr><td>Researcher / Analyst</td><td>Microsoft が用意する推論型エージェント。Researcher は複数の資料にまたがる調査、Analyst はデータからの分析を担う。</td></tr>
-            <tr><td>Agent Builder</td><td>Microsoft 365 Copilot の中で、自然言語だけでエージェントを作る軽量ツール。</td></tr>
+            <tr><td>Researcher / Analyst</td><td>Microsoft が用意する調査・分析機能。Copilot Chat の「ツール」から呼び出す。Researcher は複数の資料にまたがる調査、Analyst はデータからの分析を担う。</td></tr>
+            <tr><td>Agent Builder</td><td>Microsoft 365 Copilot の中で、自然言語だけでエージェントを作る軽量ツール。外部サービスを操作する機能は作れない。</td></tr>
             <tr><td>Copilot Studio</td><td>ローコードのエージェント開発基盤。ワークフロー、コネクタ、MCP、自律動作、環境管理まで扱える。</td></tr>
-            <tr><td>ハーネス</td><td>Copilot Studio でエージェントを動かす実行環境。GitHub Copilot ハーネス、標準ハーネス、Copilot Chat ハーネスの3種類がある。</td></tr>
-            <tr><td>Copilot クレジット</td><td>Copilot Studio の利用量を測る課金単位。事前購入パックと従量課金がある。</td></tr>
+            <tr><td>ハーネス</td><td>Copilot Studio でエージェントを動かす実行環境。Microsoft Copilot ハーネス、Customer Conversation ハーネス、標準ハーネスの3種類がある。</td></tr>
+            <tr><td>Copilot クレジット</td><td>利用量に応じた課金の単位。Copilot Studio のほか、Cowork などでも使う。事前購入と従量課金がある。</td></tr>
           </tbody>
         </table>
       </div>
@@ -628,8 +637,8 @@
           <tbody>
             <tr><td>Teams 会議</td><td>議事の要約、決定事項・TODOの抽出、会議中・後の質問への回答</td><td>議事録作りと共有の時間を減らす</td></tr>
             <tr><td>Outlook</td><td>長いスレッドの要約、返信案の作成、トーンの調整</td><td>未読の山を短時間で把握</td></tr>
-            <tr><td>Word</td><td>下書き生成、既存資料の参照、書き換え。Agent Mode で複数ステップの文書作成</td><td>提案書・設計書・手順書の初稿</td></tr>
-            <tr><td>Excel</td><td>表の分析、数式の提案、グラフ化。Agent Mode ではモデルを選べる場合がある</td><td>ログ集計、工数・コストの試算</td></tr>
+            <tr><td>Word</td><td>下書き生成、既存資料の参照、書き換え。「Copilot で編集」で複数ステップの文書作成</td><td>提案書・設計書・手順書の初稿</td></tr>
+            <tr><td>Excel</td><td>表の分析、数式の提案、グラフ化。「Copilot で編集」（旧 Agent Mode）ではモデルを選べる場合がある</td><td>ログ集計、工数・コストの試算</td></tr>
             <tr><td>PowerPoint</td><td>資料やメモからスライドを生成、構成の整理</td><td>顧客向け・社内報告の叩き台</td></tr>
             <tr><td>Copilot Chat / Researcher</td><td>社内外の情報を横断した調査とレポート化</td><td>技術選定、市場・競合の下調べ</td></tr>
             <tr><td>Analyst</td><td>データを読み、分析手順を踏んで結論を出す</td><td>数値データの一次分析</td></tr>
@@ -662,17 +671,17 @@
       <div class="eli5">
         <span class="eli5-label">やさしく図解</span>
         <figure>
-          <svg viewBox="0 0 360 400" role="img" aria-label="誰が使うかで道が2つに分かれる。自分や小さなチームだけならAgent Builder。部署・全社・社外向けや、他のシステムとの連携が要るならCopilot Studio。Agent Builderで作ったものは、あとでCopilot Studioにコピーして拡張できる。">
+          <svg viewBox="0 0 360 400" role="img" aria-label="何が必要かで道が2つに分かれる。社内の資料に答えるだけならAgent Builder。社外への公開や、他のシステムとの連携が要るならCopilot Studio。Agent Builderで作ったものは、あとでCopilot Studioにコピーして拡張できる。">
             <title>Agent Builder と Copilot Studio の使い分け</title>
             <defs><marker id="e3-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
             <rect x="100" y="16" width="160" height="48" rx="10" fill="var(--marker-fill)" stroke="currentColor" stroke-width="2"/>
-            <text x="180" y="46" text-anchor="middle" font-size="16" font-weight="700">誰が使う？</text>
+            <text x="180" y="46" text-anchor="middle" font-size="16" font-weight="700">何が必要？</text>
             <line x1="140" y1="64" x2="96" y2="110" stroke="currentColor" stroke-width="2.5" marker-end="url(#e3-ah)"/>
             <line x1="220" y1="64" x2="264" y2="110" stroke="currentColor" stroke-width="2.5" marker-end="url(#e3-ah)"/>
 
-            <text x="90" y="138" text-anchor="middle" font-size="16">自分や</text>
-            <text x="90" y="160" text-anchor="middle" font-size="16">小さなチーム</text>
-            <text x="270" y="138" text-anchor="middle" font-size="16">部署・全社・社外</text>
+            <text x="90" y="138" text-anchor="middle" font-size="16">社内の資料に</text>
+            <text x="90" y="160" text-anchor="middle" font-size="16">答える</text>
+            <text x="270" y="138" text-anchor="middle" font-size="16">社外への公開</text>
             <text x="270" y="160" text-anchor="middle" font-size="16">他システム連携</text>
             <line x1="90" y1="172" x2="90" y2="200" stroke="currentColor" stroke-width="2.5" marker-end="url(#e3-ah)"/>
             <line x1="270" y1="172" x2="270" y2="200" stroke="currentColor" stroke-width="2.5" marker-end="url(#e3-ah)"/>
@@ -684,13 +693,13 @@
             <text x="270" y="234" text-anchor="middle" font-size="16" font-weight="700">Copilot</text>
             <text x="270" y="256" text-anchor="middle" font-size="16" font-weight="700">Studio</text>
 
-            <text x="90" y="296" text-anchor="middle" font-size="16">資料のQ&amp;A</text>
-            <text x="270" y="296" text-anchor="middle" font-size="16">承認や外部連携</text>
+            <text x="90" y="296" text-anchor="middle" font-size="16">社内で共有</text>
+            <text x="270" y="296" text-anchor="middle" font-size="16">承認や手順も</text>
 
             <path d="M90 308 V340 H270 V312" fill="none" stroke="currentColor" stroke-width="2.5" marker-end="url(#e3-ah)"/>
             <text x="180" y="372" text-anchor="middle" font-size="16" font-weight="700">あとでコピーできる</text>
           </svg>
-          <figcaption><b>図3</b>エージェントを作る道具の使い分け。使う人の範囲で道が分かれる。Agent Builder で作ったエージェントは、あとで Copilot Studio にコピーして拡張できる。</figcaption>
+          <figcaption><b>図3</b>エージェントを作る道具の使い分け。必要な機能で道が分かれる。Agent Builder で作ったエージェントは、あとで Copilot Studio にコピーして拡張できる。</figcaption>
         </figure>
       </div>
       <div class="table-wrap">
@@ -699,28 +708,31 @@
           <tbody>
             <tr><td>入口</td><td>Microsoft 365 Copilot アプリ</td><td>Copilot Studio（専用Webポータル）</td></tr>
             <tr><td>作る人</td><td>一般の業務担当者</td><td>メーカー（ローコード開発者）、開発者</td></tr>
-            <tr><td>想定する利用者</td><td>個人、小規模チーム</td><td>部署、全社、社外の顧客</td></tr>
-            <tr><td>得意なこと</td><td>SharePointやメールなどの資料に基づく Q&amp;A</td><td>複数手順のワークフロー、承認、分岐、外部システム連携、自律動作</td></tr>
-            <tr><td>管理</td><td>Microsoft 365 管理センター</td><td>Power Platform 管理センター（環境、DLP、ALM など）</td></tr>
+            <tr><td>届けられる相手</td><td>組織内の利用者。共有のほか、承認を経て組織のカタログにも公開できる</td><td>社内と社外の利用者。使えるチャネルはハーネスで異なる</td></tr>
+            <tr><td>外部サービスの操作</td><td>作れない</td><td>コネクタやワークフローで対応</td></tr>
+            <tr><td>得意なこと</td><td>SharePointなどの資料に基づく Q&amp;A。スキルの追加はプレビュー</td><td>複数手順のワークフロー、承認、分岐、外部システム連携、自律動作</td></tr>
+            <tr><td>管理</td><td>Microsoft 365 管理センター</td><td>Power Platform 管理センター（環境、DLP、ALM など）。Microsoft 365 に公開すれば、そちらの管理も加わる</td></tr>
           </tbody>
         </table>
       </div>
       <p>Agent Builder で作ったエージェントは、あとで Copilot Studio に<mark>コピーして拡張できる</mark>。まず小さく試し、必要になったら移す流れが現実的。</p>
+      <p>ただし、コピーは<mark>その時点の写し</mark>で、元のエージェントを直しても反映されない。名前、指示、SharePoint やWebサイトの知識は引き継がれるが、埋め込んだファイル、メール、Teams のチャットなどは設定し直す。公開前に動作を確かめること。</p>
 
       <h3>Copilot Studio の3つのハーネス</h3>
       <div class="table-wrap">
         <table>
           <thead><tr><th>ハーネス</th><th>向いている仕事</th><th>特徴</th></tr></thead>
           <tbody>
-            <tr><td>GitHub Copilot ハーネス</td><td>経費精算、契約レビュー、採用など、判断が要る複数ステップの業務</td><td>推論しながら手順を組み、失敗から立て直す。Word・Excel・PowerPoint・PDF を直接作成・編集できる。スキルとメモリに対応。Copilot クレジットで課金</td></tr>
+            <tr><td>Microsoft Copilot ハーネス</td><td>請求書処理、契約レビュー、採用など、判断が要る複数ステップの業務</td><td>推論しながら手順を組み、失敗から立て直す。Word・Excel・PowerPoint・PDF を直接作成・編集できる。スキルとメモリに対応</td></tr>
+            <tr><td>Customer Conversation ハーネス</td><td>音声とチャットでの顧客対応、コンタクトセンター</td><td>主担当と専門担当のエージェントが分担し、解決できなければ人に引き継ぐ。Webサイトか電話番号で公開。スキルとメモリに対応</td></tr>
             <tr><td>標準ハーネス</td><td>社内ヘルプデスク、規程の問い合わせ、定型の案内</td><td>定義したトピックとルールに沿って予測しやすく応答</td></tr>
-            <tr><td>Copilot Chat ハーネス</td><td>オンボーディング、ポリシーFAQ</td><td>Copilot Chat に社内知識を足す形で社内へ公開</td></tr>
           </tbody>
         </table>
       </div>
+      <p>10月時点のノートでは「GitHub Copilot ハーネス」「Copilot Chat ハーネス」を挙げていたが、現在の公式の一覧にこの2つの名前はない。古い解説記事を読むときは注意する。</p>
       <div class="with-memo">
-        <p>エージェントは、ワークフロー、コネクタ、REST API、MCP サーバー、他のエージェントを呼び出して、<mark>実際に業務システムを操作できる</mark>。MCP の基礎は <a href="what-is-mcp.html">MCP（Model Context Protocol）とは何か</a>、エージェントと固定手順の違いは <a href="ai-agents-vs-workflows.html">AIエージェントとワークフローの違い</a> を参照。標準ハーネスは前者の「決めた手順に沿う」側、GitHub Copilot ハーネスは後者の「自分で次の手を決める」側に近い。</p>
-        <aside class="memo">名前は同じでも、GitHub Copilot製品とは別</aside>
+        <p>エージェントは、ワークフロー、コネクタ、REST API、MCP サーバー、他のエージェントを呼び出して、<mark>実際に業務システムを操作できる</mark>。MCP の基礎は <a href="what-is-mcp.html">MCP（Model Context Protocol）とは何か</a>、エージェントと固定手順の違いは <a href="ai-agents-vs-workflows.html">AIエージェントとワークフローの違い</a> を参照。標準ハーネスは「決めた手順に沿う」ワークフロー側、Microsoft Copilot ハーネスは「自分で次の手を決める」エージェント側に近い。</p>
+        <aside class="memo">選んだハーネスで機能も料金も変わる</aside>
       </div>
 
       <h3>IT企業でのエージェント例</h3>
@@ -732,7 +744,7 @@
             <tr><td>ステータス更新・週次ダイジェスト</td><td>Agent Builder（テンプレートあり）</td><td>チャットやメールから進捗をまとめる。テンプレートには、ステータス更新、プロジェクト差分ダイジェスト、SMEファインダーなどがある</td></tr>
             <tr><td>ITヘルプデスクのトリアージ</td><td>Copilot Studio</td><td>社員の依頼を受け、チケットを作成して担当チームへ振り分ける</td></tr>
             <tr><td>営業支援（CRM連携）</td><td>Copilot Studio</td><td>商談データの取得、メモ作成、承認フローの起動</td></tr>
-            <tr><td>顧客サポート</td><td>Copilot Studio</td><td>問い合わせに回答し、チケット起票、必要なら人に引き継ぐ</td></tr>
+            <tr><td>顧客サポート</td><td>Copilot Studio（Customer Conversation ハーネス）</td><td>音声やチャットの問い合わせに回答し、必要なら人に引き継ぐ</td></tr>
           </tbody>
         </table>
       </div>
@@ -770,7 +782,7 @@
         </figure>
       </div>
       <div class="with-memo">
-        <p>導入前に、SharePoint の共有設定を点検する。Microsoft は、パイロット、展開、運用の順で進め、最初に<mark>過剰共有を是正</mark>することを勧めている。主な手段は次のとおり。</p>
+        <p>導入前に、SharePoint の共有設定を点検する。Microsoft は、パイロット、展開、運用の順で進め、最初に<mark>過剰共有を是正</mark>することを勧めている。主な手段は次のとおり。SharePoint Advanced Management は Copilot ライセンスに含まれる。</p>
         <aside class="memo">検索から外すのは応急処置。権限は直らない</aside>
       </div>
       <div class="table-wrap">
@@ -778,7 +790,7 @@
           <thead><tr><th>手段</th><th>役割</th></tr></thead>
           <tbody>
             <tr><td>SharePoint Advanced Management</td><td>サイトの権限レポート、サイトアクセスレビュー</td></tr>
-            <tr><td>Restricted Content Discovery</td><td>指定サイトを Copilotや組織内検索の対象から外す。直接のアクセス権は変えない応急処置</td></tr>
+            <tr><td>Restricted Content Discovery</td><td>指定サイトを Copilotや組織内検索の対象から外す。直接のアクセス権は変えない応急処置。OneDrive は対象外</td></tr>
             <tr><td>Microsoft Purview（秘密度ラベル、DLP）</td><td>機密データの分類、Copilot の参照対象からの除外、監査</td></tr>
           </tbody>
         </table>
@@ -787,17 +799,24 @@
 
       <h3>エージェントの管理</h3>
       <div class="with-memo">
-        <p>Agent Builder 製は Microsoft 365 管理センターの「Copilot」&gt;「エージェント」で、一覧、有効化・無効化、割り当て、ブロック、削除ができる。Copilot Studio 製は Power Platform 管理センターで、環境、コネクタ、DLP、公開ワークフロー、利用分析を管理する。組織のアプリカタログへの公開には<mark>管理者の承認</mark>が要る。</p>
-        <aside class="memo">作った道具ごとに管理画面が違う</aside>
+        <p>組織で使うエージェントは、Microsoft 365 管理センターの「エージェント レジストリ」にまとまる。ここで有効化・無効化、割り当て、ブロック、削除ができる。Copilot Studio 製は、これに加えて Power Platform 管理センターで、環境、コネクタ、DLP、公開ワークフロー、利用分析を管理する。組織のアプリカタログへの公開には<mark>管理者の承認</mark>が要る。</p>
+        <aside class="memo">Studio製は管理画面が2つにまたがる</aside>
       </div>
+
+      <h3>他社のAIモデルの扱い</h3>
+      <p>Copilot では Anthropic の Claude など、Microsoft 以外のモデルも使われる。Claude は<mark>多くの商用テナントで初めから有効</mark>なので、管理センターの「AI providers operating as Microsoft subprocessors」で自社の設定を確認する。使える利用者を絞ることもできる。</p>
+      <p>通常の Claude モデルには Microsoft のデータ保護条件が適用される。一方、「Anthropic models with Data Retention」と表示されるモデルは、Anthropic 側にデータが保存される。こちらは初期状態で無効になっており、管理者が明示的に許可しない限り使えない。</p>
+      <p>なお、Copilot への入力、回答、Microsoft Graph 経由のデータは、<mark>基盤モデルの学習には使われない</mark>と Microsoft は説明している。</p>
 
       <h3>料金の考え方</h3>
       <div class="table-wrap">
         <table>
           <thead><tr><th>対象</th><th>考え方</th></tr></thead>
           <tbody>
-            <tr><td>Microsoft 365 Copilot</td><td>ユーザー単位のアドオン（年契約で月額数千円規模。国内の価格は販売元・契約形態で異なるため要確認）</td></tr>
-            <tr><td>Agent Builder / Copilot Studio</td><td>Copilot ライセンス保有ユーザーの利用は含まれる範囲がある。ライセンスがない場合は Copilot クレジットまたは従量課金</td></tr>
+            <tr><td>Microsoft 365 Copilot</td><td>ユーザー単位のアドオン。Microsoft 365 E7 には含まれ、単体でも購入できる。国内の価格は販売元・契約形態で異なるため要確認</td></tr>
+            <tr><td>Copilot Cowork</td><td>Copilot ライセンスに加えて、Copilot クレジットで使った分を払う。管理者が支出ポリシーで許可した人だけが使える</td></tr>
+            <tr><td>Agent Builder</td><td>Copilot ライセンス保有者は、社内データを使うエージェントも利用できる。ライセンスがない場合、社内データを使うものは従量課金</td></tr>
+            <tr><td>Copilot Studio</td><td>Copilot クレジットを消費する。Microsoft Copilot ハーネスは<strong>作り始めた時点から（テストも含む）</strong>、標準ハーネスは公開後から課金される。標準ハーネスには、Copilot ライセンス保有者の利用が無料になる範囲がある</td></tr>
             <tr><td>Copilot クレジット</td><td>事前購入パック（例：25,000クレジット単位）と従量課金（1クレジット約0.01米ドル）があると紹介されている。最新の価格表で確認すること</td></tr>
           </tbody>
         </table>
@@ -811,16 +830,16 @@
           <tbody>
             <tr><td>Copilot が勝手に社外へデータを送る</td><td>Copilot は本人の権限内のデータを参照する。問題になりやすいのは社内の過剰共有のほう</td></tr>
             <tr><td>Copilot Studio は専門のプログラマーしか使えない</td><td>ローコードで、メーカー層が主な対象。ただし本番運用はテスト、環境分離、レビューが必要</td></tr>
-            <tr><td>Agent Builder と Copilot Studio は別物で移行できない</td><td>Agent Builder のエージェントは Copilot Studio にコピーできる</td></tr>
+            <tr><td>Agent Builder と Copilot Studio は別物で移行できない</td><td>Agent Builder のエージェントは Copilot Studio にコピーできる。ただし一部の設定はやり直しになる</td></tr>
             <tr><td>入れれば自動で生産性が上がる</td><td>頼み方、利用シーンの設計、研修がないと使われない。まず業務を絞ったパイロットから</td></tr>
             <tr><td>AIの回答はそのまま使える</td><td>誤りや根拠の取り違えがありうる。顧客向け文書や数値は必ず人が確認する</td></tr>
-            <tr><td>GitHub Copilot と同じもの</td><td>名前は似ているが別製品。ただし Copilot Studio のハーネスの1つに GitHub Copilot ハーネスがあり、境界は混同しやすい</td></tr>
+            <tr><td>GitHub Copilot と同じもの</td><td>名前は似ているが別製品。GitHub Copilot は開発者がコードを書くための製品</td></tr>
           </tbody>
         </table>
       </div>
 
       <h3>覚え方</h3>
-      <p>「Agent Builder は自分と仲間、Copilot Studio は部署から社外まで」と、<mark>公開範囲</mark>で区別する。Copilot の安全性は「<mark>本人の権限＝Copilotの権限</mark>」と覚え、導入前にまず権限を整える。</p>
+      <p>「Agent Builder は社内の資料に答える、Copilot Studio は社外に出す・他のシステムを動かす」と、<mark>必要な機能</mark>で区別する。Copilot の安全性は「<mark>本人の権限＝Copilotの権限</mark>」と覚え、導入前にまず権限を整える。</p>
 
       <h2 id="s8">確認問題</h2>
       <details class="quiz">
@@ -829,11 +848,11 @@
       </details>
       <details class="quiz">
         <summary>Q2. 自分のチームのSharePoint資料に答えるFAQエージェントを素早く作りたい。まず使うべきツールは何か。</summary>
-        <div class="answer"><p>Agent Builder。個人や小規模チーム向けの軽量Q&amp;Aに向く。後から Copilot Studio にコピーして拡張できる。</p></div>
+        <div class="answer"><p>Agent Builder。社内の資料に基づく軽量なQ&amp;Aに向く。後から Copilot Studio にコピーして拡張できる。</p></div>
       </details>
       <details class="quiz">
         <summary>Q3. Copilot Studio の3つのハーネスを挙げ、複数ステップで判断が要る業務に向くものを答えよ。</summary>
-        <div class="answer"><p>GitHub Copilot ハーネス、標準ハーネス、Copilot Chat ハーネス。判断が要る複数ステップの業務には GitHub Copilot ハーネスが向く。</p></div>
+        <div class="answer"><p>Microsoft Copilot ハーネス、Customer Conversation ハーネス、標準ハーネス。判断が要る複数ステップの業務には Microsoft Copilot ハーネスが向く。</p></div>
       </details>
       <details class="quiz">
         <summary>Q4. 導入前に過剰共有を是正する理由と、応急処置になる機能を1つ挙げよ。</summary>
@@ -841,13 +860,27 @@
       </details>
       <details class="quiz">
         <summary>Q5. 外部の顧客向けに公開し、CRMとも連携するエージェントに適したのはどちらか。</summary>
-        <div class="answer"><p>Copilot Studio。広い公開範囲、外部システムとのコネクタ連携、ライフサイクル管理に対応する。</p></div>
+        <div class="answer"><p>Copilot Studio。社外への公開、外部システムとの連携、ライフサイクル管理に対応する。音声やチャットの顧客対応なら Customer Conversation ハーネスが候補になる。</p></div>
       </details>
 
       <h2 id="s9">参考リンク</h2>
       <ul class="refs">
-        <li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/copilot-studio-experience">Choose between Agent Builder and Copilot Studio to build your agent（Microsoft Learn）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/plugins/copilot-studio-experience">Choose between Agent Builder and Copilot Studio to build your agent（Microsoft Learn）</a></li>
         <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-overview">Agents overview - Microsoft Copilot Studio（Microsoft Learn）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview">Harnesses in Copilot Studio（Microsoft Learn）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview">ハーネスごとの課金の違い（Microsoft Learn）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management">標準ハーネスの料率（Microsoft Learn）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/plugins/agent-builder">Agent Builder の概要と制限（Microsoft Learn）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/plugins/copy-agent-to-copilot-studio">Agent Builder から Copilot Studio へのコピー（Microsoft Learn）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/copilot/plan/copilot-overview">Microsoft Copilot のライセンス別の違い（Microsoft Learn）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/copilot/plan/copilot-license-options">Copilot のライセンスの選択肢（Microsoft Learn）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/copilot/cowork/">Copilot Cowork の概要（Microsoft Learn）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits">Copilot クレジットによる従量課金（Microsoft Learn）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy">Copilot のデータ、プライバシー、セキュリティ（Microsoft Learn）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor">Microsoft のサービスで使われる Claude モデル（Microsoft Learn）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery">Restricted Content Discovery（Microsoft Learn）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps">Copilot のエージェント管理（Microsoft Learn）</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/copilot/improve/release-notes">Microsoft 365 Copilot のリリースノート（Microsoft Learn）</a></li>
         <li><a href="https://learn.microsoft.com/ja-jp/microsoft-365/copilot/extensibility/whats-new">Microsoft 365 Copilot 開発者向けの新機能（Microsoft Learn）</a></li>
         <li><a href="https://www.microsoft.com/ja-jp/microsoft-365-copilot/pricing/copilot-studio">Microsoft 365 Copilot の価格（Copilot Studio）</a></li>
         <li><a href="https://support.microsoft.com/en-us/topic/get-started-with-word-excel-and-powerpoint-agents-in-microsoft-365-copilot-76691f5e-bb19-4029-a34d-33a00e0a0c4f">Get started with Word, Excel, and PowerPoint Agents（Microsoft サポート）</a></li>
