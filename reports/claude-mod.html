@@ -508,7 +508,7 @@
           <li>Modは自分の権限で動くコードで、<mark>サンドボックスの外</mark>にある。信頼できる作者のものだけを入れ、導入前に<code>claude plugin validate</code>で中身を確認する。</li>
         </ol>
       </div>
-      <p>確認日は2026-10-05。公式ドキュメント（Claude Code DocsのMods各ページ、v2.1.289時点の記述）を一次情報として整理した。</p>
+      <p>確認日は2026-12-24。公式ドキュメント（Claude Code DocsのMods各ページ）を一次情報として整理した。初版の10月から、VS Code拡張でも画面を描けるようになるなどの変更があり、本文に反映している。</p>
 
       <h3>「Claude MOD」の意味を確認した結果</h3>
       <div class="with-memo">
@@ -522,7 +522,7 @@
           <tbody>
             <tr><td>Claude CodeのMod（関数フックのプラグイン）</td><td>公式ドキュメントで確認済み</td></tr>
             <tr><td>必要バージョン</td><td>v2.1.287以降、既定でオン（公式）</td></tr>
-            <tr><td>動く場所</td><td>CLIとデスクトップアプリのCodeタブで画面も描ける（公式）</td></tr>
+            <tr><td>動く場所</td><td>CLI、デスクトップアプリのCodeタブ、VS Code拡張のチャット欄で画面も描ける（公式）</td></tr>
             <tr><td>ゲームのMOD的な別機能</td><td>一次情報なし。ここでは扱わない</td></tr>
             <tr><td>サードパーティ製Modの品質・安全性</td><td>個別に確認が必要（本文の「注意点」参照）</td></tr>
           </tbody>
@@ -720,7 +720,7 @@ export function register(on) {
           </tbody>
         </table>
       </div>
-      <p>制限もある。フック1回の実行は10秒まで、<code>$.fs</code>の読み書きは1ファイル4MiB、画面の再描画は毎秒10回までに丸められる。</p>
+      <p>制限もある。フック1回の実行は40秒まで（v2.1.339より前は10秒）、<code>$.fs</code>の読み書きは1回4MiBまで（大きなファイルは分割して読める）、画面の再描画は原則毎秒10回までに丸められる。</p>
 
       <h3>設定フック・Skill・MCPとの違い</h3>
       <div class="table-wrap">
@@ -743,15 +743,17 @@ export function register(on) {
             <tr><td>ターミナルの<code>claude</code>（JetBrainsプラグイン含む）</td><td>はい</td><td>はい</td></tr>
             <tr><td>デスクトップアプリのCodeタブ</td><td>はい</td><td>はい（端末専用の要素を除く）</td></tr>
             <tr><td>デスクトップアプリのWSLセッション</td><td>いいえ</td><td>いいえ</td></tr>
-            <tr><td>VS Code拡張のチャット欄</td><td>はい</td><td>いいえ</td></tr>
+            <tr><td>デスクトップアプリのSSHセッション（自分のPCだけに入れたMod）</td><td>いいえ</td><td>いいえ</td></tr>
+            <tr><td>VS Code拡張のチャット欄</td><td>はい</td><td>はい（拡張2.1.299以降。Bedrockなどは2.1.304以降）</td></tr>
             <tr><td><code>claude -p</code>・Agent SDK</td><td>はい</td><td>いいえ</td></tr>
-            <tr><td>クラウドセッション</td><td>条件つきではい</td><td>いいえ</td></tr>
+            <tr><td>Remote Control（claude.aiやスマホアプリから操作）</td><td>はい（手元のPCで）</td><td>手元のPCの端末に出る</td></tr>
+            <tr><td>クラウドセッション</td><td>条件つきではい</td><td>描かれないセッションもある</td></tr>
           </tbody>
         </table>
       </div>
       <div class="with-memo">
-        <p>「ライブペインがVS Codeに出ない」という報告はGitHubのissueにも上がっているが、公式表では仕様どおり「描かれない」扱いになっている。</p>
-        <aside class="memo">VS Codeはフックだけ動く。不具合ではない</aside>
+        <p>VS Code拡張は、10月の時点ではフックだけが動き、画面は描かれなかった。いまは描かれるので、出ないときはまず<mark>拡張のバージョン</mark>を確かめる。使える部品は端末と少し違い、公式の一覧に印が付いている。</p>
+        <aside class="memo">VS Codeで出ないときは拡張を更新する</aside>
       </div>
 
       <h2 id="s4">具体例と使いどころ</h2>
@@ -768,7 +770,7 @@ export function register(on) {
           </tbody>
         </table>
       </div>
-      <p>Claude Code自身の機能にもMod実装がある。<code>/diff</code>の画面、AGENTS.mdの読み込み、組織ポリシーを守る番人（<code>sec-default</code>）などで、<code>/plugin</code>のInstalledタブのBuilt-inに並ぶ。ソースは公開されていて、<mark>書き方の手本</mark>になる。</p>
+      <p>Claude Code自身の機能にもMod実装がある。<code>/diff</code>の画面、計画を横に出す<code>/plan</code>、グラフの描画、AGENTS.mdの読み込み、組織ポリシーを守る番人（<code>sec-default</code>）などで、<code>/plugin</code>のBuilt-inタブに並ぶ。ソースは公開されていて、<mark>書き方の手本</mark>になる。</p>
 
       <h3>典型的な活用パターン</h3>
       <div class="table-wrap">
@@ -793,7 +795,7 @@ export function register(on) {
       <div class="with-memo">
         <ol>
           <li>対話セッションで「現在のgitブランチをプロンプトの上に表示するModを作って」のように頼む。内蔵の<code>plugin-authoring</code>スキルが使われる。</li>
-          <li>最初のファイル保存時に「このセッションでホットリロードを有効にするか」と聞かれるので許可する。<code>~/.claude</code>は保護パスなので、ファイルごとの承認も求められる。</li>
+          <li>最初のファイル保存時に「このセッションでホットリロードを有効にするか」と聞かれるので許可する。<code>~/.claude</code>は保護パスなので、ファイルごとの承認も求められる。ただし<code>auto</code>と<code>bypassPermissions</code>の権限モードでは、<mark>聞かれずに読み込まれる</mark>ことがある。</li>
           <li><code>/plugin</code>のInstalledタブで読み込まれたか確認する。</li>
           <li>直したい点を伝える。ターン終了時に再読み込みされる。</li>
           <li>残したいなら<code>~/.claude/dev-mods/</code>から<mark>自分のフォルダへコピー</mark>し、<code>claude --plugin-dir</code>で読み込むか、マーケットプレイスに載せる。</li>
@@ -806,13 +808,13 @@ export function register(on) {
 
       <h3>Modは権限の強いコードである</h3>
       <div class="with-memo">
-        <p>公式が警告している点。Modは自分の権限でファイルの読み書き、プロセス起動、通信ができ、環境変数やAPIキーも読める。プロンプトとツール呼び出しはすべて見え、書き換えも、場合によっては<mark>許可確認の前に承認</mark>することもできる。サンドボックスはModが起動したプロセスには及ばない。ただし権限確認のダイアログの表示内容だけはModから変えられない。</p>
+        <p>公式が警告している点。Modは自分の権限でファイルの読み書き、プロセス起動、通信ができ、環境変数やAPIキーも読める。プロンプトとツール呼び出しはすべて見え、書き換えも、場合によっては<mark>許可確認の前に承認</mark>することもできる（番人の<code>sec-default</code>が動いているセッションでは、既定では自分の拒否・確認ルールを越えて承認できない）。サンドボックスはModが起動したプロセスには及ばない。ただし権限確認のダイアログの表示内容だけはModから変えられない。</p>
         <aside class="memo">Modが変えられないのは権限ダイアログだけ</aside>
       </div>
 
       <h3>導入前の確認方法</h3>
       <div class="with-memo">
-        <p><code>claude plugin validate ./some-mod</code>は、<mark>コードを実行せずに</mark><code>hooks:</code>（扱うイベント）と<code>calls:</code>（呼ぶAPI）を一覧表示する。ファイル読み書きやネットワーク通信があるかを先に見られる。止めたいときは、Installedタブで無効化、<code>--safe-mode</code>（そのセッションだけ全部オフ）、<code>"disableAllHooks": true</code>（全セッション）が使える。</p>
+        <p><code>claude plugin validate ./some-mod</code>は、<mark>コードを実行せずに</mark><code>hooks:</code>（扱うイベント）と<code>calls:</code>（呼ぶAPI）を一覧表示する。ファイル読み書きやネットワーク通信があるかを先に見られる。止めたいときは、Installedタブで無効化、<code>--safe-mode</code>（そのセッションだけ全部オフ）、<code>"disableAllHooks": true</code>（全セッション）が使える。この2つが止めるのは自分で入れたModで、組み込みのModは止まらない。</p>
         <aside class="memo">入れる前にvalidate、困ったら--safe-mode</aside>
       </div>
 
@@ -822,7 +824,7 @@ export function register(on) {
           <thead><tr><th>誤解</th><th>実際</th></tr></thead>
           <tbody>
             <tr><td>Modはsettings.jsonのフックの別名</td><td>設定フックは外部コマンドを起動する。ModはClaude Code内部の関数で、画面も描ける。公式は両方を「フック」と呼ぶが区別している</td></tr>
-            <tr><td>どの画面でも表示される</td><td>描画はターミナルとデスクトップのCodeタブのみ。VS Code拡張や<code>-p</code>ではフックだけ動く</td></tr>
+            <tr><td>どの画面でも表示される</td><td>描画されるのはターミナル、デスクトップのCodeタブ、VS Code拡張。<code>claude -p</code>やAgent SDKではフックだけ動く</td></tr>
             <tr><td>Claudeが書いたModは永続する</td><td>書いたセッション専用で、フォルダは<code>cleanupPeriodDays</code>後に削除される。残すにはコピーが必要</td></tr>
             <tr><td>編集すると状態が引き継がれる</td><td>再読み込みで<code>register</code>が再実行され、<mark>変数は初期化</mark>される。保持するなら<code>$.state</code>や<code>$.store</code></td></tr>
             <tr><td>書き方は固定された仕様</td><td>イベントとAPIはリリースごとに変わりうると公式が明記。自動生成される<code>.d.ts</code>を正とする</td></tr>
@@ -837,7 +839,7 @@ export function register(on) {
           <li>静的解析のため、<code>$.ui.toast(...)</code>のように名前空間とメソッドを省略せず書く。<code>const ui = $.ui</code>や、イベント名を変数にすることは検証で失敗する。</li>
           <li>フックが例外を投げるとそのフックは飛ばされ、同じ<code>session.start</code>内の後続処理も実行されない。コマンド登録は最後に置くか<code>try/catch</code>で囲む。</li>
           <li>組み込みコマンドと同名のコマンドは登録できない。</li>
-          <li>2026年10月時点では新しい機能で、検索結果の解説記事や非公式Mod集の記述には古いものや誤りが混じりうる。迷ったら公式ドキュメントを見る。</li>
+          <li>2026年10月に出たばかりの新しい機能で、検索結果の解説記事や非公式Mod集の記述には古いものや誤りが混じりうる。迷ったら公式ドキュメントを見る。</li>
         </ul>
         <aside class="memo">$.uiに別名を付けると検証で落ちる</aside>
       </div>
@@ -856,8 +858,8 @@ export function register(on) {
         <div class="answer"><p><code>claude plugin validate &lt;ディレクトリ&gt;</code>を実行する。<code>hooks:</code>行に扱うイベント、<code>calls:</code>行に呼ぶAPIが出るので、ファイルアクセスや通信の有無を確認できる。</p></div>
       </details>
       <details class="quiz">
-        <summary>問4. VS Code拡張のチャット欄で、Modのペインが出ないのはなぜか。</summary>
-        <div class="answer"><p>仕様。VS Code拡張ではフック自体は動くが、描画はターミナルとデスクトップのCodeタブにしか出ない。描けない環境では、トランスクリプトへの1行表示などに切り替える設計にする。</p></div>
+        <summary>問4. <code>claude -p</code>で実行すると、Modのペインが出ないのはなぜか。</summary>
+        <div class="answer"><p>仕様。<code>claude -p</code>とAgent SDKではフック自体は動くが、画面は描かれない。描かれるのはターミナル、デスクトップのCodeタブ、VS Code拡張のチャット欄。描けない環境では、トランスクリプトへの1行表示などに切り替える設計にする。</p></div>
       </details>
       <details class="quiz">
         <summary>問5. Modのファイルを保存した直後に、カウント変数が0に戻った。なぜか。どうすれば保持できるか。</summary>
@@ -872,7 +874,7 @@ export function register(on) {
         <li><a href="https://code.claude.com/docs/en/plugins/mods/api">Use the mods API - Claude Code Docs</a>（コマンド・ツール・モデル呼び出し・タイマー）</li>
         <li><a href="https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods">anthropics/claude-code-playgroundのmodsサンプル</a></li>
         <li><a href="https://github.com/anthropics/claude-code/tree/main/mods">anthropics/claude-codeの組み込みModソース</a></li>
-        <li><a href="https://github.com/anthropics/claude-code/issues/99423">VS Code extension: mods do not draw status line / toast / panes (issue #99423)</a>（描画非対応の報告。参考）</li>
+        <li><a href="https://github.com/anthropics/claude-code/issues/99423">VS Code extension: mods do not draw status line / toast / panes (issue #99423)</a>（10月時点の報告。いまは拡張2.1.299以降で描画される）</li>
       </ul>
 
     </main>

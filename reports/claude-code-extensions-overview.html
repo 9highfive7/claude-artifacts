@@ -510,7 +510,7 @@
       <h1>Claude Code の拡張の全体像：どの仕組みをいつ使うか</h1>
       <ul class="meta">
         <li>作成日 2026-10-03</li>
-        <li>確認日 2026-10-03（公式ドキュメント code.claude.com を参照）</li>
+        <li>確認日 2026-12-24（公式ドキュメント code.claude.com を参照）</li>
         <li>分野 AI／開発</li>
       </ul>
     </header>
@@ -526,7 +526,7 @@
           <li>ハーネスは拡張の部品ではなく、<mark>モデルを包む層の全体</mark>を指す呼び名である。Modsはプラグインの一種として公式に位置づけられている。</li>
         </ol>
       </div>
-      <p>この文書の確認日は2026-10-03である。Claude Codeは更新が速いため、機能名や挙動は公式ドキュメントで再確認してほしい。公式ページで確かめられなかった項目は「未確認」と書き、推測では埋めていない。</p>
+      <p>この文書の確認日は2026-12-24である。Claude Codeは更新が速いため、機能名や挙動は公式ドキュメントで再確認してほしい。公式ページで確かめられなかった項目は「未確認」と書き、推測では埋めていない。</p>
       <div class="with-memo">
         <p>扱うのはCLAUDE.md、Skill、Hooks、サブエージェント、MCP、settings.json、プラグイン、ハーネス、Modsの9項目である。比較は「いつ読み込まれるか」「誰が実行するか」「確実に動くか（決定的か）」「コンテキストを消費するか」の4観点で行う。説明の中で、このリポジトリ（claude-artifacts）の<code>.claude/</code>配下を実例として引用する。</p>
         <aside class="memo">ハーネスだけは部品でなく全体の呼び名</aside>
@@ -539,7 +539,7 @@
           <tbody>
             <tr><td>コンテキスト</td><td>モデルが1回の応答で見る情報の全体。会話履歴、読んだファイル、CLAUDE.md、読み込み済みのSkillなどが入る。大きくなるほど余裕が減る</td></tr>
             <tr><td>決定的</td><td>同じ条件なら毎回同じ結果になること。ここでは「<mark>発火や強制が保証されること</mark>」の意味で使う。モデルの解釈を挟むものは決定的ではない</td></tr>
-            <tr><td>CLAUDE.md</td><td>プロジェクトの規約や「いつもこうする」を書くmarkdown。毎セッションの開始時にコンテキストへ読み込まれる</td></tr>
+            <tr><td>CLAUDE.md</td><td>プロジェクトの規約や「いつもこうする」を書くmarkdown。毎セッションの開始時にコンテキストへ読み込まれる。リポジトリに<code>AGENTS.md</code>があれば、代わりにそれを読ませることもできる</td></tr>
             <tr><td>Skill</td><td><code>SKILL.md</code>に書いた手順書や参考資料。説明文だけ常に見え、本文は使うときに読み込まれる。<code>/名前</code>で人が呼ぶことも、Claudeが自分で呼ぶこともできる</td></tr>
             <tr><td>Hook</td><td>ライフサイクルのイベント（ツール実行の前後、セッション開始など）でClaude Code本体が動かす処理。シェルコマンド、HTTP、MCPツール、プロンプト、サブエージェントの5種類がある</td></tr>
             <tr><td>サブエージェント</td><td>独立したコンテキストで動く作業役。結果の要約だけがメインの会話に戻る</td></tr>
@@ -622,7 +622,7 @@
       </div>
       <div class="table-wrap">
         <table>
-          <caption>拡張9項目の比較（確認日2026-10-03）</caption>
+          <caption>拡張9項目の比較（確認日2026-12-24）</caption>
           <thead>
             <tr><th>項目</th><th>いつ読み込まれるか</th><th>誰が実行するか</th><th>確実に動くか（決定的か）</th><th>コンテキストを消費するか</th></tr>
           </thead>
@@ -813,7 +813,7 @@
       <h2 id="s4">具体例・使いどころ</h2>
 
       <h3 id="s4-1">リポジトリの.claude/構成</h3>
-      <p>このリポジトリは、学習レポートをHTMLにしてGitHub Pagesで公開するためのものである。次の対応表のとおり、拡張の多くを実際に使っている。なお<code>.mcp.json</code>、<code>.claude/rules/</code>、<code>.claude/workflows/</code>、<code>.claude/commands/</code>、<code>settings.local.json</code>は見つからなかった（2026-10-03時点）。</p>
+      <p>このリポジトリは、学習レポートをHTMLにしてGitHub Pagesで公開するためのものである。次の対応表のとおり、拡張の多くを実際に使っている。なお<code>.mcp.json</code>、<code>.claude/rules/</code>、<code>.claude/workflows/</code>、<code>.claude/commands/</code>、<code>settings.local.json</code>は見つからなかった（2026-12-24時点）。</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>拡張</th><th>このリポジトリでの実体</th><th>使い方</th></tr></thead>
@@ -822,7 +822,7 @@
             <tr><td>settings.json</td><td><code>.claude/settings.json</code></td><td>permissionsとhooksを定義している</td></tr>
             <tr><td>Hooks</td><td><code>.claude/hooks/log-usage.js</code></td><td>git pushの直後にコストを記録する</td></tr>
             <tr><td>サブエージェント</td><td><code>.claude/agents/researcher.md</code>、<code>designer.md</code></td><td>調査・初稿と、デザイン仕上げを分担する</td></tr>
-            <tr><td>Skill</td><td><code>.claude/skills/</code>のreport、readable-html-layout、yomiyasu</td><td>作業手順と、レイアウトや文章の基準を持つ</td></tr>
+            <tr><td>Skill</td><td><code>.claude/skills/</code>のreport、readable-html-layout、yomiyasu、eli5</td><td>作業手順と、レイアウト・文章・図解の基準を持つ</td></tr>
             <tr><td>MCP</td><td>なし（<code>.mcp.json</code>が存在しない）</td><td>このリポジトリでは使っていない</td></tr>
             <tr><td>プラグイン・Mods</td><td>settings.jsonに有効化の記載なし</td><td>使っていない</td></tr>
           </tbody>
@@ -860,7 +860,7 @@
           <thead><tr><th>項目</th><th>researcher.md</th><th>designer.md</th></tr></thead>
           <tbody>
             <tr><td>description</td><td>学習テーマをWebで調べ、reports/にHTMLの初稿を作る。/reportスキルの調査工程で使う</td><td>researcherが作ったHTMLを「書き込みノート」デザインで仕上げる。/reportスキルの仕上げ工程で使う</td></tr>
-            <tr><td>tools</td><td>WebSearch, WebFetch, Read, Write, Glob</td><td>記載なし（省略時の既定の扱いは今回確認できず、未確認）</td></tr>
+            <tr><td>tools</td><td>WebSearch, WebFetch, Read, Write, Glob</td><td>記載なし。省略すると、サブエージェントで使える全ツールを受け継ぐ</td></tr>
             <tr><td>model</td><td><code>claude-sonnet-5-5</code></td><td><code>claude-opus-5-5</code></td></tr>
           </tbody>
         </table>
@@ -872,7 +872,7 @@
       </div>
 
       <h3 id="s4-1-5">Skillの定義</h3>
-      <p><code>.claude/skills/</code>には3つのSkillがあり、それぞれ<code>SKILL.md</code>のfrontmatterにnameとdescriptionを持つ。</p>
+      <p><code>.claude/skills/</code>には4つのSkillがあり、それぞれ<code>SKILL.md</code>のfrontmatterにnameとdescriptionを持つ。</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Skill</th><th>役割</th><th>frontmatterの特徴</th></tr></thead>
@@ -880,6 +880,7 @@
             <tr><td>report</td><td>テーマを受け取り、調査、HTML作成、デザイン、index更新、push、報告まで一括で行う</td><td><code>argument-hint: &lt;学びたいテーマ&gt;</code>を持つ。<code>/report</code>で呼べる。「〇〇をレポートにして」と頼んでも使われる</td></tr>
             <tr><td>readable-html-layout</td><td>読みやすいHTMLレイアウトの数値基準と判断の目安</td><td>descriptionが長く、使う場面を細かく列挙している。Claudeが自動で選ぶための手がかり</td></tr>
             <tr><td>yomiyasu</td><td>AIっぽい日本語を自然な文章に直す</td><td><code>license: MIT</code>と<code>argument-hint</code>を持つ。plugin形式のファイル（<code>.claude-plugin/</code>）も同梱されているが、このリポジトリでは<code>.claude/skills/</code>に置いている</td></tr>
+            <tr><td>eli5</td><td>題材を、大きな絵と少ない言葉で説明する</td><td>nameとdescriptionだけの短い定義。<code>/eli5 題材</code>で呼べる</td></tr>
           </tbody>
         </table>
       </div>
@@ -947,12 +948,15 @@
       <p>このうち1と2はモデルが解釈する部分で、3と4は本体が確実に動かす部分である。<mark>確実性の高い処理が後ろに寄っている</mark>ので、途中のモデルの揺れが記録や権限を壊しにくい。</p>
 
       <h3 id="s4-2">ほかにある拡張</h3>
-      <p>公式ドキュメントの目次（2026-10-03時点）には、主題の9項目以外にも次の機能がある。名前の紹介にとどめる。</p>
+      <p>公式ドキュメント（2026-12-24時点）には、主題の9項目以外にも次の機能がある。名前の紹介にとどめる。</p>
       <ul>
         <li><strong>Dynamic workflows</strong>：Claudeが書いたJavaScriptのスクリプトが多数のサブエージェントを動かし、最終結果だけを返す。次に何を動かすかを決めるのがモデルではなくスクリプトである点が、サブエージェント単体との違い。詳しくは<a href="dynamic-workflows.html">Dynamic Workflows 実践ガイド — Claude Code</a>を参照。</li>
         <li><strong>Routines</strong>：保存したプロンプト・リポジトリ・コネクタを、スケジュール、API呼び出し、GitHubイベントでAnthropicのクラウド上で自動実行する。公式ページには「research preview」と明記されており、挙動や上限が変わる可能性がある。</li>
         <li><strong>Output styles</strong>：役割・口調・応答形式をセッション単位で切り替える。</li>
-        <li><strong>Cross-session messaging、Agent teams、Artifacts</strong>：セッション間の連絡、複数セッションの協調、出力の共有ページ化。詳細は今回未確認。</li>
+        <li><strong>Agent teams</strong>：複数のセッションが、共有のタスク一覧を使って協調する。</li>
+          <li><strong>Cross-session messaging</strong>：自分のセッションどうしで、Claudeが伝言を届ける。</li>
+          <li><strong>Artifacts</strong>：セッションの成果を、自分だけが見られるWebページとして公開する。</li>
+          <li><strong>Code intelligence</strong>：言語サーバーにつなぎ、定義への移動や型エラーの検出をさせる。大きなコードベースで、ファイルを読む量を減らせる。</li>
       </ul>
 
       <h2 id="s5">注意点・よくある誤解</h2>
@@ -1008,22 +1012,22 @@
       </details>
 
       <h2 id="s7">参考リンク</h2>
-      <p>確認日はすべて2026-10-03。</p>
+      <p>確認日はすべて2026-12-24。</p>
       <ul class="refs">
-        <li><a href="https://code.claude.com/docs/en/features-overview">Extend Claude Code</a>（拡張の全体比較、コンテキストコスト、組み合わせ方。確認日2026-10-03）</li>
-        <li><a href="https://code.claude.com/docs/en/how-claude-code-works">How Claude Code works</a>（エージェントループ、ハーネスという語の使われ方。確認日2026-10-03）</li>
-        <li><a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a>（CLAUDE.mdは文脈であり強制ではない。確認日2026-10-03）</li>
-        <li><a href="https://code.claude.com/docs/en/skills">Extend Claude with skills</a>（SKILL.mdの書式と置き場所。確認日2026-10-03）</li>
-        <li><a href="https://code.claude.com/docs/en/sub-agents">Create custom subagents</a>（frontmatter、委任の仕組み。確認日2026-10-03）</li>
-        <li><a href="https://code.claude.com/docs/en/hooks">Hooks reference</a>（イベント、ハンドラの種類、終了コード。確認日2026-10-03）</li>
-        <li><a href="https://code.claude.com/docs/en/mcp">Connect Claude Code to tools via MCP</a>（スコープ、ツール検索、セキュリティ警告。確認日2026-10-03）</li>
-        <li><a href="https://code.claude.com/docs/en/settings">Settings files and precedence</a>（5階層の優先順位。確認日2026-10-03）</li>
-        <li><a href="https://code.claude.com/docs/en/permissions">Configure permissions</a>（deny、ask、allowの判定順と本体による強制。確認日2026-10-03）</li>
-        <li><a href="https://code.claude.com/docs/en/plugins/overview">Plugins overview</a>（プラグインの構成と、有効時にコンテキストへ加わるもの。確認日2026-10-03）</li>
-        <li><a href="https://code.claude.com/docs/en/plugins/mods/overview">Mods overview</a>（Modsはプラグインの一種。Hooksとの違い。確認日2026-10-03）</li>
-        <li><a href="https://code.claude.com/docs/en/workflows">Orchestrate subagents at scale with dynamic workflows</a>（確認日2026-10-03）</li>
-        <li><a href="https://code.claude.com/docs/en/routines">Automate work with routines</a>（research previewの記載あり。確認日2026-10-03）</li>
-        <li><a href="https://code.claude.com/docs/llms.txt">Claude Codeドキュメント目次（llms.txt）</a>（ページ一覧。確認日2026-10-03）</li>
+        <li><a href="https://code.claude.com/docs/en/features-overview">Extend Claude Code</a>（拡張の全体比較、コンテキストコスト、組み合わせ方。確認日2026-12-24）</li>
+        <li><a href="https://code.claude.com/docs/en/how-claude-code-works">How Claude Code works</a>（エージェントループ、ハーネスという語の使われ方。確認日2026-12-24）</li>
+        <li><a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a>（CLAUDE.mdは文脈であり強制ではない。確認日2026-12-24）</li>
+        <li><a href="https://code.claude.com/docs/en/skills">Extend Claude with skills</a>（SKILL.mdの書式と置き場所。確認日2026-12-24）</li>
+        <li><a href="https://code.claude.com/docs/en/sub-agents">Create custom subagents</a>（frontmatter、委任の仕組み。確認日2026-12-24）</li>
+        <li><a href="https://code.claude.com/docs/en/hooks">Hooks reference</a>（イベント、ハンドラの種類、終了コード。確認日2026-12-24）</li>
+        <li><a href="https://code.claude.com/docs/en/mcp">Connect Claude Code to tools via MCP</a>（スコープ、ツール検索、セキュリティ警告。確認日2026-12-24）</li>
+        <li><a href="https://code.claude.com/docs/en/settings">Settings files and precedence</a>（5階層の優先順位。確認日2026-12-24）</li>
+        <li><a href="https://code.claude.com/docs/en/permissions">Configure permissions</a>（deny、ask、allowの判定順と本体による強制。確認日2026-12-24）</li>
+        <li><a href="https://code.claude.com/docs/en/plugins/overview">Plugins overview</a>（プラグインの構成と、有効時にコンテキストへ加わるもの。確認日2026-12-24）</li>
+        <li><a href="https://code.claude.com/docs/en/plugins/mods/overview">Mods overview</a>（Modsはプラグインの一種。Hooksとの違い。確認日2026-12-24）</li>
+        <li><a href="https://code.claude.com/docs/en/workflows">Orchestrate subagents at scale with dynamic workflows</a>（確認日2026-12-24）</li>
+        <li><a href="https://code.claude.com/docs/en/routines">Automate work with routines</a>（research previewの記載あり。確認日2026-12-24）</li>
+        <li><a href="https://code.claude.com/docs/llms.txt">Claude Codeドキュメント目次（llms.txt）</a>（ページ一覧。確認日2026-12-24）</li>
       </ul>
 
     </main>

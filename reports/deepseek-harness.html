@@ -494,9 +494,9 @@
       <a class="back" href="../index.html">学習ノートに戻る</a>
       <h1>DeepSeek Harnessとは何か：すべてがプラグインのオープンソース・エージェント基盤</h1>
       <ul class="meta">
-        <li>確認日 2026-10-06</li>
+        <li>確認日 2026-12-24</li>
         <li>分野 AI／開発</li>
-        <li>対象バージョン 開発者プレビュー（v0.1系）</li>
+        <li>対象バージョン 開発者プレビュー（v0.3系）</li>
       </ul>
     </header>
 
@@ -508,12 +508,12 @@
         <ol>
           <li>DeepSeek Harness（コマンド名<code>dsh</code>）は、DeepSeek社が2026年8月に公開した、MITライセンスのオープンソース「<mark>エージェントハーネス</mark>」です。ハーネスとは、モデルを手元のファイル・ターミナル・ツール・会話履歴につないで動かす実行基盤のことです。</li>
           <li>最大の特徴は「<mark>Everything is a Plugin</mark>」。モデルとの接続、ツール、セッション保存、サンドボックス、エージェントのループ（繰り返し処理）、画面までがプラグインで、設定から差し替えられます。</li>
-          <li>強みは<mark>差し替えやすさ</mark>と記録の透明さ。弱みは開発者プレビューで破壊的変更が前提であること、第三者による監査がないこと、サンドボックスの範囲が限られることです。</li>
+          <li>強みは<mark>差し替えやすさ</mark>と記録の透明さ。弱みは開発者プレビューで破壊的変更が前提であること、セキュリティ監査を受けていないこと、サンドボックスの範囲が限られることです。</li>
         </ol>
       </div>
       <div class="callout caution">
         <span class="label">はじめる前に</span>
-        <p>仕様は頻繁に変わるため、始める前に公式リポジトリを必ず確認してください。このノートの確認日は2026-10-06、対象は開発者プレビュー（v0.1系）です。</p>
+        <p>仕様は頻繁に変わるため、始める前に公式リポジトリを必ず確認してください。このノートの確認日は2026-12-24、対象は開発者プレビューです。npmの最新版は0.3.0-rc.4で、10月のv0.1系から2段階上がりました。公式の文書で確かめ直したのは、導入、安全、対応モデル、ログの説明です。第三者の記事にもとづく評価や数字は、10月の時点のものです。</p>
       </div>
 
       <h3 id="s1-1">「DeepSeek Harness」はどれを指すか</h3>
@@ -563,7 +563,7 @@
             <tr><td>dsh</td><td>DeepSeek Harnessのコマンド名とnpmパッケージ名（<code>@deepseek-ai/dsh</code>）</td><td>deepseek harness の略</td></tr>
             <tr><td>Cordis</td><td>プラグインの組み立てを管理するメタフレームワーク。プラグインがサービス、型付きイベント、元に戻せる効果を共有コンテキストに提供する</td><td>dshの下の層。プラグインの付け外しを面倒みる</td></tr>
             <tr><td>プラグイン</td><td>機能の最小単位。モデルアダプタ、ツール、セッション、サンドボックスなどがすべて該当</td><td>この製品では「機能＝プラグイン」</td></tr>
-            <tr><td>プロファイル／バンドル</td><td>プロファイルは起動構成の名前（<code>web</code>、<code>headless</code>、<code>sdk</code>など）。バンドルは設定とコードをまとめた配布パッケージ</td><td>バンドルを積んだものがプロファイル</td></tr>
+            <tr><td>プロファイル／バンドル</td><td>プロファイルは起動構成の名前（<code>web</code>、<code>headless</code>、<code>acp</code>、<code>sdk</code>など）。バンドルは設定とコードをまとめた配布パッケージ</td><td>バンドルを積んだものがプロファイル</td></tr>
             <tr><td>セッションイベントログ</td><td>会話をチャット配列ではなく、追記専用の出来事の記録（JSONL）として残すもの</td><td>「モデルに見えたものは必ず記録する」</td></tr>
             <tr><td>ステップ／ターン</td><td>ステップは「モデルへの1回の要求とそのツール呼び出し」。ターンは0回以上のステップのまとまり</td><td>1ターン＝複数ステップ</td></tr>
             <tr><td>承認（approval）とサンドボックス</td><td>承認は「ユーザーに確認するか」、サンドボックスは「触れる資源を物理的に制限するか」。<mark>別々の制御</mark></td><td>後述。混同しやすい</td></tr>
@@ -710,7 +710,7 @@
         </figure>
       </div>
       <div class="with-memo">
-        <p>会話はチャット配列ではなく、<mark>追記専用のイベントログ</mark>（<code>session.v1.jsonl</code>のようにバージョン付き）で持ちます。公式文書の原則は「モデルに見えるものは、すべてログから再現できる」です。このおかげで、再開、分岐（fork）、検索、再生、評価がしやすくなります。ログの形式は版ごとに移行処理でつなぐ設計です。</p>
+        <p>会話はチャット配列ではなく、<mark>追記専用のイベントログ</mark>（<code>session.v1.jsonl</code>のように、ファイル名に形式の版が入る）で持ちます。公式文書の原則は「モデルに見えるものは、すべてログから再現できる」です。このおかげで、再開、分岐（fork）、検索、再生、評価がしやすくなります。ログの形式は版ごとに移行処理でつなぐ設計です。</p>
         <aside class="memo">原則：見えたものは全部ログに残る</aside>
       </div>
 
@@ -727,7 +727,7 @@
         </table>
       </div>
       <div class="with-memo">
-        <p>出典はDataCampの解説で、公式サイトも「Creator mode」でプラグインを作れると説明しています。モード名や中身は版で変わる可能性があります。</p>
+        <p>出典はDataCampの解説で、公式サイトも「Creator mode」でプラグインを作れると説明しています。モード名や中身は版で変わる可能性があります。12月の公式文書ではPTCモードとCreatorの記載を確認できましたが、表の4つがそのまま残っているかは確かめられていません。</p>
         <aside class="memo">古い記事の「Code」＝今の「PTC」</aside>
       </div>
 
@@ -771,14 +771,14 @@
       </div>
       <p>公式文書とHabr記事は、承認（ユーザーに確認が必要か）とサンドボックス（資源へのアクセスの制限）を<mark>別の制御</mark>として分けています。<code>danger-full-access</code>のような権限プリセットは、この2つを独立に決めます。つまり、確認ダイアログがあってもファイルシステムの境界にはならず、サンドボックスがあっても本人の意思確認の代わりにはなりません。</p>
       <div class="with-memo">
-        <p>既定では、ベース構成のプロファイルで新しいセッションは<code>workspace-write</code>プリセットになります。書き込みとシェルによる変更は作業ディレクトリと一時領域に限られますが、<strong>読み取りとネットワークは制限されません</strong>。プロセスの見え方はサンドボックスの実装次第です。</p>
+        <p>既定では、ベース構成のプロファイルで新しいセッションは<code>workspace-write</code>プリセットになります。書き込みとシェルによる変更はワークスペースのフォルダと一時領域に限られますが、<strong>読み取りとネットワークは制限されません</strong>。プロセスの見え方はサンドボックスの実装次第です。</p>
         <aside class="memo">既定でも読み取りと通信は制限なし</aside>
       </div>
 
       <h2 id="s4">具体例・使いどころ</h2>
 
       <h3 id="s4-1">始め方（導入と起動）</h3>
-      <p>前提は <mark>Node.js</mark> です。公式サイトでは、デスクトップアプリ（macOSとWindows）か、次のコマンドでのWeb UI起動が案内されています。</p>
+      <p>前提は <mark>Node.js</mark> です。公式サイトでは、デスクトップアプリ（macOS、Windows、Linux）か、次のコマンドでのWeb UI起動が案内されています。</p>
       <pre><code>npx @deepseek-ai/dsh web
 # ブラウザで http://127.0.0.1:3080 が開く（既定）</code></pre>
       <p>ソースから動かす場合はpnpmを使います。</p>
@@ -809,7 +809,7 @@ pnpm dsh web</code></pre>
       <h3 id="s5-1">強み</h3>
       <ul>
         <li><strong>差し替えやすさ</strong>: ループ、モデルアダプタ、保存先まで設定で入れ替えられる。<mark>フォークせずに済む</mark>。</li>
-        <li><strong>モデルを選ばない</strong>: DeepSeek、Anthropic、OpenAI、OpenAI互換のエンドポイントにつなげる（DataCamp、DeepInfra、Wavectの記事）。</li>
+        <li><strong>モデルを選ばない</strong>: DeepSeekのほか、OpenAI、Anthropic、Geminiの各形式のAPIにつなげる（公式文書）。</li>
         <li><strong>記録の透明さ</strong>: 追記専用ログで、何がモデルに渡ったかを後から再現できる。</li>
         <li><strong>見える化</strong>: トークン毎秒、キャッシュヒット、ツール呼び出し数、ステップ数などを画面に出す（ハンズオン記事）。実行トレースも公式サイトで案内されている。</li>
         <li><strong>オープンソース（MIT）</strong>: コードを読んで監査し、自分で拡張できる。</li>
@@ -827,7 +827,7 @@ pnpm dsh web</code></pre>
             <tr><td>提供元</td><td>DeepSeek</td><td>Anthropic</td><td>OpenAI</td><td>オープンソースコミュニティ</td></tr>
             <tr><td>ソース公開</td><td>MIT</td><td>本体は非公開（拡張の仕組みは公開）</td><td>CLIはオープンソース</td><td>オープンソース</td></tr>
             <tr><td>差し替えの範囲（DataCampの整理）</td><td>ループ、モデルアダプタ、保存層まで</td><td>MCPや拡張は可。内蔵ループは固定</td><td>固定の中核を拡張</td><td>ツールとプロバイダは設定可。サーバの中核は固定</td></tr>
-            <tr><td>モデルの自由度</td><td>高い（OpenAI互換など）</td><td>Claude中心</td><td>OpenAI中心</td><td>高い</td></tr>
+            <tr><td>モデルの自由度</td><td>高い（OpenAI・Anthropic・Gemini形式）</td><td>Claude中心</td><td>OpenAI中心</td><td>高い</td></tr>
             <tr><td>成熟度</td><td>開発者プレビュー</td><td>製品版</td><td>製品版</td><td>製品版</td></tr>
           </tbody>
         </table>
@@ -845,13 +845,14 @@ pnpm dsh web</code></pre>
           <thead><tr><th>項目</th><th>内容</th><th>対策の例</th></tr></thead>
           <tbody>
             <tr><td>開発者プレビュー</td><td>公式READMEが「<mark>互換性を壊す変更が入る</mark>」と明記。名称変更やセッションAPIの変更の例がある</td><td>バージョンを固定。業務の本番には入れない</td></tr>
-            <tr><td>セキュリティ監査なし</td><td>安全上の注意書きで、正式な監査を受けていないとされる（DataCamp）</td><td>使い捨ての作業フォルダで試す</td></tr>
+            <tr><td>セキュリティ監査なし</td><td>公式のSAFETY.mdが、<mark>監査を受けておらず本番には使えない</mark>と明記</td><td>公式の勧めは、使い捨ての仮想マシンかコンテナで、最小の権限で動かすこと</td></tr>
             <tr><td>サンドボックスの範囲</td><td>書き込みは制限するが、<mark>読み取りとネットワークは対象外</mark>（公式ドキュメント）</td><td>外向き通信の制限、資格情報の分離を別途用意</td></tr>
             <tr><td>間接プロンプトインジェクション</td><td>2026年8月の論文（AI-Infra-Guardによる14,500回超の実験）で、攻撃手法によって成功率が異なると報告。例として、文字モードの「偽の完了」攻撃で17%、ファイルモードの不可視Unicode攻撃で25.5%。これは論文の特定条件での数字</td><td>信頼できない内容と、機微な操作の間に制御を置く。承認を残す</td></tr>
             <tr><td>設定の手間</td><td>ゲートウェイによっては、YAMLでロール名や最大トークンの項目を調整する必要があった（DeepInfra記事）</td><td>Settingsからプロバイダごとに確認</td></tr>
             <tr><td>コスト</td><td>費用はタスクの複雑さより、積み上がる文脈の量で増える。長い探索で約2,000万トークン使った例も（MindStudio記事）</td><td>安いモデルの併用、Minimalから開始</td></tr>
             <tr><td>導入のしやすさ</td><td><code>npx</code>が失敗した報告あり。ブラウザ起動が前提</td><td>ソースから導入、デスクトップアプリを試す</td></tr>
-            <tr><td>視覚機能</td><td>DeepSeekのモデルがテキストのみのため、画像を扱えないとの報告（ハンズオン記事）。使うモデル次第で変わる可能性</td><td>画像が必要なら別のモデルを接続</td></tr>
+            <tr><td>会話ログの送信</td><td>DeepSeekの公式APIを使うと、セッションのログも<mark>既定でDeepSeekへ送られる</mark>（公式文書）。フィードバックを送ったときも、そこまでのログが付く</td><td>設定の「General → Data management」で送信をオフにする。フィードバックの送信は別の設定</td></tr>
+            <tr><td>画像の入力</td><td>既定の<code>deepseek-flash</code>は画像に対応する。自分で追加したモデルは、設定しないと文字だけの扱いになることがある</td><td>モデルの設定で入力の種類に画像を選ぶ</td></tr>
           </tbody>
         </table>
       </div>
@@ -860,8 +861,8 @@ pnpm dsh web</code></pre>
       <div class="callout caution">
         <span class="label">ここを間違えやすい</span>
         <ul>
-          <li><strong>「DeepSeekのモデル専用」ではない</strong>。OpenAI互換のエンドポイントにつなげられると複数の記事が報告しています（公式の対応モデル一覧までは確認できていません）。</li>
-          <li><strong>「ローカルだから安全」ではない</strong>。保存がローカルでも、外部のモデル提供元、Web検索ツール、第三者プラグインにはデータが送られうる、とDataCampが指摘しています。</li>
+          <li><strong>「DeepSeekのモデル専用」ではない</strong>。OpenAI、Anthropic、Geminiの形式のAPIを公式に受け付けるので、他社のモデルや自分で立てたサーバーにもつなげられます。</li>
+          <li><strong>「ローカルだから安全」ではない</strong>。保存がローカルでも、外部のモデル提供元、Web検索ツール、第三者プラグインにはデータが送られうる、とDataCampが指摘しています。DeepSeekの公式APIへは、モデルへの依頼とは別にログも送られます（上の表を参照）。</li>
           <li><strong>「サンドボックスがあるから何をされても平気」ではない</strong>。上記のとおり読み取りとネットワークは対象外です。「読み取り専用」とシステムプロンプトで指示するだけでは、OSレベルの強制になりません。</li>
           <li><strong>「deepseek-harnessは1つ」ではない</strong>。Pythonの非公式ツール（候補B）が同名で、同じ<code>dsh</code>コマンド名を持ちます。</li>
           <li><strong>「ハーネスはモデルの付属品」ではない</strong>。DataCampの記事は、ベンチマークの点数はモデルだけでなく使ったハーネスにも左右される、と述べています。これは同記事の主張で、特定の研究の引用はありません。</li>
@@ -904,10 +905,10 @@ pnpm dsh web</code></pre>
       </details>
 
       <h2 id="s8">参考リンク</h2>
-      <p>下の一覧のうち、1〜2は一次情報、3〜10は第三者または解説記事（内容は各記事の主張で、筆者が動作を再検証したものではありません）。</p>
+      <p>下の一覧のうち、1〜3は一次情報、4以降は第三者または解説記事（内容は各記事の主張で、筆者が動作を再検証したものではありません）。</p>
       <ol class="refs">
         <li><a href="https://www.deepseek.com/en/harness/">DeepSeek Harness（公式サイト）</a></li>
-        <li><a href="https://github.com/deepseek-ai/deepseek-harness">deepseek-ai/deepseek-harness（公式GitHub）</a>、<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md">architecture.md</a></li>
+        <li><a href="https://github.com/deepseek-ai/deepseek-harness">deepseek-ai/deepseek-harness（公式GitHub）</a>、<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md">architecture.md</a>、<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md">SAFETY.md</a>、<a href="https://deepseek-harness.github.io/deepseek-harness/">公式ドキュメントサイト</a>、<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-log-deepseek/README.md">ログ送信の説明</a>（確認日2026-12-24）</li>
         <li><a href="https://x.com/deepseek_ai/status/2087887408440164663">DeepSeek公式Xの告知（v0.1 Developer Preview）</a>（本文の取得は402エラーで、検索結果の要約のみ確認）</li>
         <li><a href="https://www.datacamp.com/blog/what-is-deepseek-harness">DataCamp: What Is DeepSeek Harness?</a></li>
         <li><a href="https://deepinfra.com/blog/deepseek-harness-review">DeepInfra: DeepSeek Harness Review</a></li>

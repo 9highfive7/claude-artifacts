@@ -521,7 +521,7 @@
       </div>
       <div class="callout note">
         <span class="label">確認日</span>
-        <p>確認日：2026-10-06。公式サイト・公式GitHub・公式ドキュメントを中心に確認しました。開発が速いプロジェクトなので、機能や料金は変わる可能性があります。</p>
+        <p>確認日：2026-12-24。公式サイト・公式GitHub・公式ドキュメントを中心に確認しました。比較記事や体験談は10月の作成時のものです。開発が速いプロジェクトなので、機能や料金は変わる可能性があります。</p>
       </div>
 
       <h3>誰が作ったか</h3>
@@ -556,7 +556,7 @@
             <tr><th>スキル</th><td>「このタイプの作業はこの手順でやる」と書いた<mark>Markdownファイル</mark>（<code>SKILL.md</code>）。agentskills.ioというオープン標準に沿っている。</td></tr>
             <tr><th>永続メモリ</th><td>会話を閉じても残る記憶。利用者の好み、環境の情報、過去の失敗から得た教訓など。</td></tr>
             <tr><th>ゲートウェイ</th><td>Telegram、Discord、Slack、WhatsApp、Signal、メールなどからエージェントに話しかけるための窓口プロセス。</td></tr>
-            <tr><th>ターミナルバックエンド</th><td>コマンドを実行する場所。ローカル、Docker、SSH、Singularity、Modal、Daytonaなどから選ぶ。</td></tr>
+            <tr><th>ターミナルバックエンド</th><td>コマンドを実行する場所。ローカル、Docker、SSH、Modal、Daytona、Vercel Sandboxから選ぶ。Singularityなどはプラグインで足す。</td></tr>
             <tr><th>サブエージェント</th><td>親のエージェントが並行作業のために生み出す、別の会話・別の実行環境を持つ小さなエージェント。</td></tr>
             <tr><th>MCP</th><td>外部ツールをつなぐ共通規格。Hermes Agentも対応する。詳しくは<a href="what-is-mcp.html">MCP（Model Context Protocol）とは何か</a>。</td></tr>
           </tbody>
@@ -620,7 +620,7 @@
         </ol>
         <aside class="memo">育つのは外付けのノート。モデルはそのまま</aside>
       </div>
-      <p>スキルは3段階で少しずつ読み込まれます。最初は名前と説明の一覧だけ（約3千トークン）、必要なものだけ本文を読み、必要なときだけ付属ファイルを読みます。コンテキストを節約するための工夫です。なお、スキルの書き込みに人間の承認を挟む<code>write_approval</code>の設定もあります。</p>
+      <p>スキルは3段階で少しずつ読み込まれます。最初は名前と説明の一覧だけ（約3千トークン）、必要なものだけ本文を読み、必要なときだけ付属ファイルを読みます。コンテキストを節約するための工夫です。なお、スキルの書き込みに人間の承認を挟む<code>write_approval</code>の設定もあります（既定はオフ）。</p>
 
       <h3 id="s3-2">全体の構成</h3>
       <figure>
@@ -670,10 +670,10 @@
           <caption>構成要素と役割</caption>
           <thead><tr><th>層</th><th>中身</th><th>選べるもの</th></tr></thead>
           <tbody>
-            <tr><th>入口</th><td>CLI、デスクトップアプリ、ゲートウェイ</td><td>Telegram、Discord、Slack、WhatsApp、Signal、メール。どこから話しても<mark>同じ記憶を共有する</mark></td></tr>
+            <tr><th>入口</th><td>CLI、デスクトップアプリ、スマホアプリ、ゲートウェイ</td><td>Telegram、Discord、Slack、WhatsApp、Signal、メール。どこから話しても<mark>同じ記憶を共有する</mark></td></tr>
             <tr><th>本体</th><td>メモリ、スキル、40以上の組み込みツール、MCP連携、cron、サブエージェント</td><td>ブラウザ操作、Web検索、画像・音声関連なども含む</td></tr>
             <tr><th>モデル</th><td>OpenAI互換APIなら基本的に接続可能</td><td>Nous Portal、OpenRouter、OpenAI、Anthropic、Google、Ollama・vLLMなどのローカル。<code>hermes model</code>で切り替え</td></tr>
-            <tr><th>実行場所</th><td>ターミナルバックエンド</td><td>local、Docker、SSH、Singularity、Modal、Daytonaなど。ModalやDaytonaは使っていない間は休止できる</td></tr>
+            <tr><th>実行場所</th><td>ターミナルバックエンド</td><td>local、Docker、SSH、Modal、Daytona、Vercel Sandboxなど。ModalやDaytonaは使っていない間は休止できる</td></tr>
           </tbody>
         </table>
       </div>
@@ -741,7 +741,7 @@
         <li><strong>並行作業：</strong>サブエージェントに調査を分担させる。</li>
         <li><strong>プライバシー重視の運用：</strong>ローカルモデル（Ollama・vLLM）と組み合わせ、データを外に出さずに動かす。公式FAQでは、設定したLLM提供元以外には通信せず、<mark>テレメトリも収集しない</mark>と説明している。</li>
       </ul>
-      <p>導入は公式のワンライナー（Linux・macOS・WSL2・Windows PowerShell・Termux向け）が用意されており、デスクトップアプリ版（macOS・Windows）もあります。</p>
+      <p>導入は公式のワンライナー（Linux・macOS・WSL2・Windows PowerShell・Termux向け）が用意されており、デスクトップアプリ版（macOS・Windows・Linux）と、会話を外出先で続けるためのスマホアプリ（iPhone・Android）もあります。OpenClaw、Claude Code、Codex、Cursorからの移行機能も備えています。</p>
 
       <h2 id="s6">強み</h2>
       <div class="table-wrap">
@@ -803,7 +803,7 @@
           <figcaption><b>図4</b>スキル汚染の流れ（イメージ）。Webページなどに仕込まれた悪意ある指示が保存されると、1回限りで終わらず、次回以降も信頼できる手順として読み込まれる。</figcaption>
         </figure>
       </div>
-      <p>エージェントは、コマンド実行やファイル操作などの強い権限を持ちます。さらに、自分が書いたスキルや記憶は、次回以降「信頼できる手順」として読み込まれます。そのため、Webページやメールに仕込まれた悪意ある指示（プロンプトインジェクション）が、1回限りで終わらず、<mark>保存されて残り続ける</mark>恐れがあります。解説記事では「保存ボタンのついたプロンプトインジェクション」とも表現されています。公式にも、危険コマンドの承認、DMペアリング、コンテナ隔離といった防御が用意されていますが、承認モードを「off」にすれば無効になり、設定次第で守りは弱くなります。攻撃全般の考え方は<a href="ai-security.html">AIセキュリティ入門</a>を参照してください。</p>
+      <p>エージェントは、コマンド実行やファイル操作などの強い権限を持ちます。さらに、自分が書いたスキルや記憶は、次回以降「信頼できる手順」として読み込まれます。そのため、Webページやメールに仕込まれた悪意ある指示（プロンプトインジェクション）が、1回限りで終わらず、<mark>保存されて残り続ける</mark>恐れがあります。解説記事では「保存ボタンのついたプロンプトインジェクション」とも表現されています。公式にも、危険コマンドの承認、DMペアリング、コンテナ隔離といった防御が用意されていますが、承認モードを「off」にすれば無効になり、設定次第で守りは弱くなります。承認モードの既定は「smart」です。補助のAIがコマンドの危険度を判定し、安全なら実行、危険なら拒否、<mark>判断できないものだけ人に聞きます</mark>。cronなど人がいない実行では、危険なコマンドは既定で拒否されます。Dockerなどのコンテナで動かす場合は、コンテナ自体を守りとみなし、この確認は省かれます。攻撃全般の考え方は<a href="ai-security.html">AIセキュリティ入門</a>を参照してください。</p>
 
       <h3 id="s7-3">スキルの劣化と思い込み</h3>
       <div class="with-memo">
@@ -826,7 +826,7 @@
           <tbody>
             <tr><th>費用の暴走</th><td>API側の利用上限、ステップ数制限、cron・サブエージェントの見直し、使うモデルの格下げ</td></tr>
             <tr><th>スキルの劣化</th><td>スキルをGitで管理、定期的に棚卸しして不要なものを削除、重要なものはスモークテスト</td></tr>
-            <tr><th>汚染・乗っ取り</th><td>承認モードを手動またはsmartにしておく、Docker等の隔離環境で実行、<code>write_approval</code>でスキル書き込みを承認制に、外部スキルはスキャン結果を確認</td></tr>
+            <tr><th>汚染・乗っ取り</th><td>承認モードを既定のsmartか、毎回確認するmanualにしておく、Docker等の隔離環境で実行、<code>write_approval</code>でスキル書き込みを承認制に、外部スキルはスキャン結果を確認</td></tr>
             <tr><th>権限の過剰</th><td>仕事用マシンの本体ではなく専用環境で動かす（公式ガイドにも専用の解説がある）</td></tr>
           </tbody>
         </table>
@@ -886,11 +886,11 @@
 
       <h2 id="s11">参考リンク</h2>
       <ul class="refs">
-        <li><a href="https://hermes-agent.nousresearch.com/">Hermes Agent公式サイト（Nous Research）</a></li>
+        <li><a href="https://hermesagent.com/">Hermes Agent公式サイト（Nous Research）</a></li>
         <li><a href="https://github.com/nousresearch/hermes-agent">GitHub：NousResearch/hermes-agent</a></li>
-        <li><a href="https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/skills.md">公式ドキュメント：Skills</a></li>
-        <li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/security">公式ドキュメント：Security</a></li>
-        <li><a href="https://hermes-agent.nousresearch.com/docs/reference/faq">公式ドキュメント：FAQ &amp; Troubleshooting</a></li>
+        <li><a href="https://hermesagent.com/docs/user-guide/features/skills">公式ドキュメント：Skills</a></li>
+        <li><a href="https://hermesagent.com/docs/user-guide/security">公式ドキュメント：Security</a></li>
+        <li><a href="https://hermesagent.com/docs/reference/faq">公式ドキュメント：FAQ &amp; Troubleshooting</a></li>
         <li><a href="https://en.wikipedia.org/wiki/Hermes_Agent">Wikipedia：Hermes Agent</a></li>
         <li><a href="https://dev.to/chintanonweb/hermes-agent-gets-smarter-every-day-so-does-the-bill-4i8o">DEV Community：Hermes Agent Gets Smarter Every Day. So Does the Bill.（費用・スキル劣化・信頼範囲の批評）</a></li>
         <li><a href="https://www.ertas.ai/blog/hermes-agent-vs-hermes-4">Ertas AI：Nous Hermes Agent vs Hermes 4（名前の混同の整理）</a></li>
@@ -901,7 +901,7 @@
 
     <footer>
       <p>このページは Claude Code が Web 上の一次情報を調べてまとめ、レイアウトを整えたものです。内容の正確さは参考リンクで確認してください。</p>
-      <p>確認日：2026年10月6日</p>
+      <p>確認日：2026年12月24日</p>
     </footer>
   </article>
 </div>

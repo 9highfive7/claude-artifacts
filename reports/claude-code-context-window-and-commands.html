@@ -500,7 +500,7 @@
       <ul class="meta">
         <li>作成日 2026-10-03</li>
         <li>分野 AI</li>
-        <li>確認日 2026-10-03（公式ドキュメント。コマンドや閾値はバージョンで変わる）</li>
+        <li>確認日 2026-12-24（公式ドキュメント。コマンドや閾値はバージョンで変わる）</li>
       </ul>
     </header>
 
@@ -528,7 +528,7 @@
             <tr><td>トークン</td><td>文字より細かいテキストの単位。長さの目安であり、料金・使用量の計算単位でもある。</td></tr>
             <tr><td>自動圧縮（auto-compact）</td><td>ウィンドウが閉じる前に、会話を構造化された要約へ置き換えて空きを作る仕組み。</td></tr>
             <tr><td>セッション</td><td>1つの会話のまとまり。新しいセッションは空のコンテキストから始まる。CLAUDE.mdなどは毎回読み直される。</td></tr>
-            <tr><td>CLAUDE.md</td><td>あなたが書く、プロジェクト共通の指示ファイル。毎セッションの開始時にコンテキストへ読み込まれる。</td></tr>
+            <tr><td>CLAUDE.md</td><td>あなたが書く、プロジェクト共通の指示ファイル。毎セッションの開始時にコンテキストへ読み込まれる。代わりに <code>AGENTS.md</code> を使うこともできる。</td></tr>
             <tr><td>自動メモリ（auto memory）</td><td>Claude自身が過去の訂正や好みから書き溜めるメモ。MEMORY.mdの先頭200行か25KBまでが読み込まれる。</td></tr>
             <tr><td>サブエージェント</td><td>独立したコンテキストウィンドウで作業し、最終的な要約だけを本会話へ返す補助エージェント。</td></tr>
             <tr><td>プロンプトキャッシュ</td><td>繰り返し送る同じ部分（システムプロンプトなど）を安く再利用する仕組み。放置するとキャッシュが切れて、再処理になる。</td></tr>
@@ -654,28 +654,31 @@
           <thead><tr><th>モデル・条件</th><th>自動圧縮のタイミング（既定）</th></tr></thead>
           <tbody>
             <tr><td>Sonnet 4.6 / Opus 4.6（拡張コンテキストなし）</td><td>200Kトークン付近</td></tr>
-            <tr><td>Opus 4.8以降（200Kウィンドウの場合）</td><td>200Kトークン付近</td></tr>
-            <tr><td>1Mがネイティブのモデル（Sonnet 5、Fable系、Opus 4.7以降など）</td><td>約967Kトークン付近</td></tr>
+            <tr><td>1Mがネイティブのモデル（Fable系、Sonnet 5以降、Haiku 5.5、Opus 4.7以降）</td><td>400Kトークン付近（実際に圧縮が走るのは約367K）</td></tr>
+            <tr><td>上のモデルで <code>/autocompact 1M</code> を設定</td><td>約967Kトークン付近</td></tr>
             <tr><td><code>CLAUDE_CODE_DISABLE_1M_CONTEXT=1</code> を設定</td><td>1Mモデルでも200K付近</td></tr>
           </tbody>
         </table>
       </div>
+      <p>1Mのモデルの既定は、v2.1.334で約967Kから400Kに下がりました。早めに圧縮すると、その後のリクエストが小さくなるためです。システムプロンプトが非常に大きい場合や、すでに400Kを超えた会話を再開した場合などは、これより遅く圧縮されることがあります。</p>
       <div class="with-memo">
-        <p>この閾値は <code>/autocompact</code> コマンド（100Kから1Mトークンの範囲で指定可能）、<code>--autocompact</code> フラグ、設定ファイルの <code>autoCompactWindow</code>、環境変数 <code>CLAUDE_CODE_AUTO_COMPACT_WINDOW</code> で変えられます。環境変数が一番優先されます。</p>
+        <p>この閾値は <code>/autocompact</code> コマンド（100Kから1Mトークンの範囲で指定可能）、<code>--autocompact</code> フラグ、設定ファイルの <code>autoCompactWindow</code>、環境変数 <code>CLAUDE_CODE_AUTO_COMPACT_WINDOW</code> で変えられます。<code>/autocompact</code> で決めた値はモデルごとに保存されます。環境変数が一番優先されます。</p>
         <aside class="memo">設定が効かないときは環境変数を疑う</aside>
       </div>
 
       <h3 id="s3-3">圧縮後に残るもの</h3>
-      <p>圧縮は「全部を記憶したまま小さくする」ものではありません。元の会話は、要望・重要な技術的概念・触ったファイルと主要なコード片・エラーとその直し方・残タスク・今の作業、を中心にした要約に置き換わります。ツールの出力全文や途中の思考は失われます。公式のシミュレーションで説明されている、圧縮後の扱いは次のとおりです。</p>
+      <p>圧縮は「全部を記憶したまま小さくする」ものではありません。元の会話は、要望・重要な技術的概念・触ったファイルと主要なコード片・エラーとその直し方・残タスク・今の作業、を中心にした要約に置き換わります。ツールの出力全文や途中の思考は失われます。公式ドキュメントで説明されている、圧縮後の扱いは次のとおりです。</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>項目</th><th>圧縮後</th></tr></thead>
           <tbody>
             <tr><td>システムプロンプト、CLAUDE.md、自動メモリ、MCPツール</td><td>自動的に読み込み直される</td></tr>
             <tr><td>会話そのもの</td><td>構造化された要約に置き換わる（逐語は消える）</td></tr>
-            <tr><td>直近に触ったファイル</td><td>最近変更した最大5つほどを再読み込みする</td></tr>
+            <tr><td>直近に触ったファイル</td><td>最近変更した最大5つの<mark>場所（パス）だけ</mark>が渡る。中身は必要になったときに読み直す（v2.1.345以降）</td></tr>
             <tr><td>呼び出し済みのスキル</td><td>本文を再投入する。1スキルあたり先頭5,000トークンまで、合計25,000トークンの予算</td></tr>
-            <tr><td>スキルの一覧</td><td>再読み込みされない</td></tr>
+            <tr><td>スキルの一覧（説明文）</td><td>今あるスキルから作り直して読み込む（v2.1.304以降）</td></tr>
+            <tr><td>Gitの状態、プランモードの計画</td><td>最新のものを読み直す</td></tr>
+            <tr><td>下位フォルダのCLAUDE.md、パスを限定したルール</td><td>いったん消え、該当する場所で作業したときに読み直される</td></tr>
           </tbody>
         </table>
       </div>
@@ -728,7 +731,7 @@
         </figure>
       </div>
       <div class="with-memo">
-        <p>サブエージェントは、新しい白紙のコンテキストウィンドウで始まります。あなたの会話履歴や、すでに読んだファイルは引き継がれません。代わりにそれ自身のシステムプロンプト、委任のメッセージ、CLAUDE.md、Gitの状態などを持ちます。作業中に読んだ大量のファイルやログはサブエージェント側に溜まり、本会話に戻るのは<mark>最終的な要約だけ</mark>です。公式のシミュレーションでは、6,100トークン分のファイルを読んだ結果、本会話に戻ったのは約420トークンでした。</p>
+        <p>サブエージェントは、新しい白紙のコンテキストウィンドウで始まります。あなたの会話履歴や、すでに読んだファイルは引き継がれません。代わりにそれ自身のシステムプロンプト、委任のメッセージ、CLAUDE.md、Gitの状態などを持ちます（調査用に組み込まれているExploreとPlanは、CLAUDE.mdとGitの状態を読まずに始まります）。作業中に読んだ大量のファイルやログはサブエージェント側に溜まり、本会話に戻るのは<mark>最終的な要約だけ</mark>です。公式のシミュレーションでは、6,100トークン分のファイルを読んだ結果、本会話に戻ったのは約420トークンでした。</p>
         <aside class="memo">履歴は渡らないので、頼む文に要点を</aside>
       </div>
       <p>本会話が圧縮されても、サブエージェントの記録には影響しません。また、サブエージェント自身も同じ条件で自動圧縮されます。サブエージェント、CLAUDE.md、Hooksなどの比較は<a href="claude-code-extensions-overview.html">拡張の全体像のノート</a>を参照してください。</p>
@@ -747,15 +750,15 @@
             <tr><td><code>/context [all]</code></td><td>今のコンテキスト使用量を色付きのグリッドで表示。重いツールやメモリの肥大化、容量の警告も出る。<code>all</code> で内訳を展開。</td><td>「何が場所を取っているか」を調べる最初の一手。</td></tr>
             <tr><td><code>/compact [instructions]</code></td><td>会話を要約して空きを作る。指示を付けると要約で重視する点を指定できる。</td><td>同じ作業を続けたいが、会話が長くなってきたとき。</td></tr>
             <tr><td><code>/clear [name]</code></td><td>空のコンテキストで新しい会話を始める。名前を付けると <code>/resume</code> の一覧で見つけやすい。別名 <code>/reset</code>、<code>/new</code>。</td><td>無関係な作業に切り替えるとき。</td></tr>
-            <tr><td><code>/usage</code></td><td>セッションのトークン使用量と費用の目安、プランの使用状況を表示。<code>/cost</code> は <code>/usage</code> の別名（エイリアス）。</td><td>使用量・費用の確認。</td></tr>
-            <tr><td><code>/autocompact [auto|トークン数]</code></td><td>自動圧縮が発動するウィンドウの大きさを設定する。v2.1.221以降。</td><td>早めに圧縮したいとき。</td></tr>
+            <tr><td><code>/usage</code></td><td>セッションのトークン使用量と費用の目安、プランの使用状況を表示。<code>/cost</code> と <code>/stats</code> は <code>/usage</code> の別名（エイリアス）。</td><td>使用量・費用の確認。</td></tr>
+            <tr><td><code>/autocompact [auto|トークン数]</code></td><td>自動圧縮が発動するウィンドウの大きさを設定する。v2.1.221以降。</td><td>早めに圧縮したいとき、または1Mまで使い切りたいとき。</td></tr>
             <tr><td><code>/memory</code></td><td>CLAUDE.mdの編集、自動メモリのオン／オフと内容の確認。</td><td>毎回読み込まれる指示の見直し。</td></tr>
             <tr><td><code>/resume [session]</code></td><td>以前の会話を名前かIDで再開する。別名 <code>/continue</code>。</td><td><code>/clear</code> のあとで元の会話へ戻るとき。</td></tr>
             <tr><td><code>/rewind</code></td><td>会話やコードを以前の時点に戻す、または選んだメッセージ以降を要約する。別名 <code>/checkpoint</code>、<code>/undo</code>。</td><td>脱線した方向を戻すとき。</td></tr>
             <tr><td><code>/btw [question]</code></td><td>会話履歴に追加せずに、ちょっとした横道の質問をする。</td><td>本筋を汚したくない質問。</td></tr>
             <tr><td><code>/rename [name]</code></td><td>セッションに名前を付ける。</td><td><code>/clear</code> の前に付けておくと再開しやすい。</td></tr>
             <tr><td><code>/mcp</code></td><td>MCPサーバーの接続を管理。使わないサーバーは無効にできる。</td><td>ツール定義による消費の削減。</td></tr>
-            <tr><td><code>/doctor</code></td><td>使っていないスキル・MCP・プラグインと、そのコンテキスト消費を洗い出し、肥大したCLAUDE.mdの整理も提案する。</td><td>設定全体の棚卸し。</td></tr>
+            <tr><td><code>/doctor</code></td><td>使っていないスキル・MCP・プラグインと、そのコンテキスト消費を洗い出し、肥大したCLAUDE.mdの整理も提案する。別名 <code>/checkup</code>。</td><td>設定全体の棚卸し。</td></tr>
           </tbody>
         </table>
       </div>
@@ -799,7 +802,7 @@ When you are using compact, please focus on test output and code changes</code><
       </div>
       <div class="callout caution">
         <span class="label">よくある誤解3：「/costは廃止された、または /usageと別物」</span>
-        <p>現在の公式ドキュメントでは、<code>/cost</code> は <code>/usage</code> の別名と書かれています。表示される金額はAPI料金換算の見積りで、PlanのPro／Maxではサブスクリプションに含まれるため請求額ではありません（正式な請求はConsoleで確認）。</p>
+        <p>現在の公式ドキュメントでは、<code>/cost</code> は <code>/usage</code> の別名と書かれています。表示される金額はAPI料金換算の見積りで、Pro／Max／Ultraなどのプランではサブスクリプションに含まれるため請求額ではありません（正式な請求はConsoleで確認）。</p>
       </div>
       <div class="callout caution">
         <span class="label">よくある誤解4：「ウィンドウが大きければ、何を載せても大丈夫」</span>
@@ -807,7 +810,7 @@ When you are using compact, please focus on test output and code changes</code><
       </div>
       <div class="callout note">
         <span class="label">補足</span>
-        <p>プロンプトキャッシュには有効期間があり、休憩が長いと最初のメッセージでキャッシュが外れ、全コンテキストの再処理になります。サブスクリプションでは1時間、APIキーの既定では5分です。大きなセッションに長い休みの後で戻るなら、要約から再開する選択肢が提示される場合があります。</p>
+        <p>プロンプトキャッシュには有効期間があり、休憩が長いと最初のメッセージでキャッシュが外れ、全コンテキストの再処理になります。本会話のキャッシュは、サブスクリプションでは1時間、APIキーの既定では5分です。サブスクリプションでも、プランの上限を超えて追加クレジットで使っている間は5分になります。大きなセッションに長い休みの後で戻るなら、要約から再開する選択肢が提示される場合があります。</p>
       </div>
       <div class="callout note">
         <span class="label">補足</span>
@@ -844,6 +847,7 @@ When you are using compact, please focus on test output and code changes</code><
         <li><a href="https://code.claude.com/docs/en/model-config">Model configuration - Claude Code Docs</a>（自動圧縮ウィンドウの設定、1Mコンテキスト）</li>
         <li><a href="https://code.claude.com/docs/en/sub-agents">Create custom subagents - Claude Code Docs</a>（サブエージェントのコンテキストと圧縮）</li>
         <li><a href="https://code.claude.com/docs/en/memory">How Claude remembers your project - Claude Code Docs</a>（CLAUDE.mdと自動メモリ）</li>
+        <li><a href="https://code.claude.com/docs/en/prompt-caching">Prompt caching - Claude Code Docs</a>（キャッシュの有効期間）</li>
       </ul>
 
     </main>

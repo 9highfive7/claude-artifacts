@@ -514,10 +514,11 @@
     <h1><span>Dynamic Workflows 実践ガイド</span><br>すべてのタスクに専用ハーネスを</h1>
     <ul class="meta">
       <li>作成日 2026-06-04</li>
+        <li>確認日 2026-12-24（公式ドキュメント）</li>
       <li>分野 AI</li>
-      <li>対象プラン Pro / Max / Team / Enterprise</li>
-      <li>提供基盤 Anthropic API・Bedrock・Vertex AI・Microsoft Foundry</li>
-      <li>状態 Research preview（Claude Code v2.1.154+、ベストプラクティスは発展途上）</li>
+      <li>対象プラン すべての有料プラン（Proは<code>/config</code>でオンにする）</li>
+      <li>提供基盤 Anthropic API・Amazon Bedrock・Google Cloud・Microsoft Foundry</li>
+      <li>状態 Claude Code v2.1.154以降。公式ページのresearch preview表記はなくなった</li>
     </ul>
   </header>
 
@@ -530,7 +531,7 @@
       <ol>
         <li>Dynamic workflowは、Claudeが書いたJavaScriptスクリプトがループ・分岐・中間結果を保持しながら最大数百のサブエージェントを動かす仕組みで、<mark>タスク専用のハーネスをその場で生成</mark>できる。</li>
         <li>長時間・大規模・敵対的なタスクを1つのコンテキストで進めると起きる失敗モード（<em>agentic laziness</em>・<em>self-preferential bias</em>・<em>goal drift</em>）を、<mark>別々のコンテキストを持つClaudeに分割</mark>することで構造的に防げる。</li>
-        <li><code>/deep-research &lt;質問&gt;</code>や<code>ultracode</code>キーワード（「ワークフローを使って」でも可）ですぐ試せる。履歴書ランキングなど非技術タスクにも強いが、<mark>トークン消費が大きい</mark>ので、まず小さな範囲で<code>「10k tokens まで」</code>のような予算指定から始める。</li>
+        <li><code>/deep-research &lt;質問&gt;</code>や<code>ultracode</code>キーワード（「ワークフローを使って」でも可）ですぐ試せる。履歴書ランキングなど非技術タスクにも強いが、<mark>トークン消費が大きい</mark>ので、まず小さな範囲で試す。</li>
       </ol>
     </div>
     <p>Dynamic workflowは、Claudeがその場でタスク専用のハーネス（harness）を書き、多数のサブエージェントをオーケストレーションする仕組みです。本ガイドは公式リファレンスに加え、実例プロンプト・設計パターン・ユースケース・運用Tipsをまとめています。</p>
@@ -572,7 +573,7 @@
           <tr><td>中間結果の置き場所</td><td>コンテキスト</td><td>コンテキスト</td><td>共有タスクリスト</td><td>スクリプト変数</td></tr>
           <tr><td>再利用できるもの</td><td>ワーカー定義</td><td>指示</td><td>チーム定義</td><td>オーケストレーション全体</td></tr>
           <tr><td>スケール</td><td>1ターン数件</td><td>同左</td><td>数体の長時間ピア</td><td>1実行で数十〜数百</td></tr>
-          <tr><td>中断時</td><td>ターン再実行</td><td>ターン再実行</td><td>継続</td><td>同一セッション内で再開可能</td></tr>
+          <tr><td>中断時</td><td>ターン再実行</td><td>ターン再実行</td><td>継続</td><td>会話を再開すれば続きから</td></tr>
         </tbody>
       </table>
     </div>
@@ -610,15 +611,16 @@
 
     <h3 id="s3-2">実行の仕組みと制限</h3>
     <p>ランタイムは会話と別の隔離環境でスクリプトを実行。中間結果はスクリプト変数に残ります。</p>
-    <p>各実行はスクリプトを<code>~/.claude/projects/</code>配下に書き出し、開始時にClaudeがパスを受け取ります。読んだり、過去実行とdiffしたり、編集して再起動を頼めます。ランタイムが各エージェントの結果を追跡するため、同一セッション内で再開可能です。</p>
+    <p>各実行はスクリプトを<code>~/.claude/projects/</code>配下に書き出し、開始時にClaudeがパスを受け取ります。読んだり、過去実行とdiffしたり、編集して再起動を頼めます。ランタイムが各エージェントの結果を追跡するため、途中で止まっても続きから再開できます。</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>制約</th><th>理由</th></tr></thead>
         <tbody>
           <tr><td>実行中のユーザー入力なし</td><td>停止できるのはエージェントの権限プロンプトのみ。段階承認が必要なら各段を別ワークフローに</td></tr>
           <tr><td>ワークフロー自体からのFS／シェル直接アクセスなし</td><td>読み書き・実行はエージェント。スクリプトは調整役</td></tr>
-          <tr><td>同時実行最大16エージェント（低コア機ではより少）</td><td>ローカルリソース抑制</td></tr>
+          <tr><td>同時実行は既定で最大16エージェント（低コア機ではより少）</td><td>ローカルリソース抑制。環境変数<code>CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS</code>で1〜256に変えられる（v2.1.269以降）</td></tr>
           <tr><td>1実行あたり合計1,000エージェント</td><td>暴走ループ防止</td></tr>
+            <tr><td>1回の<code>parallel()</code>・<code>pipeline()</code>に渡せるのは4,096件まで</td><td>超える場合は分割して渡す</td></tr>
         </tbody>
       </table>
     </div>
@@ -779,7 +781,8 @@ use 10k tokens.</code></pre>
         <tbody>
           <tr><td><code>↑ / ↓</code></td><td>フェーズ／エージェントを選択</td></tr>
           <tr><td><code>Enter / →</code></td><td>掘り下げてプロンプト・直近ツール呼び出し・結果を読む</td></tr>
-          <tr><td><code>Esc</code></td><td>1階層戻る</td></tr>
+          <tr><td><code>Esc / ←</code></td><td>1階層戻る</td></tr>
+            <tr><td><code>f</code></td><td>エージェントを状態で絞り込む</td></tr>
           <tr><td><code>j / k</code></td><td>エージェント詳細が溢れたときにスクロール</td></tr>
           <tr><td><code>p</code></td><td>一時停止／再開</td></tr>
           <tr><td><code>x</code></td><td>選択エージェント停止／実行フォーカス時は全体停止</td></tr>
@@ -794,27 +797,27 @@ use 10k tokens.</code></pre>
     <pre><code>ultracode: audit every API endpoint under src/routes/ for missing auth checks</code></pre>
     <div class="callout note">
       <span class="label">バージョン差分</span>
-      <p>v2.1.160より前のリテラルトリガーは<code>workflow</code>。自然言語の依頼は両バージョンで動作。誤起動はmacOS <code>Option+W</code> / Win・Linux <code>Alt+W</code>で解除、または<code>/config</code>でトリガーをオフ。</p>
+      <p>v2.1.160より前のリテラルトリガーは<code>workflow</code>。自然言語の依頼は両バージョンで動作。誤起動はmacOS <code>Option+W</code> / Win・Linux <code>Alt+W</code>で解除、または<code>/config</code>でトリガーをオフ。キーワードが効くのは自分で打った入力だけで、<code>claude -p</code>や定期タスクの文面では起動しません。</p>
     </div>
 
     <h3 id="s4-7">ultracodeでClaudeに任せる</h3>
-    <p><code>xhigh</code> reasoning effortと自動オーケストレーションを組み合わせた設定。実質的な各タスクごとにClaudeがワークフローを計画します。</p>
+    <p>実質的なタスクのたびに、Claudeが自分でワークフローを計画する設定です。v2.1.284からはeffort（考える深さ）と切り離され、オンにしてもeffortは変わりません。それ以前は<code>xhigh</code>に切り替わりました。</p>
     <pre><code>/effort ultracode</code></pre>
     <div class="callout note">
       <span class="label">補足</span>
-      <p>現在のセッションのみ有効でリセットされます。通常作業は<code>/effort high</code>に戻します。<code>xhigh</code>対応モデルでのみ利用可。</p>
+      <p>有効なのは現在のセッションだけです。途中でやめるなら<code>/effort ultracode off</code>、常にオンにするなら設定ファイルの<code>ultracode</code>を使います。<code>claude --effort ultracode</code>で起動した場合は、effortも<code>xhigh</code>になります。</p>
     </div>
 
     <h3 id="s4-8">実行前にプランを承認する</h3>
     <div class="with-memo">
       <p>CLIのプロンプトは計画フェーズと選択肢（Yes, run it / Yes, and don't ask again… / View raw script / No）を表示。<code>Ctrl+G</code>でエディタに開き、<code>Tab</code>でプロンプト調整。</p>
-      <aside class="memo">サブエージェントは常にacceptEdits</aside>
+      <aside class="memo">許可リストを先に整えておく</aside>
     </div>
     <div class="table-wrap">
       <table>
         <thead><tr><th>権限モード</th><th>プロンプトが出るタイミング</th></tr></thead>
         <tbody>
-          <tr><td>Default / accept edits</td><td>毎回（「don't ask again」選択時を除く）</td></tr>
+          <tr><td>Manual / accept edits</td><td>毎回。「don't ask again」を選べるのは、同梱・保存済み・プラグインの名前付きワークフローだけ</td></tr>
           <tr><td>Auto</td><td>初回のみ。以後は同意を記録し無確認。ultracode時はスキップ</td></tr>
           <tr><td>Bypass / <code>claude -p</code> / Agent SDK</td><td>尋ねず即開始</td></tr>
         </tbody>
@@ -822,22 +825,22 @@ use 10k tokens.</code></pre>
     </div>
     <div class="callout caution">
       <span class="label">重要</span>
-      <p>生成されるサブエージェントは常に<code>acceptEdits</code>で動作し、ツール許可リストを継承。allowlist外のシェル・Webフェッチ・MCPは途中で確認することあり。長い実行では事前にallowlistへ追加を。</p>
+      <p>生成されるサブエージェントには、通常のサブエージェントと同じ権限の決まりと、あなたの許可ルールが適用されます。許可していないシェル・Webフェッチ・MCPは、途中で確認が出ることがあります。長い実行の前に、使うものを許可リストへ足しておきます。</p>
     </div>
 
     <h3 id="s4-9">保存して再利用する</h3>
     <p><code>/workflows</code>で実行を選び<code>s</code>。<code>Tab</code>で保存先を切り替え（<code>.claude/workflows/</code>=プロジェクト共有/ <code>~/.claude/workflows/</code>=自分専用）。Enterで保存し<code>/&lt;名前&gt;</code>として実行。同名はプロジェクト側が優先。</p>
     <p><strong>入力を渡す（args）。</strong>保存ワークフローは<code>args</code>グローバルで入力を受け取れます。構造化データで渡されるため配列・オブジェクトメソッドを直接呼べます。省略時は<code>undefined</code>。</p>
-    <pre><code>&gt; Run /triage-issues on issues 1024, 1025, and 1030</code></pre>
+    <pre><code>/triage-issues [1024, 1025, 1030]</code></pre>
 
     <h3 id="s4-10">構築のTips</h3>
     <p><strong>プロンプティング。</strong>上記パターンの用語を使った詳細なプロンプトが最良の結果を生みます。ワークフローは大きなタスク専用ではなく、「quick workflow」も指定できます（例: ある前提の素早い敵対的レビュー）。</p>
     <p><strong>/goalと/loopを組み合わせる。</strong>トリアージ・リサーチ・検証など繰り返せるワークフローは、<code>/loop</code>で定期実行し、<code>/goal</code>で「これを満たすまで止まるな」という強い完了条件を設定すると効果的です。</p>
     <div class="with-memo">
-      <p><strong>トークン予算。</strong><code>「use 10k tokens」</code>のように明示すると上限が設定され、暴走を抑えられます。</p>
-      <aside class="memo">予算は「10k tokensまで」と明示する</aside>
+      <p><strong>規模の目安。</strong><code>/config</code>で、1回に使うエージェント数の目安を選べます。smallは5体未満、mediumは10体未満、largeは50体未満で、既定はmedium（Proはsmall）です。25体か150万トークンを超えそうな実行には<code>Large workflow</code>の警告が出ます。<code>「use 10k tokens」</code>のような予算の指定は公式の解説記事で紹介された書き方で、リファレンスには載っていません。</p>
+      <aside class="memo">規模は/configのsmallから</aside>
     </div>
-    <p><strong>保存と共有。</strong>ワークフローメニューで<code>s</code>を押して保存し、<code>~/.claude/workflows</code>にチェックインするか、skillとして配布できます。skill経由で共有するには、JavaScriptファイルをskillフォルダに置きSKILL.mdから参照します。柔軟性のため、skill内のワークフローは「逐語実行するスクリプト」ではなくテンプレートとして扱うようClaudeに促すとよいでしょう。</p>
+    <p><strong>保存と共有。</strong>ワークフローメニューで<code>s</code>を押して保存し、<code>~/.claude/workflows</code>にチェックインするか、skillやプラグインとして配布できます。skill経由で共有するには、JavaScriptファイルをskillフォルダに置きSKILL.mdから参照します。柔軟性のため、skill内のワークフローは「逐語実行するスクリプト」ではなくテンプレートとして扱うようClaudeに促すとよいでしょう。</p>
 
     <h2 id="s5">注意点・よくある誤解</h2>
 
@@ -849,12 +852,12 @@ use 10k tokens.</code></pre>
     <p>ワークフローは、これまでできなかった方向にClaude Codeを押し広げるために創造的に使うのが最良です。</p>
 
     <h3 id="s5-2">実行の管理とコスト</h3>
-    <p><strong>一時停止後の再開。</strong>停止後も再開可能。完了済みはキャッシュ結果を返し、残りはライブ実行。<code>/workflows</code>で選び<code>p</code>、または再起動をClaudeに依頼。同一セッション内のみで、Claude Code終了後の次セッションは最初からになります。</p>
+    <p><strong>一時停止後の再開。</strong>停止後も再開可能。完了済みはキャッシュ結果を返し、残りはライブ実行。<code>/workflows</code>で選び<code>p</code>、または再起動をClaudeに依頼。Claude Codeを終了しても、<code>claude --resume</code>で同じ会話を開けば、保存された結果を使って続けられます。まったく新しいセッションでは最初からです。プランの使用量上限に達したときは一時停止し、枠が戻ると自動で再開します（v2.1.271以降）。</p>
     <p><strong>コスト。</strong></p>
     <ul>
       <li><strong>まず小さく試す:</strong> 1ディレクトリ／狭い質問で。<code>/workflows</code>が各エージェントのトークンを表示、完了分を失わず停止可。</li>
       <li><strong>上限が歯止め:</strong> エージェント上限が暴走コストを抑制。</li>
-      <li><strong>モデル確認:</strong> 大きな実行前に<code>/model</code>。不要なステージは小さいモデルをClaudeに指定。予算は<code>「10k tokens まで」</code>のように指定。</li>
+      <li><strong>モデル確認:</strong> 大きな実行前に<code>/model</code>。不要なステージは小さいモデルをClaudeに指定。</li>
     </ul>
     <p><strong>無効化。</strong>自分用は<code>/config</code>のトグル、<code>~/.claude/settings.json</code>の<code>"disableWorkflows": true</code>、または<code>CLAUDE_CODE_DISABLE_WORKFLOWS=1</code>。組織用はmanaged settingsか管理設定ページのトグル。無効時は同梱コマンド不可、<code>ultracode</code>起動なし、<code>/effort</code>からultracodeが消えます。</p>
 
@@ -886,7 +889,7 @@ use 10k tokens.</code></pre>
 
   <footer>
     <p>このページは Claude Code が Web 上の一次情報を調べてまとめ、レイアウトを整えたものです。内容の正確さは参考リンクで確認してください。</p>
-    <p>Dynamic workflows は research preview のため仕様は変更される可能性があり、ベストプラクティスも発展途上です。最新情報は上記の参考リンクをご確認ください。</p>
+    <p>Dynamic workflowsは更新が速く、上限や操作は変わることがあります。最新情報は上記の参考リンクをご確認ください。</p>
   </footer>
   </article>
 </div>

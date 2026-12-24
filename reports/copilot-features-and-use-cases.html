@@ -501,7 +501,7 @@
       <ul class="meta">
         <li>作成日 2026-10-05</li>
         <li>分野 AI</li>
-        <li>確認日 2026-10-05（料金・プラン・上限は頻繁に変わる）</li>
+        <li>確認日 2026-12-24（料金・プラン・上限は頻繁に変わる）</li>
       </ul>
     </header>
 
@@ -517,7 +517,7 @@
         </ol>
       </div>
       <div class="callout note">
-        <span class="label">確認日 2026-10-05</span>
+        <span class="label">確認日 2026-12-24</span>
         <p>料金・プラン・上限は頻繁に変わるため、利用前に必ず公式ページで再確認してください。</p>
       </div>
 
@@ -595,9 +595,10 @@
             <tr><td>Next Edit Suggestions</td><td>次に直しそうな場所を予測して編集を提案する機能。補完と同じく有料プランで無制限。</td></tr>
             <tr><td>Copilot Chat</td><td>エディタやGitHub.comで、質問・説明・修正依頼を会話形式で行う機能。</td></tr>
             <tr><td>エージェントモード</td><td>エディタ内で、複数ファイルの編集、ターミナル実行、エラーを見ての再試行までを繰り返す機能。手元の環境で動く。</td></tr>
-            <tr><td>cloud agent（旧coding agent）</td><td>GitHub上のクラウド環境で動き、Issueを割り当てると作業してPRを作る。非同期で動く。</td></tr>
+            <tr><td>cloud agent（旧coding agent）<br>Copilot in the cloudとも</td><td>GitHub上のクラウド環境で動き、Issueを割り当てると作業してPRを作る。非同期で動く。</td></tr>
             <tr><td>Copilot code review</td><td>PRに対してAIがレビューコメントを付ける機能。</td></tr>
-            <tr><td>Copilot CLI</td><td>ターミナルで使うエージェント型のコマンドラインツール。2026年2月にGA。</td></tr>
+            <tr><td>Copilot CLI</td><td>ターミナルで使うエージェント型のコマンドラインツール。2026年2月にGA。全プランで使える。</td></tr>
+            <tr><td>GitHub Copilot app</td><td>GitHubが提供するCopilot専用のアプリ。全プランに含まれる。</td></tr>
             <tr><td>AI Credits</td><td>2026年6月1日から導入された使用量の単位。1クレジット＝0.01ドル。モデルごとの単価でトークン消費に応じて減る。</td></tr>
             <tr><td>Copilot Spaces</td><td>ドキュメントやリポジトリを集めて、特定プロジェクトに詳しいCopilotとして使うための場。</td></tr>
           </tbody>
@@ -712,21 +713,22 @@
       </div>
 
       <h3 id="s4-3">プランと料金</h3>
-      <p>確認日：2026-10-05。個人向けの価格・内訳は<a href="https://github.com/features/copilot/plans">GitHub公式のプラン表</a>を直接確認しました。Business／Enterpriseのクレジット額は、二次情報の報道に基づくため、必ず公式で確認してください。</p>
+      <p>確認日：2026-12-24。価格とクレジットの内訳は、GitHub公式ドキュメントの公開ソースで確認しました。10月から料金は変わっていません。</p>
       <div class="table-wrap">
         <table class="nb-term">
           <thead><tr><th>プラン</th><th>月額（目安）</th><th>含まれる利用枠</th><th>特徴</th></tr></thead>
           <tbody>
-            <tr><td>Free</td><td>0ドル</td><td>補完 月2,000回、チャット等は限定</td><td>お試し向け。code reviewとcloud agentは含まれない</td></tr>
-            <tr><td>Pro</td><td>10ドル</td><td>補完は無制限、AI Credits合計15ドル分</td><td>code review・cloud agentが使える</td></tr>
-            <tr><td>Pro+</td><td>39ドル</td><td>AI Credits合計70ドル分</td><td>サードパーティのエージェントへの委任など、より広い機能</td></tr>
-            <tr><td>Max</td><td>100ドル</td><td>AI Credits 200ドル分</td><td>エージェントを長時間回すなど、ヘビーユース向け</td></tr>
-            <tr><td>Business</td><td>19ドル／ユーザー</td><td>19ドル分（報道ベース）</td><td>ライセンス管理、ポリシー制御、IP補償</td></tr>
-            <tr><td>Enterprise</td><td>39ドル／ユーザー</td><td>39ドル分（報道ベース）</td><td>Businessに加えて、コードベースのインデックス化やGitHub.comとの統合</td></tr>
+            <tr><td>Free</td><td>0ドル</td><td>補完 月2,000回、AI Creditsは少量</td><td>お試し向け。エージェントモードとMCPは使える。モデルは自動選択だけで、cloud agentは含まれず、code reviewはVS Codeで選んだ範囲だけ</td></tr>
+            <tr><td>Student</td><td>0ドル（学生の認証が必要）</td><td>AI Creditsの枠あり</td><td>cloud agentとcode reviewも使える。モデルは自動選択だけ</td></tr>
+            <tr><td>Pro</td><td>10ドル</td><td>補完は無制限、AI Credits 1,500（15ドル分）</td><td>code review・cloud agentに加え、他社製エージェントへの委任も使える（プレビュー）</td></tr>
+            <tr><td>Pro+</td><td>39ドル</td><td>AI Credits 7,000（70ドル分）</td><td>Proと同じ機能を、より多くのクレジットで使える</td></tr>
+            <tr><td>Max</td><td>100ドル</td><td>AI Credits 20,000（200ドル分）</td><td>エージェントを長時間回すなど、ヘビーユース向け</td></tr>
+            <tr><td>Business</td><td>19ドル／ユーザー</td><td>AI Credits 1,900（19ドル分）</td><td>ライセンス管理、ポリシー制御、IP補償</td></tr>
+            <tr><td>Enterprise</td><td>39ドル／ユーザー</td><td>AI Credits 3,900（39ドル分）</td><td>Businessに加えて、コードベースのインデックス化やGitHub.comとの統合</td></tr>
           </tbody>
         </table>
       </div>
-      <p>出典：<a href="https://github.com/features/copilot/plans">GitHub Copilot Plans</a>（確認日2026-10-05）、移行の経緯は<a href="https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/">GitHub Blog「GitHub Copilot is moving to usage-based billing」</a>。</p>
+      <p>出典：<a href="https://github.com/features/copilot/plans">GitHub Copilot Plans</a>、<a href="https://docs.github.com/en/copilot/get-started/plans">GitHub Docs：Plans for GitHub Copilot</a>（確認日2026-12-24）、移行の経緯は<a href="https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/">GitHub Blog「GitHub Copilot is moving to usage-based billing」</a>。</p>
 
       <h3 id="s4-4">従量課金の考え方</h3>
       <div class="eli5">
@@ -845,12 +847,12 @@
           <tbody>
             <tr><td>主な成果物</td><td>コード、PR、テスト</td><td>文書、メール、要約、スライド</td></tr>
             <tr><td>契約</td><td>個人または組織でGitHubに契約</td><td>Microsoft 365の基本ライセンスに追加するアドオン</td></tr>
-            <tr><td>料金の目安（確認日2026-10-05）</td><td>10〜100ドル／月（個人）、19ドル・39ドル／ユーザー（組織）</td><td>Copilot Businessは18ドル／ユーザー／月（年払い。通常は21ドルで、2026年12月までの割引価格）。一般向けの大企業用は月30ドル程度という報道もある</td></tr>
+            <tr><td>料金の目安（確認日2026-12-24）</td><td>10〜100ドル／月（個人）、19ドル・39ドル／ユーザー（組織）</td><td>Copilot Businessは18ドル／ユーザー／月（年払い。通常21ドルからの割引価格。月払いは25.20ドル）。一般向けの大企業用は月30ドル程度という報道もある</td></tr>
             <tr><td>データの根拠</td><td>リポジトリ</td><td>Microsoft Graph（権限のある社内データ）</td></tr>
           </tbody>
         </table>
       </div>
-      <p>出典：<a href="https://www.microsoft.com/en-us/microsoft-365-copilot/pricing">Microsoft 365 Copilotの料金ページ</a>（確認日2026-10-05）。Microsoft Learnの個別ページは今回の調査環境から取得できなかったため、製品の仕様は上記の公式ページと報道の要約に基づいています。</p>
+      <p>出典：<a href="https://www.microsoft.com/en-us/microsoft-365-copilot/pricing">Microsoft 365 Copilotの料金ページ</a>（確認日2026-12-24）。割引がいつまで続くかは、契約前に料金ページで確かめてください。製品の仕様は上記の公式ページと報道の要約に基づいています。</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>場面</th><th>頼み方の例</th><th>気をつける点</th></tr></thead>
@@ -914,18 +916,19 @@
 
       <h2 id="s8">参考リンク</h2>
       <ul class="refs">
-        <li><a href="https://github.com/features/copilot/plans">GitHub Copilot Plans &amp; Pricing</a>（確認日2026-10-05）</li>
+        <li><a href="https://github.com/features/copilot/plans">GitHub Copilot Plans &amp; Pricing</a></li>
+        <li><a href="https://docs.github.com/en/copilot/get-started/plans">GitHub Docs：Plans for GitHub Copilot</a>（確認日2026-12-24）</li>
         <li><a href="https://github.com/features/copilot">GitHub Copilot機能紹介</a></li>
         <li><a href="https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/">GitHub Blog：GitHub Copilot is moving to usage-based billing</a></li>
         <li><a href="https://github.blog/ai-and-ml/github-copilot/whats-new-with-github-copilot-coding-agent/">GitHub Blog：What's new with GitHub Copilot coding agent</a></li>
         <li><a href="https://docs.github.com/en/copilot/get-started/features">GitHub Docs：About GitHub Copilot</a></li>
         <li><a href="https://docs.github.com/copilot/concepts/agents/about-copilot-cli">GitHub Docs：About GitHub Copilot CLI</a></li>
         <li><a href="https://docs.github.com/copilot/using-github-copilot/code-review/using-copilot-code-review">GitHub Docs：Using GitHub Copilot code review</a></li>
-        <li><a href="https://www.microsoft.com/en-us/microsoft-365-copilot/pricing">Microsoft 365 Copilot料金ページ</a>（確認日2026-10-05）</li>
+        <li><a href="https://www.microsoft.com/en-us/microsoft-365-copilot/pricing">Microsoft 365 Copilot料金ページ</a>（確認日2026-12-24）</li>
       </ul>
       <div class="callout note">
         <span class="label">調査メモ</span>
-        <p>調査環境からdocs.github.com、github.blog、learn.microsoft.comには直接アクセスできなかったため、これらの記述は検索結果の要約に基づいています。公開前に原文での再確認を推奨します。</p>
+        <p>12月24日の更新では、プラン・料金・クレジットの部分をGitHub公式ドキュメントの公開ソースと照合しました。Freeでcloud agentが使えるかは、公式の表では「不可」、同じページの注記では「全プランで利用可」と食い違っていたため、表に合わせています。github.blogの記事は、作成時に検索結果の要約だけで確認したものです。</p>
       </div>
 
     </main>

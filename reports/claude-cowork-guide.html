@@ -507,7 +507,7 @@
     <ul class="meta">
       <li>作成日 2026-09-18</li>
       <li>分野 AI</li>
-      <li>2026年9月時点の公開情報にもとづくガイド</li>
+      <li>確認日 2026-12-24（公式ヘルプと公式リポジトリ。事例記事は作成時のまま）</li>
     </ul>
   </header>
 
@@ -581,12 +581,13 @@
     </div>
 
     <h3>使える人・使える場所</h3>
-    <p>公式ヘルプによると、Claude Coworkは有料プラン（Pro / Max / Team / Enterprise）で利用できます。デスクトップ・Web・モバイルでチャットと同じ入力欄を共有していて、メッセージボックスで「Cowork」を選ぶと開始、「Chat」を選べば通常会話に戻ります。Chromeのサイドパネルでは、パネルを開いた時点でCoworkセッションが始まります。</p>
+    <p>公式ヘルプによると、Claude Coworkは有料プラン（Pro / Max / Ultra / Team / Enterprise）で利用できます。デスクトップアプリはmacOS・Windows・Linux（ベータ）に対応し、Webとモバイルでも使えます（Teamはベータ、Enterpriseは所有者が有効にした場合）。チャットと同じ入力欄を共有していて、メッセージボックスで「Cowork」を選ぶと開始、「Chat」を選べば通常会話に戻ります。Chromeのサイドパネルでは、パネルを開いた時点でCoworkセッションが始まります。</p>
     <div class="with-memo">
-      <p>また、セッションはクラウド上で動く（ベータ）ため、ノートPCを閉じても作業が続き、あとからスマホや別の端末で同じセッションを開いて進捗を見られます。ローカルのファイルやブラウザが必要な作業のときだけ、そのPCのClaudeデスクトップアプリ経由でアクセスします。</p>
+      <p>また、セッションはAnthropicのクラウド上で動くため、ノートPCを閉じても作業が続き、あとからスマホや別の端末で同じセッションを開いて進捗を見られます。ローカルのファイルやブラウザが必要な作業のときだけ、そのPCのClaudeデスクトップアプリ経由でアクセスするので、アプリを開いておきます。</p>
       <aside class="memo">クラウド実行ならPCを閉じても続く</aside>
     </div>
-    <p class="src">出典：Anthropic公式ヘルプ「Claude Coworkを始める」／claude.comのCowork製品ページ</p>
+    <p>「Chat」と「Cowork」の選択が見当たらない場合は、2つを1つにまとめた<mark>新しい画面</mark>になっています。Pro / Max / Ultraで使われ、Team / Enterpriseでは組織が有効にした場合に切り替わります。この画面では、どの会話からでもそのままCoworkの作業を頼めます。クラウドのセッションは、チャットと記憶も共有します。</p>
+      <p class="src">出典：Anthropic公式ヘルプ「Claude Coworkを始める」／claude.comのCowork製品ページ</p>
 
     <div class="callout note">
       <span class="label">補足</span>
@@ -601,7 +602,7 @@
     <h4>複数の作業を並行処理</h4>
     <p>大きな案件は分割され、同時に走ります。公式サイトでは「下書きしながら、同時に調査と整理を進める」と説明されています。</p>
     <h4>専用ブラウザを内蔵</h4>
-    <p>サイトを開く・ページを読む・フォームを埋める作業は、Coworkのサイドパネル内のブラウザで実行。自分のブラウザやタブ・ログインとは分離されています（Pro/Max/Teamのデスクトップアプリ）。</p>
+    <p>サイトを開く・ページを読む・フォームを埋める作業は、デスクトップアプリに内蔵されたブラウザで実行。自分のブラウザやタブ・ログインとは分離されています。Claude in Chromeをすでに使っている人は、自分のブラウザのほうで動きます。どちらを使うかは設定の「Cowork」で変えられます。</p>
     <h4>寝ている間も働く</h4>
     <p><code>/schedule</code>で日次・週次・月次の定期タスクを登録。スケジュール実行はクラウド側で走るため、PCがスリープでも動きます。</p>
 
@@ -663,20 +664,22 @@
         <caption>3つの承認モード</caption>
         <thead><tr><th scope="col">モード</th><th scope="col">挙動</th><th scope="col">向いている場面</th></tr></thead>
         <tbody>
-          <tr><td><strong>手動で承認</strong></td><td>行動ごとに一時停止して許可を求める。ユーザーが都度許可／拒否を選ぶ。</td><td>お金、あなたの名義で送るメッセージ、重要ファイルが絡む作業</td></tr>
-          <tr><td><strong>自動承認</strong></td><td>止まらずに作業を続けるが、Claudeが各アクションの安全性（データ流出やプロンプトインジェクション）を審査し、危険と判断したものは自動ブロック。ブロックが続くと都度確認モードに戻る。<em>他モードより使用量を多く消費する。</em></td><td>速さを優先したいが、ある程度の防御層は残したい作業</td></tr>
-          <tr><td><strong>すべての承認をスキップ</strong></td><td>一時停止せず、自動チェックもかからない。</td><td>関係するファイル・ツールを完全に信頼できる場合のみ</td></tr>
+          <tr><td><strong>手動で承認</strong></td><td>行動ごとに一時停止して許可を求める。ユーザーが都度許可／拒否を選ぶ。英語表示はManual。</td><td>お金、あなたの名義で送るメッセージ、重要ファイルが絡む作業</td></tr>
+          <tr><td><strong>自動承認</strong></td><td>止まらずに作業を続けるが、Claudeが各アクションの安全性（データ流出やプロンプトインジェクション）を審査し、危険と判断したものは自動ブロック。ブロックが続くと都度確認モードに戻る。英語表示はAuto。<em>他モードより使用量を多く消費する。</em></td><td>速さを優先したいが、ある程度の防御層は残したい作業</td></tr>
+          <tr><td><strong>すべての承認をスキップ</strong></td><td>一時停止せず、自動チェックもかからない。英語表示はSkip。</td><td>関係するファイル・ツールを完全に信頼できる場合のみ</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="with-memo">
+    <p>新しい画面では、Pro / Max / Ultra / Teamで<mark>自動承認が最初の設定になりつつあります</mark>（順次展開中。Enterpriseの初期設定は手動）。お金やメール送信がからむ作業の前には、入力欄のモード表示を確かめてください。</p>
+      <p>コネクタの操作ごとにも許可を決められます。「常に許可」にした操作は、自動承認モードでも安全チェックを通りません（データの削除など、コネクタが破壊的と印を付けた操作を除く）。反対に「毎回確認」にした操作は、どのモードでも実行前に聞かれます。「毎回確認」は順次提供中です。</p>
+      <div class="with-memo">
       <p>公式ヘルプは、自動モードの安全チェックについて外部のセキュリティ専門家と検証したとしつつ、<mark>「完璧な防御はなく、どのモードもあなたの判断に代わるものではない」</mark>と明記しています。実害が出うる作業では近くで見ておくのが前提です。</p>
       <aside class="memo">お金・重要ファイルは「手動で承認」</aside>
     </div>
 
     <h3 id="s3-3">覚えさせておく設定</h3>
     <ul>
-      <li><strong>グローバル指示</strong>：全セッションに効く常設ルール。文体、出力形式、自分の職種の背景などを登録できます。</li>
+      <li><strong>グローバル指示</strong>：全セッションに効く常設ルール。文体、出力形式、自分の職種の背景などを登録できます。新しい画面では「Claudeへの指示」に統合され、チャットを含むすべての会話に効きます。</li>
       <li><strong>フォルダ指示</strong>：特定のローカルフォルダを選んだときに追加されるプロジェクト固有の文脈。Claudeが作業中に自分で更新することもあります。</li>
       <li><strong>プロジェクト</strong>：関連タスクを、独自のファイル・リンク・指示・メモリを持つ独立ワークスペースとして整理できます。</li>
     </ul>
@@ -711,7 +714,7 @@
       </figure>
     </div>
     <div class="with-memo">
-      <p>プラグインは、<mark>スキル（手順や専門知識）＋コネクタ（データ接続）＋サブエージェント（下請けのAI）</mark>を1つのパッケージにまとめたもの。入れるだけで、Claudeが初日からその職種の専門家として振る舞うようにするための仕組みです（公式ヘルプ・公式サイト）。</p>
+      <p>プラグインは、<mark>スキル（手順や専門知識）＋コネクタ（データ接続）＋サブエージェント（下請けのAI）</mark>を1つのパッケージにまとめたもの。入れるだけで、Claudeが初日からその職種の専門家として振る舞うようにするための仕組みです（公式ヘルプ・公式サイト）。追加したプラグインはアカウントに保存され、チャットとClaude Codeでも使えます。</p>
       <aside class="memo">プラグイン＝スキル＋コネクタ＋サブエージェント</aside>
     </div>
     <p>公式サイトでは、ブランドボイスの抽出、法務（契約レビュー・NDAトリアージ・コンプライアンス）、財務（仕訳、照合、財務諸表、差異分析）などのプラグインが紹介されています。国内記事ではSales / Legal / Finance / Marketing / Dataといった業務別プラグインの活用例が報告されており、<code>/legal:review-contract</code>のようなスラッシュコマンドで定型手順を呼び出せます。</p>
@@ -836,7 +839,7 @@
     <p class="src">出典：Anthropic「Agents for financial services」。ほかにGeneral ledger reconciler、Month-end closer、KYC screenerを含む計10種。すべて<code>github.com/anthropics/financial-services</code>のマーケットプレイスで公開され、有料プランのCowork / Claude Codeでプラグインとして使えるとされています。</p>
 
     <h4>5-3. Equity Research（株式リサーチ）プラグインの中身</h4>
-    <p>Claude Academyによると、金融サービス向けプラグイン群はコア（Financial analysis）＋アドオンの構成で、コアには類似企業分析（コンプス）、DCF、LBO、3表モデルの機能と、すべての金融データ接続がまとまっています。まずコアを入れるのが手順です。その上に載るアドオンのうち、株式投資に近いのがEquity research（決算アップデート、新規カバレッジ、カタリスト管理、アイデアのスクリーニング）とWealth management（顧客面談準備、資産計画、ポートフォリオのリバランス、税務上の損失計上機会の特定）です。</p>
+    <p>Claude Academyによると、金融サービス向けプラグイン群はコア（Financial analysis）＋アドオンの構成で、コアには類似企業分析（コンプス）、DCF、LBO、3表モデルの機能と、すべての金融データ接続がまとまっています。まずコアを入れるのが手順です。2026年12月時点の公式リポジトリでは、アドオンは投資銀行、株式リサーチ、プライベートエクイティ、ファンド管理、業務運用などに分かれています。株式投資に近いのがEquity research（決算アップデート、新規カバレッジ、カタリスト管理、アイデアのスクリーニング）です。以前あったWealth management（顧客面談準備、ポートフォリオのリバランスなど）は一覧から消え、アドバイザー向けのClaude for Financial Advisorsが代わりに載っています。</p>
 
     <p><strong>公式に例示されているスキル（スラッシュコマンド）</strong></p>
     <pre><code>/comps [企業]           類似企業分析
@@ -846,10 +849,10 @@
 /ic-memo                投資委員会メモ
 /source [条件]           条件に沿った案件ソーシング
 /client-review [顧客]     面談準備</code></pre>
-    <p class="src">出典：Claude Academy「Install financial services plugins for Claude Cowork」</p>
+    <p class="src">出典：Claude Academy「Install financial services plugins for Claude Cowork」（作成時の内容。/client-reviewは、12月時点の公式リポジトリの説明ページには出てきません）</p>
 
     <p><strong>データはどこから来るのか（ここが最重要）</strong></p>
-    <p>コアプラグインには、Daloopa、Morningstar、S&amp;P Global、FactSet、Moody's、MT Newswires、Aiera、LSEG、PitchBook、Chronograph、Egnyteといった金融データプロバイダ向けのコネクタが含まれます。ただし公式は「これらのコネクタの利用には、各プロバイダとの別契約やAPIキーが必要な場合がある」と注記しています。つまりプラグインを入れればinstitutionalなデータが無料で湧いてくるわけではありません。個人投資家がそのまま使うなら、有料データの代わりに、公開情報（適時開示、決算短信・説明資料PDF、自分の手元のCSV）をCoworkに読ませる構成が現実的です。</p>
+    <p>コアプラグインには、Daloopa、Morningstar、S&amp;P Global、FactSet、Moody's、MT Newswires、Aiera、LSEG、PitchBook、Chronograph、Egnyte、Boxといった金融データプロバイダ向けのコネクタが含まれます。ただし公式は「これらのコネクタの利用には、各プロバイダとの別契約やAPIキーが必要な場合がある」と注記しています。つまりプラグインを入れればinstitutionalなデータが無料で湧いてくるわけではありません。個人投資家がそのまま使うなら、有料データの代わりに、公開情報（適時開示、決算短信・説明資料PDF、自分の手元のCSV）をCoworkに読ませる構成が現実的です。</p>
     <p>なお、2026年の金融向けアップデートではDun &amp; Bradstreet、Fiscal AI（上場株のリアルタイム財務データ）、Financial Modeling Prep（株式・ETF・暗号資産・為替・商品のリアルタイム価格、財務、開示、トランスクリプト）、Guidepoint／Third Bridge（エキスパートインタビューの記録）、IBISWorld（業界統計）、Veriskなどのコネクタと、Moody'sのMCPアプリ（6億社超の信用データ）が追加されたと発表されています。</p>
 
     <h4>5-4. 個人投資家向け：現実的な7つのワークフロー</h4>
@@ -873,7 +876,7 @@
       </li>
       <li>
         <p><strong>保有ポートフォリオの棚卸しシート</strong></p>
-        <p>Wealth managementプラグインが担うのは、公式説明では「ポートフォリオのリバランス」「税務上の損失計上機会の特定」など。個人でも、証券会社からエクスポートした保有一覧CSVを渡せば、配分の偏り・セクター集中・目標配分からのズレを一覧化させられます。売買指示ではなく「現状の可視化」として使うのが安全です。</p>
+        <p>公式のアドバイザー向けプラグインには、保有配分の見直し（リバランス）を点検する機能があります。個人でも、証券会社からエクスポートした保有一覧CSVを渡せば、配分の偏り・セクター集中・目標配分からのズレを一覧化させられます。売買指示ではなく「現状の可視化」として使うのが安全です。</p>
         <div class="callout note">
           <span class="label">指示例</span>
           <p>保有一覧CSVを読んで、セクター別・通貨別・時価総額別の構成比表と、目標配分（別ファイル）とのズレ一覧をExcelで出力して。ズレが5%超の行に色を付けて。売買の推奨は書かないで。</p>
@@ -951,23 +954,24 @@
     <div class="callout caution">
       <span class="label">現時点での限界</span>
       <ul>
-        <li><strong>有料プラン限定</strong>：Pro / Max / Team / Enterprise。プラットフォームによって使える範囲が異なります。</li>
+        <li><strong>有料プラン限定</strong>：Pro / Max / Ultra / Team / Enterprise。プラットフォームによって使える範囲が異なります。</li>
         <li><strong>使用量を多く消費する</strong>：複雑なマルチステップ処理は計算負荷が高く、特に自動承認モードは追加の安全チェックを行うため消費が増えます。</li>
-        <li><strong>ローカル作業にはデスクトップアプリが必要</strong>：ローカルセッションでは、アプリが閉じたりPCがスリープするとセッションが終わることがあります（クラウドセッションは継続）。</li>
-        <li><strong>クラウド実行はベータ</strong>：公式ヘルプでベータと明記されています。また「一部のCowork機能はまだ利用できない」ともされており、機能は継続的に変化しています。</li>
+        <li><strong>ローカル作業にはデスクトップアプリが必要</strong>：セッション自体はPCを閉じても続きますが、手元のファイル・ブラウザ・PC操作を使う作業では、アプリを開いたままにしておく必要があります。</li>
+        <li><strong>セッションは共有できない</strong>：ほかの人にセッションそのものを見せることはできません。成果物をアーティファクトにすれば共有できます。</li>
         <li><strong>金融データは別契約が必要な場合あり</strong>：FactSetなどのコネクタ利用には、各プロバイダとの契約やAPIキーが必要になる場合があります。</li>
-        <li><strong>情報の鮮度</strong>：Coworkは2026年1月に研究プレビューとして公開され、2月に企業向け機能とプラグインが大幅拡張、その後も内蔵ブラウザなどの追加が続いています。本ガイドは2026年9月時点の公開情報にもとづくため、最新の対応範囲は公式ドキュメントでご確認ください。</li>
+        <li><strong>情報の鮮度</strong>：Coworkは2026年1月に研究プレビューとして公開され、2月に企業向け機能とプラグインが大幅拡張、その後も内蔵ブラウザの追加やチャットとの統合が続いています。本ガイドは2026年12月24日に公式ヘルプと照合しましたが、使う時点の対応範囲は公式ヘルプでご確認ください。</li>
       </ul>
     </div>
 
     <h2 id="s7">参考リンク</h2>
     <ul class="refs">
-      <li>Anthropic公式ヘルプ「Claude Coworkを始める」（日本語版・英語版）— 提供プラン、仕組み、3つの承認モード、グローバル／フォルダ指示、スケジュール、使用量、制限事項</li>
-      <li>claude.com Cowork製品ページ（研究プレビュー）— 「What, not How」、進捗の可視化、並列処理、内蔵ブラウザ、定期レポート、スプレッドシート照合、契約書レビュー、商談メモ分析、プラグイン</li>
+      <li><a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">Anthropic公式ヘルプ「Claude Coworkを始める」</a>（確認日2026-12-24）— 提供プラン、仕組み、3つの承認モード、グローバル／フォルダ指示、スケジュール、使用量、制限事項</li>
+      <li>claude.com Cowork製品ページ— 「What, not How」、進捗の可視化、並列処理、内蔵ブラウザ、定期レポート、スプレッドシート照合、契約書レビュー、商談メモ分析、プラグイン</li>
       <li>CNBC（2026年2月24日）— 企業向けコネクタ・プラグイン拡張（Google Drive、Gmail、DocuSign、FactSetほか）</li>
       <li>Anthropic「Agents for financial services」— 金融エージェント10種、Microsoft 365アドイン、Dispatch、新規コネクタ群、Moody's MCPアプリ、人が輪の中にいる前提</li>
       <li>Claude Academy「Install financial services plugins for Claude Cowork」— コア＋アドオン構成、スラッシュコマンド、データプロバイダ一覧と別契約の注記、専門家レビューの必要性</li>
-      <li>Anthropic「Claude for Financial Services」— デューデリジェンス、市場調査、競合ベンチマーキング</li>
+      <li><a href="https://github.com/anthropics/financial-services">anthropics/financial-services</a>（公式リポジトリ。エージェントとプラグインの一覧、確認日2026-12-24）</li>
+        <li>Anthropic「Claude for Financial Services」— デューデリジェンス、市場調査、競合ベンチマーキング</li>
       <li>国内解説記事（biz.bytech.jp、japan-ai.co.jp、aismiley.co.jp）および同記事が引用するWIRED・Impress Watch・SAMURAIの検証 — 日本語での具体的な活用事例</li>
       <li>claudecowork.im（Anthropic非公式ガイド）— プラグイン一覧の詳細</li>
     </ul>
