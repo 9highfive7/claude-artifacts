@@ -15,8 +15,10 @@
     --gold-dim: #7a672f;
     --sonnet: #6fa8dc;
     --sonnet-55: #3f7cc9;
+    --sonnet-56: #8f7ad6;
     --opus: #d4a84b;
     --opus-55: #e0773a;
+    --opus-56: #cf4d62;
     --haiku: #7ec99a;
     --unknown: #888;
   }
@@ -194,8 +196,10 @@
 const MODELS = {
   'claude-sonnet-5':   { color: 'var(--sonnet)',    label: 'Sonnet 5' },
   'claude-sonnet-5-5': { color: 'var(--sonnet-55)', label: 'Sonnet 5.5' },
+  'claude-sonnet-5-6': { color: 'var(--sonnet-56)', label: 'Sonnet 5.6' },
   'claude-opus-5':     { color: 'var(--opus)',      label: 'Opus 5' },
   'claude-opus-5-5':   { color: 'var(--opus-55)',   label: 'Opus 5.5' },
+  'claude-opus-5-6':   { color: 'var(--opus-56)',   label: 'Opus 5.6' },
   'claude-haiku-4-5-20251001': { color: 'var(--haiku)', label: 'Haiku 4.5' },
 };
 const modelColor = m => (MODELS[m] && MODELS[m].color) || 'var(--unknown)';
